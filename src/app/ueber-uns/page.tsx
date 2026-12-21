@@ -5,7 +5,7 @@ import { SITE, WERTE } from '@/lib/content'
 import styles from './page.module.css'
 
 export const metadata = {
-  title: 'Über uns – Easy-B2B',
+  title: 'Über uns – Easy B2B',
 }
 
 export default function UeberUns() {
@@ -15,20 +15,36 @@ export default function UeberUns() {
 
       {/* ── HERO ── */}
       <div className={styles.hero}>
-        <p className="eyebrow eyebrow-amber">Wer steckt dahinter</p>
-        <h1>Das ist Jan.</h1>
-        <p>In Dänemark aufgewachsen, seit vielen Jahren in Deutschland.<br />
-          Easy-B2B ist der Versuch, anderen den Weg abzukürzen den Jan selbst gegangen ist.</p>
+        <p className="eyebrow eyebrow-amber">Wer dahintersteht</p>
+        <h1>Menschen zusammenbringen.</h1>
+        <p>
+          Wir vernetzen Unternehmen und insbesondere die Menschen hinter den Unternehmen miteinander.
+        </p>
       </div>
 
-      {/* ── JAN ── */}
+      {/* ── WIE ES ANFING ── */}
       <section className={`sec sec-white ${styles.section}`} id="jan">
         <div className={styles.janCard}>
           <div className={styles.janAv}>JT</div>
           <div>
             <div className={styles.janName}>{SITE.jan.name}</div>
-            <div className={styles.janRole}>{SITE.jan.role}</div>
-            <p className={styles.janBio}>{SITE.jan.bio}</p>
+            <div className={styles.janRole}>Easy B2B</div>
+            <div className={styles.story}>
+              <p>
+                Bei meiner Arbeit mit{' '}
+                <a href="https://etablering-tyskland.com" target="_blank" rel="noopener noreferrer">
+                  Etablering-Tyskland
+                </a>{' '}
+                begleite ich dänische Unternehmerinnen und Unternehmer bei der Gründung in Deutschland. Dabei
+                habe ich mich gefragt, wie ich ihnen auch bei der Suche nach den ersten Kunden oder einem
+                passenden Vertriebspartner helfen kann.
+              </p>
+              <p>
+                Aus dieser Überlegung ist Easy B2B entstanden. Heute bringen wir Menschen aus Deutschland und
+                Dänemark miteinander ins Gespräch. Manchmal entsteht daraus eine langjährige Zusammenarbeit.
+                Manchmal bringt schon das erste Gespräch eine Erkenntnis, die beiden Seiten weiterhilft.
+              </p>
+            </div>
             <div className={styles.janLinks}>
               <a href={SITE.jan.linkedin} target="_blank" rel="noopener noreferrer" className={styles.janLi}>
                 {SITE.jan.linkedinLabel} →
@@ -40,8 +56,8 @@ export default function UeberUns() {
 
       {/* ── WERTE ── */}
       <section className={`sec sec-off ${styles.section}`}>
-        <p className="eyebrow">Was Easy-B2B antreibt</p>
-        <h2>Drei Überzeugungen. Kein Kompromiss.</h2>
+        <p className="eyebrow">Was uns wichtig ist</p>
+        <h2>Lieber kein Match als ein schlechtes.</h2>
         <div className={styles.werteGrid}>
           {WERTE.map((w, i) => (
             <div key={w.title} className={styles.werteCard}>
@@ -53,38 +69,50 @@ export default function UeberUns() {
         </div>
       </section>
 
-      {/* ── KOOPERATIONSPARTNER ── */}
-      <section className={`sec sec-white ${styles.section}`} id="partner">
-        <p className="eyebrow">Mitmachen</p>
-        <h2>Kooperationspartner werden.</h2>
+      {/* ── UNABHÄNGIGKEIT ── */}
+      <section className={`sec sec-white ${styles.section}`} id="unabhaengig">
+        <p className="eyebrow">Unabhängig</p>
+        <h2>Niemand bezahlt dafür, vorgestellt zu werden.</h2>
         <p className="sec-intro">
-          Handelsvertreter, Vertriebsteams, Steuerberater, Branchenexperten – Akteure mit
-          eigenem Netzwerk die dauerhaft mit Easy-B2B zusammenarbeiten wollen.
+          Easy B2B hat keine Sponsoren, keine bezahlten Platzierungen und keine Werbepartner. Im Fragebogen, in
+          deinem Gesuch, beim Match und beim Nachfassen bieten wir dir nichts anderes zum Kauf an. Die
+          Vermittlung soll aus eigener Kraft Nutzen stiften.
+        </p>
+      </section>
+
+      {/* ── PARTNERPOOL ── */}
+      <section className={`sec sec-off ${styles.section}`} id="partner">
+        <p className="eyebrow">Mitmachen</p>
+        <h2>In den vertraulichen Partnerpool.</h2>
+        <p className="sec-intro">
+          Du bist Handelsvertreter, Food-Scout, Logistikpartnerin oder hast ein Netzwerk in deiner Branche?
+          Dann hinterlege ein geprüftes Profil. Wir gleichen neue Gesuche damit ab und fragen dich, wenn etwas
+          passt.
         </p>
         <div className={styles.partnerBox}>
           <div className={styles.partnerCol}>
             <div className={styles.partnerFeature}>
               <span className={styles.partnerIcon}>✓</span>
-              <span>Automatischer Zugang zu neuen Gesuchen aus deinen Branchen</span>
+              <span>Branche, Region, Zielkunden und gewünschte Anfragen einmal hinterlegen</span>
             </div>
             <div className={styles.partnerFeature}>
               <span className={styles.partnerIcon}>✓</span>
-              <span>Als Insider, nicht als Bewerber</span>
+              <span>Bei einem passenden Gesuch bestätigst du nur dein Interesse und ergänzt, was fehlt</span>
             </div>
             <div className={styles.partnerFeature}>
               <span className={styles.partnerIcon}>✓</span>
-              <span>Persönliches Kennenlerngespräch mit Jan</span>
+              <span>Der Pool ist intern. Es gibt kein öffentliches Verzeichnis und keine Einzelporträts</span>
             </div>
             <div className={styles.partnerFeature}>
               <span className={styles.partnerIcon}>✓</span>
-              <span>Nicht jeder Handelsvertreter ist geeignet – Jan entscheidet</span>
+              <span>Für dich kostenlos. Die Drei-Tage-Zusage zum ersten Anruf gilt auch hier</span>
             </div>
           </div>
           <div>
-            <a href="mailto:jan@easy-b2b.de" className="btn-primary">
+            <Link href="/kontakt" className="btn-primary">
               Gespräch anfragen →
-            </a>
-            <p className={styles.partnerNote}>Jan meldet sich persönlich.</p>
+            </Link>
+            <p className={styles.partnerNote}>Wir melden uns persönlich.</p>
           </div>
         </div>
       </section>
@@ -92,11 +120,15 @@ export default function UeberUns() {
       {/* ── CTA ── */}
       <section className={`sec sec-navy ${styles.section}`}>
         <p className="eyebrow eyebrow-amber">Loslegen</p>
-        <h2>„{SITE.kernsatz}"</h2>
+        <h2>Wen suchst du auf der anderen Seite der Grenze?</h2>
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 28 }}>
-          <Link href="/marktplatz#einreichen" className="btn-amber">Gesuch einreichen →</Link>
-          <Link href="/marktplatz" className="btn-outline" style={{ color: '#e8f0f8', borderColor: 'rgba(255,255,255,.2)' }}>
-            Aktuelle Gesuche ansehen
+          <Link href="/anfrage-einreichen" className="btn-amber">Gesuch kostenlos aufgeben →</Link>
+          <Link
+            href="/marktplatz"
+            className="btn-outline"
+            style={{ color: '#e8f0f8', borderColor: 'rgba(255,255,255,.2)' }}
+          >
+            Gesuche ansehen
           </Link>
         </div>
       </section>

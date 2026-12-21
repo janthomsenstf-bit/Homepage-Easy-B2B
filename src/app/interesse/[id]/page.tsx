@@ -54,12 +54,7 @@ export default async function InteressePage({ params }: InteressePageProps) {
           <aside className={styles.sidebar}>
             <div className={styles.card}>
               <h3 className={styles.cardTitle}>Anfrage</h3>
-              {anfrage.sichtbarkeit === "oeffentlich" && (
-                <p className={styles.firmaName}>{anfrage.firmenname}</p>
-              )}
-              {anfrage.sichtbarkeit === "anonym" && (
-                <p className={styles.firmaName}>Anonym</p>
-              )}
+              <p className={styles.firmaName}>Anonym</p>
               <p className={styles.branche}>{anfrage.branche.name}</p>
               <p className={styles.richtung}>
                 {getRichtungDisplay(anfrage.richtung)}

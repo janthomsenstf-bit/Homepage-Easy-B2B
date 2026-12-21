@@ -146,7 +146,8 @@ export default async function AnzeigeDetailPage({ params }: AnzeigeDetailProps) 
     notiz: "",
   };
 
-  const titel = anfrage.sichtbarkeit === "anonym" ? "Anonyme Anfrage" : anfrage.firmenname;
+  // Gesuche sind grundsätzlich anonym (Entscheidung 02 vom 21.12.2026).
+  const titel = "Anonyme Anfrage";
 
   return (
     <>

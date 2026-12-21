@@ -27,8 +27,7 @@ const REIFEGRAD_OPTIONEN = [
 ];
 
 const SICHTBARKEIT_OPTIONEN = [
-  { value: 'oeffentlich', label: '🌐 Öffentlich – mit Firmennamen sichtbar', sub: 'Mehr Vertrauen, gezieltere Interessenten' },
-  { value: 'anonym',      label: '🔒 Anonym – ohne Firmennamen', sub: 'Diskret, nur Branche und Beschreibung sichtbar' },
+  { value: 'anonym',      label: '🔒 Anonym – ohne Firmennamen und Kontaktdaten', sub: 'Produktbilder und Details sind möglich. Eine Wiedererkennung lässt sich nicht ganz ausschließen.' },
 ];
 
 export default function AnfrageFormular() {
@@ -43,7 +42,7 @@ export default function AnfrageFormular() {
     firmenname: '', standort: '', website: '',
     richtung: '', art: '', brancheId: '',
     beschreibung: '', ziel: '', mustHaves: '', niceToHaves: '',
-    persönlicherTouch: '', reifegrad: '', sichtbarkeit: '',
+    persönlicherTouch: '', reifegrad: '', sichtbarkeit: 'anonym',
     gueltigBis: '', ansprechpartner: '', email: '', telefon: '',
   });
 
@@ -329,7 +328,7 @@ export default function AnfrageFormular() {
               <div><span>Richtung:</span> {form.richtung === 'de_dk' ? '🇩🇪 → 🇩🇰' : '🇩🇰 → 🇩🇪'}</div>
               <div><span>Art:</span> {ART_OPTIONEN.find(a => a.value === form.art)?.label}</div>
               <div><span>Reifegrad:</span> {REIFEGRAD_OPTIONEN.find(r => r.value === form.reifegrad)?.label}</div>
-              <div><span>Sichtbarkeit:</span> {form.sichtbarkeit === 'oeffentlich' ? '🌐 Öffentlich' : '🔒 Anonym'}</div>
+              <div><span>Sichtbarkeit:</span> 🔒 Anonym</div>
             </div>
           </div>
 

@@ -40,7 +40,7 @@ export async function POST(request: NextRequest) {
         gueltigBis: body.gueltigBis ? new Date(body.gueltigBis) : new Date(Date.now() + 90 * 24 * 60 * 60 * 1000),
         sichtbarkeit: ["intern", "anonym", "oeffentlich"].includes(body.sichtbarkeit)
           ? body.sichtbarkeit
-          : "oeffentlich",
+          : "anonym",
         // Über das öffentliche Formular eingereichte Anfragen gehen direkt in die
         // Prüfung — anders als Entwürfe aus "Mein Bereich".
         status: "eingereicht",
@@ -133,10 +133,9 @@ export async function GET() {
       orderBy: { createdAt: "desc" },
     });
 
-    // Bei anonymen Anzeigen bleibt der Firmenname verdeckt.
-    const oeffentlich = anfragen.map((a) =>
-      a.sichtbarkeit === "anonym" ? { ...a, firmenname: "Anonymes Unternehmen" } : a
-    );
+    // Gesuche sind grundsätzlich anonym (Entscheidung 02 vom 21.12.2026).
+    // Auch ältere Anzeigen mit sichtbarkeit "oeffentlich" geben den Firmennamen nicht aus.
+    const oeffentlich = anfragen.map((a) => ({ ...a, firmenname: "Anonymes Unternehmen" }));
 
     return NextResponse.json(oeffentlich);
   } catch (error) {

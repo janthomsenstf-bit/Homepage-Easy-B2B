@@ -10,41 +10,41 @@ const STEPS_SUCHENDE = [
   {
     nr: 1,
     icon: '\u{1F4A1}',
-    title: 'Idee oder Vorhaben beschreiben',
-    desc: 'Sie schildern, wen oder was Sie suchen. Noch nicht perfekt? Kein Problem — eine klare Idee reicht.',
+    title: 'Gesuch beschreiben',
+    desc: 'Du beantwortest fünf Fragen: Wen suchst du, was wollt ihr erreichen, was bringst du ein, was muss dein Gegenüber mitbringen, wann geht es los? Auf Deutsch oder Dänisch.',
   },
   {
     nr: 2,
-    icon: '\u{1F4AC}',
-    title: 'Gemeinsam schärfen',
-    desc: 'Wir prüfen Ihre Anfrage und klären offene Fragen. Aus einer Idee wird ein konkretes Projekt.',
+    icon: '\u{1F50E}',
+    title: 'Wir schauen persönlich hin',
+    desc: 'Wir lesen dein Gesuch, fragen nach, wenn etwas fehlt, und sprechen kurz mit dir. Dann bereiten wir es auf und übersetzen es.',
+    trust: 'Prüfung vor Veröffentlichung',
   },
   {
     nr: 3,
     icon: '\u{1F4E1}',
-    title: 'Sichtbar werden',
-    desc: 'Ihr Projekt wird gezielt sichtbar gemacht. Sie entscheiden, wie.',
-    channels: ['Netzwerk', 'Empfehlungen', 'LinkedIn', 'Marktplatz', 'Social Media'],
+    title: 'Anonym veröffentlicht',
+    desc: 'Dein Gesuch erscheint ohne Firmennamen und Kontaktdaten. Zusätzlich gleichen wir es mit unserem vertraulichen Partnerpool ab.',
+    trust: 'Kontaktdaten bleiben bei dir',
   },
   {
     nr: 4,
-    icon: '✅',
-    title: 'Passende Interessenten',
-    desc: 'Interessenten werden nicht ungeprüft weitergeleitet. Wir schauen: Passt die Branche, die Region, die Motivation?',
-    trust: 'Qualität vor Masse',
+    icon: '\u{1F4CB}',
+    title: 'Vorschlag ansehen',
+    desc: 'Meldet sich jemand Passendes, siehst du in deinem Bereich eine Karte: Erfahrung, Region, Sprachen, geprüfte Angaben, unsere Einschätzung und offene Fragen. Du kannst kennenlernen, nachfragen oder ablehnen.',
   },
   {
     nr: 5,
-    icon: '\u{1F3AF}',
-    title: 'Match-Vorschlag',
-    desc: 'Wir schlagen passende Kontakte vor. Beide Seiten entscheiden selbst, ob sie miteinander sprechen möchten.',
-    trust: 'Beide behalten die Kontrolle',
+    icon: '✅',
+    title: 'Beide sagen Ja',
+    desc: 'Erst wenn du annimmst, gibt es die Kontaktdaten, und zwar nur im geschützten Bereich. Vor deinem Klick siehst du, ob und was die Vermittlung kostet.',
+    trust: 'Keine Überraschungen',
   },
   {
     nr: 6,
-    icon: '\u{1F91D}',
-    title: 'Erstkontakt',
-    desc: 'Nach Zustimmung beider Seiten werden die Kontaktdaten ausgetauscht. Der direkte Austausch beginnt.',
+    icon: '\u{1F4DE}',
+    title: 'Der erste Anruf',
+    desc: 'Dein Gegenüber ruft dich innerhalb von drei Tagen an und stellt sich vor. Nach drei Tagen fragen wir bei euch beiden nach, ob es geklappt hat.',
   },
 ]
 
@@ -52,40 +52,40 @@ const STEPS_INTERESSENTEN = [
   {
     nr: 1,
     icon: '\u{1F50D}',
-    title: 'Projekt entdecken',
-    desc: 'Sie finden ein interessantes Projekt im Marktplatz oder werden gezielt angesprochen.',
+    title: 'Gesuch entdecken',
+    desc: 'Du findest ein Gesuch auf dem Marktplatz, im Newsletter oder wir sprechen dich gezielt an.',
   },
   {
     nr: 2,
     icon: '✋',
-    title: 'Interesse bekunden',
-    desc: 'Sie beschreiben kurz, warum Sie gut passen könnten. Kein Bewerbungsschreiben — nur das Wesentliche.',
+    title: 'Interesse begründen',
+    desc: 'Kein Bewerbungsschreiben. Nur: Was passt? Was fehlt noch? Wie sähe dein erster Schritt aus?',
   },
   {
     nr: 3,
     icon: '\u{1F50E}',
     title: 'Kurze Prüfung',
-    desc: 'Easy-B2B schaut sich Ihr Interesse an. Nicht jede Anfrage passt automatisch — das schützt beide Seiten.',
+    desc: 'Wir prüfen Stammdaten, E-Mail und Telefon und sprechen kurz mit dir. Das schützt beide Seiten.',
     trust: 'Persönliche Prüfung',
   },
   {
     nr: 4,
-    icon: '\u{1F3AF}',
-    title: 'Match-Vorschlag',
-    desc: 'Wenn die Voraussetzungen passen, schlagen wir Sie dem Suchenden vor.',
+    icon: '\u{1F91D}',
+    title: 'Deine Zusage',
+    desc: 'Du sagst verbindlich zu, innerhalb von drei Tagen nach der Kontaktfreigabe anzurufen und dich vorzustellen. Das ausführliche Gespräch darf später sein.',
+    trust: 'Für dich kostenlos',
   },
   {
     nr: 5,
-    icon: '✅',
-    title: 'Zustimmung',
-    desc: 'Beide Seiten entscheiden selbst, ob Kontaktdaten ausgetauscht werden. Kein automatischer Datenaustausch.',
-    trust: 'DSGVO-konform',
+    icon: '\u{1F3AF}',
+    title: 'Vorgestellt werden',
+    desc: 'Wenn es passt, stellen wir dich dem suchenden Unternehmen vor. Es entscheidet, ob es dich kennenlernen möchte.',
   },
   {
     nr: 6,
-    icon: '\u{1F91D}',
-    title: 'Kennenlernen',
-    desc: 'Der direkte Austausch startet. Ab hier gehört die Beziehung Ihnen.',
+    icon: '\u{1F4DE}',
+    title: 'Anrufen und loslegen',
+    desc: 'Nach der Freigabe findest du die Kontaktdaten in deinem Bereich. Ihr entscheidet selbst, wie es weitergeht. Nach drei Tagen fragen wir kurz nach.',
   },
 ]
 
@@ -135,10 +135,10 @@ export default function ProcessSection() {
   return (
     <section className={styles.process}>
       <div className={styles.inner}>
-        <p className={styles.eyebrow}>Ihr Weg mit Easy-B2B</p>
-        <h2 className={styles.heading}>So bringen wir Sie zusammen</h2>
+        <p className={styles.eyebrow}>So läuft es ab</p>
+        <h2 className={styles.heading}>Aus Sicht beider Seiten</h2>
         <p className={styles.intro}>
-          Von der ersten Idee bis zum pers&ouml;nlichen Kontakt &mdash; wir begleiten den gesamten Weg. Pers&ouml;nlich, nicht automatisiert.
+          Vom Gesuch bis zum ersten Anruf. Kontaktdaten gibt es erst, wenn beide Ja gesagt haben.
         </p>
 
         {/* Tab Switcher */}
@@ -148,21 +148,21 @@ export default function ProcessSection() {
             onClick={() => setActiveTab('suchende')}
           >
             <span className={styles.tabEmoji}>{'\u{1F50D}'}</span>
-            F&uuml;r Suchende
+            Du suchst jemanden
           </button>
           <button
             className={`${styles.tab} ${activeTab === 'interessenten' ? styles.tabActive : ''}`}
             onClick={() => setActiveTab('interessenten')}
           >
             <span className={styles.tabEmoji}>{'\u{1F91D}'}</span>
-            F&uuml;r Interessenten
+            Du kannst helfen
           </button>
         </div>
 
         <p className={styles.tabHint}>
           {activeTab === 'suchende'
-            ? 'Sie suchen einen Partner, Lieferanten oder Vertrieb auf der anderen Seite der Grenze.'
-            : 'Sie entdecken ein Projekt und möchten Ihr Interesse bekunden.'}
+            ? 'Du suchst einen Partner, Lieferanten oder Vertrieb auf der anderen Seite der Grenze.'
+            : 'Du entdeckst ein Gesuch und möchtest zeigen, dass du passt.'}
         </p>
 
         {/* Timeline */}
@@ -188,15 +188,15 @@ export default function ProcessSection() {
         <div className={styles.trustBar}>
           <div className={styles.trustItem}>
             <span className={styles.trustCheck}>{'✓'}</span>
-            <span>Pers&ouml;nliche Begleitung</span>
+            <span>Pers&ouml;nlich gepr&uuml;ft</span>
           </div>
           <div className={styles.trustItem}>
             <span className={styles.trustCheck}>{'✓'}</span>
-            <span>Qualifizierte Kontakte</span>
+            <span>Anonym ver&ouml;ffentlicht</span>
           </div>
           <div className={styles.trustItem}>
             <span className={styles.trustCheck}>{'✓'}</span>
-            <span>Keine offene Kontaktb&ouml;rse</span>
+            <span>Keine Vermittlungsgarantie, aber ehrliche R&uuml;ckmeldung</span>
           </div>
         </div>
 

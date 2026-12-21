@@ -13,7 +13,7 @@ export const SITE = {
   jan: {
     name: 'Jan Thomsen',
     role: 'Gründer & Matchmaker',
-    bio: 'Lebt in Deutschland und arbeitet seit vielen Jahren mit deutschen und dänischen Unternehmen. Kennt beide Geschäftskulturen und bringt passende Kontakte zusammen.',
+    bio: 'Lebt in Deutschland, ist in Dänemark aufgewachsen und liest jedes Gesuch, bevor es online geht.',
     linkedin: 'https://linkedin.com/in/janthomsen',
     linkedinLabel: 'LinkedIn-Profil',
   },
@@ -117,10 +117,10 @@ export const PROZESS_SUCHENDE = [
     nr: 4,
     icon: '📝',
     title: 'Die Anfrage wird sinnvoll aufbereitet',
-    shortDesc: 'Öffentlich oder anonym – wie du es magst.',
+    shortDesc: 'Anonym veröffentlicht, aber aussagekräftig.',
     details: [
       'Basierend auf deinem Gespräch mit uns bereiten wir deine Anfrage auf.',
-      'Öffentlich oder anonym – du entscheidest. Anonyme Anfragen sind genauso wertvoll, werden aber ohne Namen veröffentlicht.',
+      'Dein Gesuch erscheint ohne Firmennamen, Personennamen und Kontaktdaten. Produktbilder und Details sind möglich. Eine Wiedererkennung lässt sich deshalb nicht ganz ausschließen.',
       'Verständliche Formulierung statt Marketing-Blabla. Konkrete Darstellung statt Werbetext.',
       'Ziel: Passende Kontakte sollen schnell verstehen, worum es geht – ohne 3 Seiten Text lesen zu müssen.',
     ],
@@ -180,7 +180,7 @@ export const PROZESS_HOMEPAGE = [
     nr: 1,
     icon: '✏️',
     title: 'Anfrage einreichen',
-    desc: 'Du beschreibst **konkret** und **ehrlich**, wen oder was du suchst. Egal ob Vertriebspartner, Projektpartner oder neuer Markt – je klarer deine Vorstellung, desto passendere Kontakte. Du entscheidest: **offen oder anonym**. Wir fragen ab, welche **Sprache**, welche **Regionen**, wie weit deine Idee fortgeschritten ist. Und wichtig: Was suchst du **ausdrücklich nicht**? Diese Details helfen uns, wirklich passende Unternehmen zu finden.',
+    desc: 'Du beschreibst **konkret** und **ehrlich**, wen oder was du suchst. Egal ob Vertriebspartner, Projektpartner oder neuer Markt – je klarer deine Vorstellung, desto passendere Kontakte. Veröffentlicht wird **ohne Firmennamen und Kontaktdaten**. Wir fragen ab, welche **Sprache**, welche **Regionen**, wie weit deine Idee fortgeschritten ist. Und wichtig: Was suchst du **ausdrücklich nicht**? Diese Details helfen uns, wirklich passende Unternehmen zu finden.',
   },
   {
     nr: 2,
@@ -454,7 +454,7 @@ export const FAQ = [
   },
   {
     frage: 'Wie erfahre ich von Interessenten?',
-    antwort: 'Du bekommst von uns direkt Kontaktdaten und eine kurze Beschreibung. Dann nimm selbst Kontakt auf – oder lass dich kontaktieren.',
+    antwort: 'Du bekommst eine kurze E-Mail mit Link. In deinem geschützten Bereich siehst du dann eine Karte mit Erfahrung, Region, Sprachen, geprüften Angaben, unserer Einschätzung und offenen Fragen. Du kannst kennenlernen, nachfragen oder ablehnen. Kontaktdaten gibt es erst, wenn ihr beide Ja gesagt habt.',
   },
   {
     frage: 'Welche Sprache kann genutzt werden?',
@@ -465,12 +465,16 @@ export const FAQ = [
     antwort: 'Wir schauen uns die Webseite an, sprechen mit Gründer und Geschäftsführer, und prüfen ob die Anfrage realistisch ist und zur Kooperation passt. Auch Kontakte, die über LinkedIn oder andere Kanäle entstehen, durchlaufen denselben Qualifizierungsprozess.',
   },
   {
-    frage: 'Muss meine Anfrage öffentlich sein?',
-    antwort: 'Nein. Du kannst deine Anfrage anonymisieren. Interessenten sehen dann nur Branche und Anfrage – nicht deinen Namen.',
+    frage: 'Wer sieht mein Gesuch?',
+    antwort: 'Gesuche erscheinen grundsätzlich ohne Firmennamen, Personennamen und Kontaktdaten. Produktbilder und Details sind möglich, eine Wiedererkennung lässt sich daher nicht ganz ausschließen. Kontaktdaten gibt es erst bei beiderseitiger Zustimmung im geschützten Bereich.',
   },
   {
-    frage: 'Wie oft darf ich die Plattform nutzen?',
-    antwort: 'So oft du möchtest. Manche Unternehmen stellen monatlich Anfragen. Je konkreter die Anfrage, desto bessere Ergebnisse.',
+    frage: 'Was kostet das?',
+    antwort: 'Gesuch, Profil, Aufbereitung, Übersetzung, Rückfragen und Absagen kosten nichts. Wer auf ein Gesuch antwortet, zahlt ebenfalls nichts. Eine Gebühr kann nur für das suchende Unternehmen anfallen, und erst wenn es einen geprüften Kontaktvorschlag annimmt. Den Betrag siehst du vor deinem Klick. Kein Abo, keine Grundgebühr.',
+  },
+  {
+    frage: 'Was passiert, wenn sich niemand meldet?',
+    antwort: 'Wir garantieren keine Vermittlung. Wir sagen dir ehrlich, ob eher Reichweite oder Interesse fehlt, und machen zwei bis drei konkrete Vorschläge. Mit deiner Zustimmung stellen wir dein Gesuch im Newsletter oder auf Social Media erneut vor. Du kannst es überarbeiten, verlängern oder auslaufen lassen.',
   },
 ]
 
@@ -1139,7 +1143,7 @@ export const TRUST_VALUES = [
   {
     icon: '🔒',
     statement: 'Nicht jede Anfrage muss öffentlich sein',
-    erklärung: 'Anonymität auf Wunsch. Du entscheidest, wer deine Firma sieht und wer nicht.',
+    erklärung: 'Gesuche erscheinen ohne Firmennamen und Kontaktdaten. Kontakt gibt es erst, wenn beide Ja sagen.',
   },
   {
     icon: '🤝',
@@ -1149,7 +1153,7 @@ export const TRUST_VALUES = [
   {
     icon: '📋',
     statement: 'Sorgsam mit Kontakten und Informationen',
-    erklärung: 'DSGVO-konform. Deine Daten und Kontakte sind bei uns sicher. Punkt.',
+    erklärung: 'Kontaktdaten, Unterlagen und Entscheidungen bleiben in deinem geschützten Bereich. Per E-Mail kommen nur kurze Hinweise mit Link.',
   },
 ]
 
@@ -1206,11 +1210,11 @@ export const EVENTS_FORMATS = [
 // ── KOSTEN / PREISE ──
 export const PRICING_INFO = {
   free: {
-    title: 'Easy-B2B ist kostenfrei nutzbar',
-    intro: 'Easy-B2B ist ein Service von Etablering Tyskland und soll Unternehmen den Einstieg in den deutsch-dänischen Markt erleichtern.',
+    title: 'Deine Anzeige ist kostenlos',
+    intro: 'Gesuch, Profil, Aufbereitung, Übersetzung, Rückfragen und Absagen kosten nichts. Eine Gebühr kann nur für das suchende Unternehmen anfallen, wenn es einen geprüften Kontaktvorschlag annimmt. Den Betrag siehst du vor dem Klick.',
     story: 'Viele Unternehmen stellen sich beim Schritt über die Grenze ähnliche Fragen: „Kennst du jemanden?", „Wie findet man erste Kontakte?", „Wie kommt man in den Markt?" Genau aus diesen Gesprächen entstand die Idee zu Easy-B2B.',
     goal: 'Easy-B2B hilft dir, erste Kontakte zu finden, deine Idee greifbarer zu machen, Sprach- und Kulturbarrieren etwas abzubauen – und den Einstieg einfacher zu gestalten.',
-    partnership: 'Wenn du später Unterstützung brauchst, freuen wir uns, wenn daraus auch eine Zusammenarbeit mit Etablering Tyskland entsteht. Aber kein Druck – deine Idee zählt.',
+    partnership: '',
     icon: '✨',
     button: {
       text: 'Was ist Etablering Tyskland?',
@@ -1219,15 +1223,14 @@ export const PRICING_INFO = {
   },
   costs: {
     title: 'Kosten können entstehen bei',
-    intro: 'Die Easy-B2B Plattform selbst bleibt kostenfrei. Einige Zusatzangebote können optional kostenpflichtig werden:',
+    intro: 'Veranstaltungen vor Ort können eigene Kosten haben. Darauf weisen wir bei jedem Termin vorher hin:',
     examples: [
       'besondere Vor-Ort-Veranstaltungen',
       'Netzwerkabende und Branchenformate',
-      'BVMW-Mitgliedschaften oder Partnernetzwerke',
       'größere Matching- oder Veranstaltungsformate',
       'erweiterte Kooperationsunterstützungen',
     ],
-    note: 'Diese Kosten kommen später und sind vollständig optional. Die Basis-Plattform bleibt offen.',
+    note: 'Die Teilnahme ist freiwillig und hat keinen Einfluss auf dein Gesuch.',
     icon: '🤝',
   },
 }
@@ -1320,10 +1323,103 @@ export const PITCH_AND_MEET = {
     ],
   },
   bvmw_note: 'Mit dem BVMW im Rücken. Das bringt die richtigen Leute zusammen.',
-  costs_note: 'Gute Events kosten was. Das ermöglicht hochwertige Netzwerk-Momente. Easy-B2B bleibt kostenfrei – Pitch & Meet ist ein Zusatz-Angebot.',
+  costs_note: 'Gute Events kosten was. Ob und was eine Teilnahme kostet, steht bei jedem Termin. Deine Anzeige auf dem Marktplatz bleibt kostenlos.',
   cta: {
     headline: 'Mit deinem Unternehmen dabei sein',
     button: 'Jetzt bewerben',
     link: '/anfrage-einreichen?format=pitch-meet',
   },
 }
+
+
+// ─────────────────────────────────────────────
+// STARTSEITE · Stand 21.12.2026 (HOMEPAGE_BRIEFING.md, zehn Entscheidungen)
+// ─────────────────────────────────────────────
+
+// Fünf Stufen der Selbsteinschätzung (Leitlinie 02)
+export const REIFE_STUFEN = ['Erste Idee', 'Wir schauen uns um', 'Wir planen', 'Gut vorbereitet', 'Startklar']
+
+// Fiktive Musteranzeige. Keine echten Unternehmensdaten verwenden.
+export const MUSTERANZEIGE = {
+  richtung: '🇩🇰 → 🇩🇪',
+  titel: 'Dänischer Gin sucht eine Handelsvertretung für die Hamburger Gastronomie',
+  eckdaten: [
+    { label: 'Gesucht', wert: 'Handelsvertretung' },
+    { label: 'Region', wert: 'Hamburg' },
+    { label: 'Zeitrahmen', wert: 'Tastings ab Februar, Start März 2027' },
+  ],
+  abschnitte: [
+    {
+      titel: 'Wen wir suchen',
+      text: 'Jemanden mit Kontakten zu Bars und Restaurants in Hamburg und Erfahrung mit Spirituosen. Erste Tastings im Februar, Vertriebsstart im März 2027.',
+    },
+    {
+      titel: 'Was wir mitbringen',
+      text: 'Probeflaschen, deutsche Preislisten, Gebietsschutz und monatliche Besuche.',
+    },
+    {
+      titel: 'Wer dahintersteht',
+      text: 'Wir sind drei Freunde von der dänischen Westküste und brennen seit fünf Jahren Gin.',
+    },
+  ],
+  reife: 'Gut vorbereitet',
+  reifeBegruendung: 'Rezeptur und Lieferweg stehen. Die Lagerung in Deutschland klären wir noch.',
+  pruefung:
+    'Gesuch vor der Veröffentlichung gelesen und nachgefragt. Unternehmen per E-Mail, Telefon und im persönlichen Gespräch erreicht.',
+}
+
+// „Was darf ich? Was geht nicht?“ (Leitlinie 01)
+export const WAS_GEHT = {
+  werbung: 'Wir bieten tolle Getränke an.',
+  konkret:
+    'Wir suchen ab März eine Handelsvertretung mit Kontakten zu Hamburger Bars und bieten Tastings und Gebietsschutz.',
+  hinweis:
+    'Bei „Wir suchen Pilotkunden“ fragen wir nach: Wie viele? Was sollen sie tun? Was haben sie davon?',
+  fragen: [
+    'Wen suchst du?',
+    'Was wollt ihr gemeinsam erreichen?',
+    'Was bringst du ein?',
+    'Was muss dein Gegenüber mitbringen?',
+    'Wann soll es losgehen?',
+  ],
+  nichtErlaubt:
+    'Reine Eigenwerbung, Kommentare, Likes, Massenanfragen und ungefragte Direktnachrichten gibt es hier nicht. Hinweise auf Täuschung, Ausbeutung oder illegale Aktivitäten führen zur Ablehnung.',
+}
+
+// „Wir schauen hin“ (Entscheidung 04)
+export const PRUEFKRITERIEN = [
+  { titel: 'Seriosität', text: 'Wer steht dahinter, und ist das Anliegen ernst gemeint?' },
+  { titel: 'Konkreter Bedarf', text: 'Ist klar, wen du suchst und wofür?' },
+  { titel: 'Vorbereitung', text: 'Passt das Vorhaben zum genannten Zeitrahmen?' },
+  { titel: 'Nutzen für die Gegenseite', text: 'Hat dein Gegenüber auch etwas davon?' },
+  { titel: 'Fairer Umgang', text: 'Respektvoll, ehrlich und auf Augenhöhe, auf beiden Seiten der Grenze.' },
+]
+
+// Kurze Antworten auf der Startseite (Briefing, Abschnitt 6)
+export const HOME_FAQ = [
+  {
+    frage: 'Was kostet das?',
+    antwort:
+      'Dein Gesuch, dein Profil, die Aufbereitung und Übersetzung, Rückfragen und Absagen kosten nichts. Wer auf ein Gesuch antwortet, zahlt ebenfalls nichts. Eine Gebühr kann nur für das suchende Unternehmen anfallen, und erst wenn es einen geprüften Kontaktvorschlag annimmt. Den Betrag siehst du immer vor deinem Klick. Kein Abo, keine Grundgebühr.',
+  },
+  {
+    frage: 'Wer sieht mein Gesuch?',
+    antwort:
+      'Öffentlich erscheint dein Gesuch ohne Firmennamen, Personennamen und Kontaktdaten. Produktbilder und Details sind möglich. Eine Wiedererkennung können wir deshalb nicht ganz ausschließen. Deine Kontaktdaten gibt es erst, wenn du und dein Gegenüber beide Ja gesagt habt, und zwar nur in deinem geschützten Bereich.',
+  },
+  {
+    frage: 'Was passiert, wenn sich niemand meldet?',
+    antwort:
+      'Wir garantieren keine Vermittlung. Wir sagen dir aber ehrlich, ob eher die Reichweite fehlt oder das Interesse, und machen dir zwei bis drei konkrete Vorschläge, etwa zur Formulierung, zur Region oder zu einer anderen Partnergruppe. Mit deiner Zustimmung stellen wir dein Gesuch auch im Newsletter oder auf Social Media noch einmal vor. Du kannst es jederzeit überarbeiten, verlängern oder auslaufen lassen.',
+  },
+  {
+    frage: 'Wie läuft der erste Anruf?',
+    antwort:
+      'Wer Interesse bekundet, sagt vorher verbindlich zu, innerhalb von drei Tagen nach der Kontaktfreigabe anzurufen und sich vorzustellen. Ihr erfahrt beide, wer sich bis wann meldet und welche Sprachen ihr gemeinsam habt. Das ausführliche Gespräch darf später stattfinden. Nach drei Tagen fragen wir kurz bei euch beiden nach, ob es geklappt hat.',
+  },
+  {
+    frage: 'Wann zählt ein Kontakt als vermittelt?',
+    antwort:
+      'Sobald das suchende Unternehmen den geprüften Kontaktvorschlag annimmt. Ein Treffen, ein Umsatz oder ein Vertrag ist dafür nicht nötig. Wie ihr danach zusammenarbeitet, entscheidet ihr selbst.',
+  },
+]
