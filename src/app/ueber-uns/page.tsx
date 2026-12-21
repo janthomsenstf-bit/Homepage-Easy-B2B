@@ -78,6 +78,10 @@ export default function UeberUns() {
           deinem Gesuch, beim Match und beim Nachfassen bieten wir dir nichts anderes zum Kauf an. Die
           Vermittlung soll aus eigener Kraft Nutzen stiften.
         </p>
+        <p className="sec-intro">
+          Was es gibt, sind Netzwerke, in denen ich selbst Mitglied bin und aktiv mitgestalte, zum Beispiel der
+          BVMW. Dort lernen wir Menschen persönlich kennen, und manchmal entsteht genau dort der passende Kontakt.
+        </p>
       </section>
 
       {/* ── PARTNERPOOL ── */}

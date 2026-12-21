@@ -1227,6 +1227,7 @@ export const PRICING_INFO = {
     examples: [
       'besondere Vor-Ort-Veranstaltungen',
       'Netzwerkabende und Branchenformate',
+      'Veranstaltungen von Netzwerken wie dem BVMW',
       'größere Matching- oder Veranstaltungsformate',
       'erweiterte Kooperationsunterstützungen',
     ],
