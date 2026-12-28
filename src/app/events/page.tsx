@@ -186,8 +186,10 @@ export default function EventsPage() {
       {/* ── HERO SECTION ── */}
       <section className={styles.hero}>
         <div className={styles.heroInner}>
-          <p className={styles.heroTopline}>🇩🇪 + 🇩🇰</p>
-          <h1 className={styles.heroTitle}>Veranstaltungen & Begegnungen</h1>
+          <p className="eyebrow">— Veranstaltungen</p>
+          <h1 className={styles.heroTitle}>
+            Manchmal hilft ein Gesicht <em>mehr als jede Anzeige.</em>
+          </h1>
           <p className={styles.heroSubtitle}>Wähle dein Event-Format und entdecke, wie deutsch-dänische Kooperationen entstehen.</p>
         </div>
       </section>

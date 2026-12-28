@@ -18,8 +18,11 @@ export default function AblaufPage() {
       {/* ── HERO ── */}
       <section className={styles.hero}>
         <div className={styles.heroContent}>
-          <h1>Ablauf</h1>
-          <p>Wähle deine Rolle und entdecke, wie Easy-B2B für dich funktioniert.</p>
+          <p className="eyebrow">— So funktioniert es</p>
+          <h1>
+            Vom Gesuch bis zum <em>ersten Anruf.</em>
+          </h1>
+          <p>Wähle deine Seite und sieh Schritt für Schritt, wie Easy B2B für dich funktioniert.</p>
         </div>
       </section>
 
@@ -57,7 +60,7 @@ export default function AblaufPage() {
         <section className={styles.storySection}>
           <div className={styles.sectionContent}>
             <div className={styles.storyHeader}>
-              <h2>So läuft deine Anfrage ab</h2>
+              <h2>So läuft dein Gesuch ab</h2>
               <p className={styles.storySubtitle}>
                 Von der ersten Idee bis zum ersten Kontakt – wir begleiten dich persönlich. Vertrauensvoll, transparent, menschlich.
               </p>

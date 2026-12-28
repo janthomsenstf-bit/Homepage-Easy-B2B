@@ -7,7 +7,7 @@ interface EventCardProps {
 }
 
 export default function EventCard({ icon, name, beschreibung, status, href }: EventCardProps) {
-  const statusColor = status === 'Aktiv' ? '#10b981' : '#f59e0b'
+  const statusColor = status === 'Aktiv' ? '#2E7D5B' : '#B8A57E'
   
   return (
     <div style={{

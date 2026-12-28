@@ -54,17 +54,17 @@
 }
 
 .status.in-planung {
-  background: #f59e0b;
+  background: #B8A57E;
   color: white;
 }
 
 .status.laufend {
-  background: #10b981;
+  background: #2E7D5B;
   color: white;
 }
 
 .status.coming-soon {
-  background: #94a3b8;
+  background: #C9BCA2;
   color: white;
 }
 
@@ -86,5 +86,5 @@
 
 .cardLink .card:hover {
   border-color: var(--color-accent);
-  box-shadow: 0 8px 24px rgba(200, 132, 44, 0.2);
+  box-shadow: 0 8px 24px rgba(154, 107, 30, 0.2);
 }

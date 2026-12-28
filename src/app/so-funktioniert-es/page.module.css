@@ -1,6 +1,6 @@
 /* ── HERO ── */
 .hero {
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  background: var(--color-primary);
   padding: 60px 48px;
   color: white;
 }
@@ -126,7 +126,7 @@
 }
 
 .choiceCard.active {
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
+  background: var(--color-primary);
   color: white;
   border-color: var(--color-primary);
   box-shadow: 0 8px 24px rgba(26, 54, 93, 0.2);
@@ -224,7 +224,7 @@
   content: '✓';
   position: absolute;
   left: 0;
-  color: #2ecc8a;
+  color: #2E7D5B;
   font-weight: bold;
   font-size: 16px;
 }
@@ -316,7 +316,7 @@
   top: 80px;
   bottom: -56px;
   width: 2px;
-  background: linear-gradient(180deg, var(--color-accent) 0%, rgba(200, 132, 44, 0) 100%);
+  background: linear-gradient(180deg, var(--color-accent) 0%, rgba(154, 107, 30, 0) 100%);
   z-index: 0;
 }
 
@@ -423,7 +423,7 @@
 
 /* ── ANFRAGE CARD ── */
 .anfrageCard {
-  background: linear-gradient(135deg, var(--color-bg-warm) 0%, #f0ede8 100%);
+  background: var(--color-bg-cream);
   border: 2px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: 28px;
@@ -503,7 +503,7 @@
   background: rgba(46, 204, 138, 0.08);
   padding: 12px;
   border-radius: var(--radius-md);
-  border-left: 3px solid #2ecc8a;
+  border-left: 3px solid #2E7D5B;
   font-size: 12px;
   color: var(--color-text-secondary);
   display: flex;
@@ -556,7 +556,7 @@
 .veroeffentlichungCard,
 .qualitaetCard,
 .kontaktCard {
-  background: linear-gradient(135deg, var(--color-bg-warm) 0%, #f0ede8 100%);
+  background: var(--color-bg-cream);
   border: 2px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: 28px;
@@ -610,7 +610,7 @@
   content: '✓';
   position: absolute;
   left: 0;
-  color: #2ecc8a;
+  color: #2E7D5B;
   font-weight: bold;
 }
 
@@ -708,7 +708,7 @@
 }
 
 .interessentMatch {
-  background: linear-gradient(135deg, #2ecc8a 0%, #1da863 100%);
+  background: linear-gradient(135deg, #2E7D5B 0%, #2E7D5B 100%);
   color: white;
   font-size: 11px;
   font-weight: 700;
@@ -882,3 +882,53 @@
     padding: 20px;
   }
 }
+
+/* ── Kopfbereich im Design D (hell) ── */
+.hero {
+  background: var(--color-bg-cream);
+  color: var(--color-primary);
+  padding: 72px 32px 48px;
+  text-align: left;
+}
+.hero::before, .hero::after { display: none; }
+.heroContent, .heroInner { max-width: 1200px; margin: 0 auto; text-align: left; }
+.hero h1, .heroTitle {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(38px, 5vw, 60px);
+  line-height: 1.1;
+  color: var(--color-primary);
+  letter-spacing: -0.01em;
+  margin-bottom: 18px;
+}
+.hero h1 em, .heroTitle em { color: var(--color-accent); }
+.hero p, .heroSubtitle {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+  max-width: 660px;
+}
+@media (max-width: 720px) { .hero { padding: 48px 20px 36px; } }
+
+/* ── Ablauf im Design D ── */
+.choiceSection { background: var(--color-bg-warm); }
+.choiceCard { border-radius: 20px; box-shadow: none; }
+.choiceCard.active { box-shadow: 0 14px 40px rgba(19, 35, 63, 0.14); }
+.choiceCard.active .choiceButton { color: #E3C88E; }
+.choiceIcon { display: none; }
+.choiceTitle { font-family: var(--font-serif); font-weight: 500; font-size: 24px; }
+.timelineSection { background: #FFFFFF; }
+.timelineHeader h2 { font-family: var(--font-serif); font-weight: 500; font-size: clamp(30px, 4vw, 44px); }
+.storyTimeline::before { display: none; }
+.storyStep::before { background: var(--color-border); }
+.stepNumber {
+  background: var(--color-primary);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 18px;
+  border-color: #FFFFFF;
+  box-shadow: 0 0 0 1px var(--color-border);
+}
+.stepLabel { display: none; }
+.storyHeader h2 { font-family: var(--font-serif); font-weight: 500; font-size: clamp(30px, 4vw, 44px); }

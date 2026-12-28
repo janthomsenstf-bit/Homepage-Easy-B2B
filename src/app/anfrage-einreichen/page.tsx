@@ -1,115 +1,98 @@
-import ProcessSteps from '@/components/ProcessSteps'
-import FAQItem from '@/components/FAQItem'
+import Link from 'next/link'
 import Nav from '@/components/ui/Nav'
 import Footer from '@/components/ui/Footer'
 import AnfrageFormular from '@/components/AnfrageFormular'
-import { PROZESS_SUCHENDE_KURZ, FAQ } from '@/lib/content'
+import { HOME_FAQ, WAS_GEHT } from '@/lib/content'
 import styles from './page.module.css'
 
 export const metadata = {
-  title: 'Anfrage einreichen – Easy-B2B',
-  description: 'Reiche deine B2B-Anfrage ein und finde qualifizierte Partner in Deutschland und Dänemark.',
+  title: 'Gesuch aufgeben – Easy B2B',
+  description:
+    'Beschreib, wen du auf der anderen Seite der Grenze suchst. Kostenlos, anonym veröffentlicht und persönlich geprüft.',
 }
 
-export default function AnfrageEinreichenPage() {
+const DANACH = [
+  { titel: 'Wir lesen dein Gesuch', text: 'innerhalb von 48 Stunden, mit Rückfragen, falls etwas fehlt' },
+  { titel: 'Anonym veröffentlicht', text: 'ohne Firmennamen und Kontaktdaten, auf Deutsch und Dänisch' },
+  { titel: 'Interessenten melden sich', text: 'du siehst ihre Karte und entscheidest' },
+  { titel: 'Kontakt bei Ja + Ja', text: 'erst dann gibt es Kontaktdaten, den Betrag siehst du vorher' },
+]
+
+export default function GesuchAufgeben() {
   return (
     <>
       <Nav />
 
-      {/* ── HERO ── */}
-      <section className={styles.hero}>
-        <div className={styles.heroContent}>
-          <h1>Mach den ersten Schritt</h1>
-          <p>Deine konkrete B2B-Anfrage. Echte Partner. Persönlich geprüft.</p>
-        </div>
-      </section>
-
-      {/* ── TIPPS ── */}
-      <section className={`${styles.section} ${styles.sectionOff}`}>
-        <div className={styles.sectionContent}>
-          <h2>Was macht eine gute Anfrage aus?</h2>
-          <div className={styles.tipsGrid}>
-            <div className={styles.tipCard}>
-              <div className={styles.tipNumber}>1</div>
-              <div className={styles.tipTitle}>Sei konkret</div>
-              <div className={styles.tipText}>
-                Nicht „wir suchen einen Partner" sondern „wir suchen einen Logistik-Partner für Transporte nach DK, 3× wöchentlich, min. 10 Jahre Erfahrung".
-              </div>
-            </div>
-            <div className={styles.tipCard}>
-              <div className={styles.tipNumber}>2</div>
-              <div className={styles.tipTitle}>Erzähl von dir</div>
-              <div className={styles.tipText}>
-                Wer bist du? Wie lange machst du das? Was ist deine Haltung? Das zählt mehr als dein Umsatz.
-              </div>
-            </div>
-            <div className={styles.tipCard}>
-              <div className={styles.tipNumber}>3</div>
-              <div className={styles.tipTitle}>Realistische Timeline</div>
-              <div className={styles.tipText}>
-                Wann bist du bereit? Noch eine Idee oder sofort im Markt? Das hilft uns, die richtigen Interessenten zu finden.
-              </div>
-            </div>
+      <main>
+        <section className={styles.head}>
+          <div className={styles.inner}>
+            <p className="eyebrow">— Gesuch aufgeben</p>
+            <h1>
+              Wen suchst du? <em>Erzähl es uns.</em>
+            </h1>
+            <p className={styles.lead}>
+              Beschreib in deinen eigenen Worten, wen du auf der anderen Seite der Grenze suchst, auf Deutsch oder Dänisch.
+              Das dauert etwa zehn Minuten. Dein Gesuch ist kostenlos und erscheint ohne Firmennamen.
+            </p>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ── SICHTBARKEIT ── */}
-      <section className={styles.section}>
-        <div className={styles.sectionContent}>
-          <h2>Wer sieht deine Anfrage?</h2>
-          <div className={styles.visibilityCards}>
-            <div className={styles.visCard}>
-              <div className={styles.visTitle}>🔒 Anonym</div>
-              <p className={styles.visText}>
-                Interessenten sehen deine Branche und Beschreibung, aber nicht deinen Firmennamen. Gut wenn du diskret bleiben möchtest.
+        <section className={styles.body} id="formular">
+          <div className={`${styles.inner} ${styles.layout}`}>
+            <div className={styles.formCol}>
+              <AnfrageFormular />
+              <p className={styles.alt}>
+                Lieber mit Konto, damit du dein Gesuch später bearbeiten kannst?{' '}
+                <Link href="/registrieren">Konto anlegen</Link> oder <Link href="/login">anmelden</Link>.
               </p>
             </div>
-            <div className={styles.visCard}>
-              <div className={styles.visTitle}>🌐 Öffentlich</div>
-              <p className={styles.visText}>
-                Interessenten sehen deinen Namen und deine Website. Das schafft mehr Vertrauen und zieht gezielter an.
-              </p>
+
+            <aside className={styles.aside}>
+              <div className={styles.box}>
+                <span className={styles.boxLabel}>Fünf Fragen</span>
+                <ol className={styles.five}>
+                  {WAS_GEHT.fragen.map(f => (
+                    <li key={f}>{f}</li>
+                  ))}
+                </ol>
+              </div>
+
+              <div className={styles.box}>
+                <span className={styles.boxLabel}>Konkret statt Werbung</span>
+                <p className={styles.no}>„{WAS_GEHT.werbung}“</p>
+                <p className={styles.yes}>„{WAS_GEHT.konkret}“</p>
+              </div>
+
+              <div className={styles.box}>
+                <span className={styles.boxLabel}>Was danach passiert</span>
+                <ol className={styles.after}>
+                  {DANACH.map(d => (
+                    <li key={d.titel}>
+                      <strong>{d.titel}</strong>
+                      <span>{d.text}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section className={styles.faqSection}>
+          <div className={styles.faqInner}>
+            <p className="eyebrow">— Kurz gefragt</p>
+            <h2>Was du vorher wissen solltest.</h2>
+            <div className={styles.faq}>
+              {HOME_FAQ.map((f, i) => (
+                <details key={f.frage} open={i === 0}>
+                  <summary>{f.frage}</summary>
+                  <p>{f.antwort}</p>
+                </details>
+              ))}
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* ── FORMULAR ── */}
-      <section className={`${styles.section} ${styles.sectionOff}`} id="formular">
-        <div className={styles.sectionContent}>
-          <h2>Anfrage einreichen</h2>
-          <p style={{ marginBottom: '32px', color: '#4a4845', fontSize: '15px' }}>
-            Das Formular dauert ca. 5–10 Minuten. Wir prüfen alles persönlich und melden uns innerhalb von 24 Stunden.
-          </p>
-          <AnfrageFormular />
-        </div>
-      </section>
-
-      {/* ── PROZESS ── */}
-      <section className={styles.section}>
-        <div className={styles.sectionContent}>
-          <h2>Was passiert nach dem Einreichen?</h2>
-          <ProcessSteps steps={PROZESS_SUCHENDE_KURZ} variant="vertical" />
-        </div>
-      </section>
-
-      {/* ── FAQ ── */}
-      <section className={`${styles.section} ${styles.sectionOff}`}>
-        <div className={styles.sectionContent}>
-          <h2>Häufige Fragen</h2>
-          <div className={styles.faqList}>
-            {FAQ.map((item, idx) => (
-              <FAQItem
-                key={idx}
-                frage={item.frage}
-                antwort={item.antwort}
-                defaultOpen={idx === 0}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
       <Footer />
     </>

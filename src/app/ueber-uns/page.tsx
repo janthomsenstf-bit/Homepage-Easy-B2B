@@ -15,11 +15,15 @@ export default function UeberUns() {
 
       {/* ── HERO ── */}
       <div className={styles.hero}>
-        <p className="eyebrow eyebrow-amber">Wer dahintersteht</p>
-        <h1>Menschen zusammenbringen.</h1>
+        <div className={styles.heroContent}>
+        <p className="eyebrow">— Wer dahintersteht</p>
+        <h1>
+          Menschen <em>zusammenbringen.</em>
+        </h1>
         <p>
           Wir vernetzen Unternehmen und insbesondere die Menschen hinter den Unternehmen miteinander.
         </p>
+        </div>
       </div>
 
       {/* ── WIE ES ANFING ── */}

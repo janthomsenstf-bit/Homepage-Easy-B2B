@@ -33,7 +33,7 @@ export default function Typisch() {
           dass Deutschland und Dänemark Dinge einfach anders meinen.
         </p>
         <p className={styles.heroBridge}>
-          Easy-B2B kennt beide Seiten – und baut die Brücke dazwischen.
+          Easy B2B kennt beide Seiten – und baut die Brücke dazwischen.
         </p>
       </div>
 
@@ -94,10 +94,12 @@ export default function Typisch() {
 
       {/* ── WARUM EASY-B2B ── */}
       <section className={`sec sec-white ${styles.section}`}>
-        <h2>Warum Easy-B2B?</h2>
+        <h2>
+          Warum <em>Easy B2B?</em>
+        </h2>
         <div className={styles.warumGrid}>
           <div className={styles.warumItem}>
-            <span className={styles.warumIcon}>🧭</span>
+            <span className={styles.warumIcon}>01</span>
             <div>
               <div className={styles.warumTitle}>Wir kennen beide Seiten</div>
               <p className={styles.warumText}>
@@ -107,40 +109,42 @@ export default function Typisch() {
             </div>
           </div>
           <div className={styles.warumItem}>
-            <span className={styles.warumIcon}>🔍</span>
+            <span className={styles.warumIcon}>02</span>
             <div>
-              <div className={styles.warumTitle}>Jan prüft jede Anfrage persönlich</div>
+              <div className={styles.warumTitle}>Ein Mensch liest jedes Gesuch</div>
               <p className={styles.warumText}>
-                Kein Algorithmus entscheidet. Wir stellen nur vor wenn wir sicher sind
-                dass es passt – auf beiden Seiten.
+                Kein Algorithmus entscheidet. Kontaktdaten gibt es erst, wenn beide Seiten
+                Ja gesagt haben.
               </p>
             </div>
           </div>
           <div className={styles.warumItem}>
-            <span className={styles.warumIcon}>🤝</span>
+            <span className={styles.warumIcon}>03</span>
             <div>
-              <div className={styles.warumTitle}>Kein Marktplatz – ein Netzwerk</div>
+              <div className={styles.warumTitle}>Mehr als eine Anzeige</div>
               <p className={styles.warumText}>
-                Der Unterschied liegt in dem was vorher passiert. Wir begleiten die
-                Verbindung – nicht nur die Anfrage.
+                Der Unterschied liegt in dem, was vorher passiert. Wir fragen nach, übersetzen
+                und begleiten bis zum ersten Anruf.
               </p>
             </div>
           </div>
         </div>
-        <Link href="/" className="more">Wie das genau funktioniert →</Link>
+        <Link href="/#ablauf" className="more">Wie das genau funktioniert →</Link>
       </section>
 
       {/* ── CTA ── */}
       <section className={`sec sec-navy ${styles.section}`} style={{ textAlign: 'center' }}>
-        <h2>Diese Situationen kennst du –<br />oder du wirst sie kennen.</h2>
+        <h2>
+          Diese Situationen kennst du – <em style={{ color: '#E3C88E' }}>oder du wirst sie kennen.</em>
+        </h2>
         <p className="sec-intro" style={{ margin: '0 auto 28px', maxWidth: 520 }}>
-          Du musst das nicht alleine navigieren. Wir wissen wie beide Seiten ticken –
-          und wir bringen die richtigen Menschen zusammen.
+          Du musst das nicht alleine navigieren. Wir wissen, wie beide Seiten ticken,
+          und bringen die richtigen Menschen zusammen.
         </p>
         <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-          <Link href="/marktplatz#einreichen" className="btn-amber">Gesuch einreichen →</Link>
-          <Link href="/marktplatz" className="btn-outline" style={{ color: '#e8f0f8', borderColor: 'rgba(255,255,255,.2)' }}>
-            Aktuelle Kooperationen ansehen
+          <Link href="/anfrage-einreichen" className="btn-amber">Gesuch kostenlos aufgeben →</Link>
+          <Link href="/marktplatz" className="btn-outline" style={{ color: '#FFFFFF', borderColor: 'rgba(255,255,255,.2)' }}>
+            Aktuelle Gesuche ansehen
           </Link>
         </div>
       </section>

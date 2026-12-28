@@ -65,8 +65,11 @@ export default function KontaktPage() {
       {/* ── HERO ── */}
       <section className={styles.hero}>
         <div className={styles.heroContent}>
-          <h1>Kontakt zu EasyB2B</h1>
-          <p>Wir freuen uns auf deine Nachricht.</p>
+          <p className="eyebrow">— Kontakt</p>
+          <h1>
+            Schreib uns. <em>Wir melden uns persönlich.</em>
+          </h1>
+          <p>Ob Frage, Idee oder erst mal ein Gespräch: Wir freuen uns auf deine Nachricht.</p>
         </div>
       </section>
 

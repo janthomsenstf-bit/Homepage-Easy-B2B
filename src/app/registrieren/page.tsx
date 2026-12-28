@@ -71,7 +71,7 @@ export default function RegistrierenPage() {
     <div className={styles.wrap}>
       <div className={`${styles.card} ${styles.cardWide}`}>
         <div className={styles.kicker}>Konto anlegen</div>
-        <h1 className={styles.title}>Willkommen bei Easy-B2B</h1>
+        <h1 className={styles.title}>Willkommen bei Easy B2B</h1>
         <p className={styles.lead}>
           Mit einem Konto erstellst du eigene Gesuche, verfolgen deren Stand und bekunden
           Interesse an Anzeigen anderer Unternehmen.

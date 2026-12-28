@@ -56,10 +56,10 @@ export default async function AnzeigeDetailPage({ params }: AnzeigeDetailProps) 
   };
 
   const reifegrad_colors: Record<string, string> = {
-    Idee: "#94a3b8",
-    Konzept: "#f59e0b",
-    Bereit: "#3b82f6",
-    Sofort: "#10b981",
+    Idee: "#C9BCA2",
+    Konzept: "#B8A57E",
+    Bereit: "#9A6B1E",
+    Sofort: "#2E7D5B",
   };
 
   // ── Reifegrad / Konkretisierungsgrad (1-10 Skala) ──
@@ -77,10 +77,10 @@ export default async function AnzeigeDetailPage({ params }: AnzeigeDetailProps) 
   };
 
   const getReifegradColor = (score: number): string => {
-    if (score <= 3) return "#94a3b8";
-    if (score <= 6) return "#f59e0b";
-    if (score <= 8) return "#3b82f6";
-    return "#10b981";
+    if (score <= 3) return "#C9BCA2";
+    if (score <= 6) return "#B8A57E";
+    if (score <= 8) return "#9A6B1E";
+    return "#2E7D5B";
   };
 
   const getReifegradBg = (score: number): string => {
@@ -172,7 +172,7 @@ export default async function AnzeigeDetailPage({ params }: AnzeigeDetailProps) 
                   {getRichtungDisplay(anfrage.richtung)} • {anfrage.branche.name}
                 </p>
                 {anfrage.ziel && (
-                  <p style={{ marginTop: "12px", fontSize: "18px", color: "#0a3d2e", fontWeight: 500, lineHeight: 1.4 }}>
+                  <p style={{ marginTop: "12px", fontSize: "18px", color: "#13233F", fontWeight: 500, lineHeight: 1.4 }}>
                     {anfrage.ziel}
                   </p>
                 )}
@@ -195,7 +195,7 @@ export default async function AnzeigeDetailPage({ params }: AnzeigeDetailProps) 
 
             {/* Reifegrad / Konkretisierungsgrad */}
             <section className={styles.section} style={{ background: reifegradBg, border: `1px solid ${reifegradBorder}`, borderRadius: "12px", padding: "24px 28px" }}>
-              <h2 style={{ color: "#0a3d2e", marginBottom: "6px", fontSize: "18px" }}>Wie konkret ist das Vorhaben?</h2>
+              <h2 style={{ color: "#13233F", marginBottom: "6px", fontSize: "18px" }}>Wie konkret ist das Vorhaben?</h2>
               <p style={{ fontSize: "12px", color: "#888", marginBottom: "16px", fontStyle: "italic" }}>Einschätzung des suchenden Unternehmens</p>
 
               {/* Score + Label */}
@@ -249,7 +249,7 @@ export default async function AnzeigeDetailPage({ params }: AnzeigeDetailProps) 
 
             {/* 2. Von Easy-B2B geklärt */}
             <section className={styles.section} style={{ background: "#f0fdf4", border: "1px solid #bbf7d0", borderRadius: "12px", padding: "24px 28px" }}>
-              <h2 style={{ color: "#0a3d2e", marginBottom: "6px" }}>✓ Von Easy-B2B geklärt</h2>
+              <h2 style={{ color: "#13233F", marginBottom: "6px" }}>✓ Von Easy B2B geklärt</h2>
               <p style={{ fontSize: "12px", color: "#666", marginBottom: "12px", fontStyle: "italic" }}>Diese Angaben wurden im Rahmen der Anfrage mit dem Unternehmen besprochen.</p>
               <p style={{ fontSize: "14px", color: "#15803d", marginBottom: "16px", fontWeight: 500 }}>
                 {klaerungErfuellt} von {klaerung.length} Punkten geklärt — das spart dir Zeit beim Erstkontakt.
@@ -279,7 +279,7 @@ export default async function AnzeigeDetailPage({ params }: AnzeigeDetailProps) 
                 <ul style={{ margin: 0, padding: 0, listStyle: "none" }}>
                   {anfrage.ziele.map((z: string, i: number) => (
                     <li key={i} style={{ display: "flex", gap: "12px", padding: "8px 0", fontSize: "15px", color: "#333", lineHeight: 1.6 }}>
-                      <span style={{ color: "#e8a020", fontWeight: 700, flexShrink: 0, fontSize: "18px" }}>→</span>
+                      <span style={{ color: "#9A6B1E", fontWeight: 700, flexShrink: 0, fontSize: "18px" }}>→</span>
                       <span>{z}</span>
                     </li>
                   ))}
@@ -312,7 +312,7 @@ export default async function AnzeigeDetailPage({ params }: AnzeigeDetailProps) 
                 <ul style={{ margin: 0, padding: 0, listStyle: "none" }}>
                   {anfrage.partnerErwartungen.map((e: string, i: number) => (
                     <li key={i} style={{ display: "flex", gap: "12px", padding: "8px 0", fontSize: "15px", color: "#333", lineHeight: 1.6 }}>
-                      <span style={{ color: "#0a3d2e", fontWeight: 700, flexShrink: 0 }}>●</span>
+                      <span style={{ color: "#13233F", fontWeight: 700, flexShrink: 0 }}>●</span>
                       <span>{e}</span>
                     </li>
                   ))}
@@ -330,7 +330,7 @@ export default async function AnzeigeDetailPage({ params }: AnzeigeDetailProps) 
                     .map(k => {
                       const erfuellt = !!vorbereitung[k];
                       return (
-                        <div key={k} style={{ display: "flex", alignItems: "center", gap: "10px", fontSize: "14px", color: erfuellt ? "#0a3d2e" : "#999" }}>
+                        <div key={k} style={{ display: "flex", alignItems: "center", gap: "10px", fontSize: "14px", color: erfuellt ? "#13233F" : "#999" }}>
                           <span style={{ width: "16px", fontSize: "16px", flexShrink: 0 }}>{erfuellt ? "✓" : "○"}</span>
                           <span>{vorbereitungsLabel[k]}</span>
                         </div>
@@ -376,7 +376,7 @@ export default async function AnzeigeDetailPage({ params }: AnzeigeDetailProps) 
             {/* 11. Bevor du dein Interesse bekundest */}
             <section className={styles.section} style={{ background: "#eff6ff", border: "1px solid #bfdbfe", borderRadius: "12px", padding: "24px 28px" }}>
               <h2 style={{ color: "#13233F", marginBottom: "12px" }}>Bevor du dein Interesse bekundest</h2>
-              <p style={{ fontSize: "14px", color: "#1e40af", marginBottom: "14px", fontWeight: 500 }}>
+              <p style={{ fontSize: "14px", color: "#13233F", marginBottom: "14px", fontWeight: 500 }}>
                 Folgende Informationen werden im Anschluss abgefragt — wir empfehlen, diese vor dem Klick kurz zu überlegen:
               </p>
               <ul style={{ margin: 0, padding: 0, listStyle: "none" }}>
@@ -431,7 +431,7 @@ export default async function AnzeigeDetailPage({ params }: AnzeigeDetailProps) 
               </div>
             </div>
 
-            <div className={styles.card} style={{ background: "#0a3d2e", color: "white" }}>
+            <div className={styles.card} style={{ background: "#13233F", color: "white" }}>
               <h3 className={styles.cardTitle} style={{ color: "white" }}>Interesse bekunden</h3>
               <p className={styles.cardText} style={{ color: "rgba(255,255,255,0.85)" }}>
                 Erzähl uns kurz, warum du gut passt — wir

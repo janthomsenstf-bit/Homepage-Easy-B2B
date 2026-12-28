@@ -8,26 +8,26 @@ interface Branche { id: string; name: string; }
 const SCHRITTE = ['Dein Unternehmen', 'Wen suchst du?', 'Details', 'Kontakt'];
 
 const RICHTUNG_OPTIONEN = [
-  { value: 'de_dk', label: '🇩🇪 → 🇩🇰  Deutschland sucht dänische Partner' },
-  { value: 'dk_de', label: '🇩🇰 → 🇩🇪  Dänemark sucht deutsche Partner' },
+  { value: 'de_dk', label: 'DE → DK · Wir sitzen in Deutschland und suchen in Dänemark' },
+  { value: 'dk_de', label: 'DK → DE · Wir sitzen in Dänemark und suchen in Deutschland' },
 ];
 
 const ART_OPTIONEN = [
-  { value: 'vertrieb',    label: '📦 Vertrieb / Distribution' },
-  { value: 'kooperation', label: '🤝 Kooperation / Partnerschaft' },
-  { value: 'lieferant',   label: '🏭 Lieferant / Zulieferer' },
-  { value: 'kunden',      label: '🛒 Kunden / Abnehmer' },
+  { value: 'vertrieb',    label: 'Vertrieb oder Handel' },
+  { value: 'kooperation', label: 'Kooperation oder Service' },
+  { value: 'lieferant',   label: 'Lieferant oder Produktion' },
+  { value: 'kunden',      label: 'Kunden oder Pilotkunden' },
 ];
 
 const REIFEGRAD_OPTIONEN = [
-  { value: 'idee',    label: '💡 Idee – wir erkunden noch' },
-  { value: 'konzept', label: '📋 Konzept – erste Planung läuft' },
-  { value: 'bereit',  label: '🚀 Bereit – konkrete Partnersuche' },
-  { value: 'sofort',  label: '⚡ Sofort – wir starten umgehend' },
+  { value: 'idee',    label: 'Erste Idee · wir schauen uns um' },
+  { value: 'konzept', label: 'Wir planen · erste Schritte laufen' },
+  { value: 'bereit',  label: 'Gut vorbereitet · wir suchen konkret' },
+  { value: 'sofort',  label: 'Startklar · es kann sofort losgehen' },
 ];
 
 const SICHTBARKEIT_OPTIONEN = [
-  { value: 'anonym',      label: '🔒 Anonym – ohne Firmennamen und Kontaktdaten', sub: 'Produktbilder und Details sind möglich. Eine Wiedererkennung lässt sich nicht ganz ausschließen.' },
+  { value: 'anonym',      label: 'Anonym · ohne Firmennamen und Kontaktdaten', sub: 'Produktbilder und Details sind möglich. Eine Wiedererkennung lässt sich nicht ganz ausschließen.' },
 ];
 
 export default function AnfrageFormular() {
@@ -136,15 +136,15 @@ export default function AnfrageFormular() {
   if (gesendet) {
     return (
       <div className={styles.erfolg}>
-        <div className={styles.erfolgsIcon}>✅</div>
+        <div className={styles.erfolgsIcon} aria-hidden="true">✓</div>
         <h2>Dein Gesuch ist eingegangen.</h2>
         {anzeigenId && <div className={styles.referenz}>Deine Referenz: <strong>{anzeigenId}</strong></div>}
-        <p>Wir prüfen dein Gesuch persönlich und melden uns innerhalb von <strong>1–2 Werktagen</strong>.</p>
+        <p>Wir prüfen dein Gesuch persönlich und melden uns innerhalb von <strong>48 Stunden</strong>.</p>
         <div className={styles.erfolgsSchritte}>
           <div className={styles.erfolgsSchritt}><span>1</span> Wir prüfen deine Angaben</div>
           <div className={styles.erfolgsSchritt}><span>2</span> Freigabe für den Marktplatz</div>
           <div className={styles.erfolgsSchritt}><span>3</span> Interessenten melden sich</div>
-          <div className={styles.erfolgsSchritt}><span>4</span> Wir stellen den Kontakt her</div>
+          <div className={styles.erfolgsSchritt}><span>4</span> Kontaktdaten erst bei Ja + Ja</div>
         </div>
         <p className={styles.erfolgsNote}>Du hast eine Bestätigung per E-Mail bekommen.</p>
       </div>
@@ -167,7 +167,7 @@ export default function AnfrageFormular() {
       </div>
 
       {/* Fehler-Banner */}
-      {fehler && <div className={styles.fehler}>⚠️ {fehler}</div>}
+      {fehler && <div className={styles.fehler}>{fehler}</div>}
 
       {/* ── SCHRITT 1: Unternehmen ── */}
       {schritt === 0 && (
@@ -330,14 +330,14 @@ export default function AnfrageFormular() {
 
           {/* Zusammenfassung */}
           <div className={styles.zusammenfassung}>
-            <div className={styles.zusammenfassungTitel}>📋 Deine Angaben im Überblick</div>
+            <div className={styles.zusammenfassungTitel}>Deine Angaben im Überblick</div>
             <div className={styles.zusammenfassungGrid}>
               <div><span>Firma:</span> {form.firmenname}</div>
               <div><span>Standort:</span> {form.standort}</div>
-              <div><span>Richtung:</span> {form.richtung === 'de_dk' ? '🇩🇪 → 🇩🇰' : '🇩🇰 → 🇩🇪'}</div>
+              <div><span>Richtung:</span> {form.richtung === 'de_dk' ? 'DE → DK' : 'DK → DE'}</div>
               <div><span>Art:</span> {ART_OPTIONEN.find(a => a.value === form.art)?.label}</div>
               <div><span>Reifegrad:</span> {REIFEGRAD_OPTIONEN.find(r => r.value === form.reifegrad)?.label}</div>
-              <div><span>Sichtbarkeit:</span> 🔒 Anonym</div>
+              <div><span>Sichtbarkeit:</span> Anonym</div>
             </div>
           </div>
 
@@ -362,7 +362,7 @@ export default function AnfrageFormular() {
           </button>
         ) : (
           <button className={styles.btnAbsenden} onClick={absenden} disabled={loading}>
-            {loading ? '⏳ Wird gesendet…' : '✅ Anfrage einreichen'}
+            {loading ? 'Wird gesendet …' : 'Gesuch einreichen →'}
           </button>
         )}
       </div>
