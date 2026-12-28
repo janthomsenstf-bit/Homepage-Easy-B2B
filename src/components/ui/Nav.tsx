@@ -8,7 +8,7 @@ import styles from './Nav.module.css'
 // Sprungmarken auf der Startseite (One-Pager)
 const links = [
   { href: '/#fuer-wen',    label: 'Für wen' },
-  { href: '/#gesuche',     label: 'Gesuche' },
+  { href: '/marktplatz',   label: 'Gesuche' },
   { href: '/#ablauf',      label: 'So läuft es' },
   { href: '/#pruefung',    label: 'Wir schauen hin' },
   { href: '/#begegnungen', label: 'Begegnungen' },

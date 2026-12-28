@@ -139,7 +139,7 @@ export default function Home() {
               {FUER_WEN.map(f => (
                 <li key={f.titel}>
                   <Link
-                    href={`/anfrage-einreichen?art=${f.art}&gesucht=${encodeURIComponent(f.titel)}`}
+                    href={`/anfrage-einreichen?art=${f.art}${f.richtung === 'DK → DE' ? '&richtung=dk_de' : f.richtung === 'DE → DK' ? '&richtung=de_dk' : ''}&gesucht=${encodeURIComponent(f.titel)}`}
                     className={styles.tile}
                   >
                     <span className={styles.tileDir}>{f.richtung}</span>
@@ -201,7 +201,7 @@ export default function Home() {
                   <p>{MUSTERANZEIGE.pruefung}</p>
                 </div>
                 <span className={styles.sampleBtn} aria-disabled="true">
-                  Ich interessiere mich
+                  Ich interessiere mich · nur Beispiel
                 </span>
                 <p className={styles.small}>
                   Danach fragen wir dich kurz, was du mitbringst, was noch fehlt und wie dein erster Schritt aussähe.

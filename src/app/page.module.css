@@ -239,8 +239,9 @@
 .sampleCheck strong { color: var(--color-success); }
 .sampleBtn {
   text-align: center;
-  background: var(--color-primary);
-  color: #FFFFFF;
+  background: transparent;
+  border: 1.5px dashed var(--color-primary);
+  color: var(--color-primary);
   font-weight: 600;
   padding: 14px;
   border-radius: 12px;

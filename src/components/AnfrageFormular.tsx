@@ -58,10 +58,12 @@ export default function AnfrageFormular() {
     const params = new URLSearchParams(window.location.search);
     const art = params.get('art') ?? '';
     const gesucht = params.get('gesucht') ?? '';
+    const richtung = params.get('richtung') ?? '';
     setForm(f => ({
       ...f,
       gueltigBis: d.toISOString().split('T')[0],
       art: ART_OPTIONEN.some(o => o.value === art) ? art : f.art,
+      richtung: richtung === 'de_dk' || richtung === 'dk_de' ? richtung : f.richtung,
       beschreibung: gesucht && !f.beschreibung ? `Wir suchen: ${gesucht.slice(0, 80)}. ` : f.beschreibung,
     }));
   }, []);
