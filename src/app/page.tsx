@@ -6,6 +6,7 @@ import Netzwerk from '@/components/home/Netzwerk'
 import IdeenFinden from '@/components/home/IdeenFinden'
 import MusterErklaert from '@/components/home/MusterErklaert'
 import AblaufWarum from '@/components/home/AblaufWarum'
+import MarktplatzVorschau from '@/components/home/MarktplatzVorschau'
 import Einblenden from '@/components/home/Einblenden'
 import SchrittKopf from '@/components/home/SchrittKopf'
 import SchrittLeiste from '@/components/home/SchrittLeiste'
@@ -74,7 +75,7 @@ export default function Home() {
                   Gesuch kostenlos aufgeben →
                 </Link>
                 <Link href="/marktplatz" className={styles.btnLight}>
-                  Gesuche ansehen
+                  Marktplatz ansehen
                 </Link>
               </div>
               <p className={styles.heroNote}>
@@ -233,8 +234,25 @@ export default function Home() {
           </div>
         </section>
 
+        {/* ── MARKTPLATZ ── */}
+        <section id="marktplatz" className={`${styles.section} ${styles.bgWhite}`}>
+          <div className={styles.inner}>
+            <Einblenden>
+              <p className="eyebrow">— Marktplatz</p>
+              <h2>
+                Hier stehen die Gesuche. <em>Anonym und persönlich geprüft.</em>
+              </h2>
+              <p className={b.einleitung}>
+                Auf dem Marktplatz findest du alle freigegebenen Gesuche, ohne Firmennamen und Kontaktdaten. Passt eins zu
+                dir, erzählst du kurz, warum du helfen kannst. Das kostet dich nichts.
+              </p>
+              <MarktplatzVorschau />
+            </Einblenden>
+          </div>
+        </section>
+
         {/* ── 6 · BEGEGNUNGEN ── */}
-        <section id="begegnungen" className={`${styles.section} ${styles.bgWhite}`}>
+        <section id="begegnungen" className={`${styles.section} ${styles.bgCream}`}>
           <div className={`${styles.inner} ${styles.split} ${styles.center}`}>
           <Einblenden>
             <div className={styles.splitMain}>
@@ -267,7 +285,7 @@ export default function Home() {
         </section>
 
         {/* ── 7 · ÜBER UNS ── */}
-        <section id="ueber-uns" className={`${styles.section} ${styles.bgCream}`}>
+        <section id="ueber-uns" className={`${styles.section} ${styles.bgWhite}`}>
           <div className={`${styles.inner} ${styles.split}`}>
           <Einblenden>
             <div className={styles.splitSide}>
@@ -304,7 +322,7 @@ export default function Home() {
         </section>
 
         {/* ── 8 · KURZ GEFRAGT ── */}
-        <section id="fragen" className={`${styles.section} ${styles.bgWhite}`}>
+        <section id="fragen" className={`${styles.section} ${styles.bgCream}`}>
           <div className={`${styles.inner} ${styles.innerNarrow}`}>
           <Einblenden>
             <p className="eyebrow">— Kurz gefragt</p>

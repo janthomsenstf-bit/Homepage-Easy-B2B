@@ -512,3 +512,14 @@ export const NACH_DEM_MATCH_WARUM = [
   { titel: 'Direkt sprechen', text: 'Vertrauen entsteht zwischen den Menschen, nicht über einen Vermittler.' },
   { titel: 'Nachfragen', text: 'So merken wir, ob unsere Vorschläge gut sind, und werden mit jedem Match besser.' },
 ] as const
+
+// Marktplatz: abgelaufene Beispielgesuche. Erfunden, klar als Beispiel gekennzeichnet.
+// Sie zeigen, was man auf dem Marktplatz suchen kann. Über Ergebnisse sagen sie nichts.
+export const ABGELAUFENE_BEISPIELE = [
+  { richtung: 'DK → DE', branche: 'Lebensmittel', titel: 'Räucherei sucht Feinkost-Großhändler im Norden', text: 'Ein Familienbetrieb mit Fischspezialitäten suchte einen Großhändler mit Zugang zu Feinkostläden und Restaurants.' },
+  { richtung: 'DE → DK', branche: 'Handwerk', titel: 'Tischlerei sucht Montagepartner für Ferienhäuser', text: 'Eine Tischlerei mit eigenen Küchen und Einbaumöbeln suchte einen Betrieb, der vor Ort montiert und nacharbeitet.' },
+  { richtung: 'DK → DE', branche: 'Software', titel: 'Software für Handwerker sucht Branchenberater', text: 'Ein kleines Softwareunternehmen suchte Berater, die Handwerksbetriebe kennen und die Software dort vorstellen.' },
+  { richtung: 'DE → DK', branche: 'Energie', titel: 'Solarteur sucht Elektrobetrieb für gemeinsame Aufträge', text: 'Ein Solarbetrieb aus der Grenzregion suchte einen Elektropartner für Aufträge auf der anderen Seite.' },
+  { richtung: 'DK → DE', branche: 'Tourismus', titel: 'Fahrradhersteller sucht Hotels für Radurlaub', text: 'Ein Hersteller von Tourenrädern suchte Hotels, die ihren Gästen Leihräder und geführte Touren anbieten wollten.' },
+  { richtung: 'DE → DK', branche: 'Logistik', titel: 'Onlinehändler sucht Lager mit Versand', text: 'Ein Onlineshop für Outdoor-Ausrüstung suchte ein Lager, das Versand und Rücksendungen übernimmt.' },
+] as const

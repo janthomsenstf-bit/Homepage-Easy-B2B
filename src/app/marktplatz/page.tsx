@@ -4,6 +4,7 @@ import Link from 'next/link'
 import Nav from '@/components/ui/Nav'
 import Footer from '@/components/ui/Footer'
 import AnzeigeCard from '@/components/AnzeigeCard'
+import AbgelaufeneBeispiele from '@/components/AbgelaufeneBeispiele'
 import styles from './page.module.css'
 
 interface Anfrage {
@@ -209,6 +210,24 @@ export default function Marktplatz() {
                 )}
               </>
             )}
+          </div>
+        </section>
+
+        {/* ── ABGELAUFENE BEISPIELE ── */}
+        <section className={styles.abgelaufen}>
+          <div className={styles.inner}>
+            <p className="eyebrow">— Abgelaufen</p>
+            <h2>
+              Abgelaufene Beispiele. <em>Zur Anregung.</em>
+            </h2>
+            <p className={styles.lead}>
+              Diese Gesuche sind abgelaufen. Es sind erfundene Beispiele. Sie zeigen, was man auf dem Marktplatz suchen
+              kann, und vielleicht bringen sie dich auf eine eigene Idee.
+            </p>
+            <AbgelaufeneBeispiele />
+            <p className={styles.mehrIdeen}>
+              Noch mehr Ideen nach Branche findest du <Link href="/#ideen">auf der Startseite →</Link>
+            </p>
           </div>
         </section>
 

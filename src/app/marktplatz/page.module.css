@@ -119,3 +119,11 @@
   .empty { padding: 32px 24px; }
   .closing { padding: 64px 20px; }
 }
+
+/* ── Abgelaufene Beispiele ── */
+.abgelaufen { background: var(--color-bg-cream); padding: 80px 32px; border-top: 1px solid var(--color-border); }
+.abgelaufen h2 { margin-bottom: 4px; }
+.abgelaufen .lead { margin-bottom: 32px; }
+.mehrIdeen { margin-top: 28px; font-size: 15px; color: var(--color-text-secondary); }
+.mehrIdeen a { font-weight: 600; color: var(--color-primary); }
+@media (max-width: 720px) { .abgelaufen { padding: 56px 20px; } }

@@ -446,3 +446,12 @@
   .reiterKnopf { flex: 1; padding: 11px 10px; }
   .schritte li { grid-template-columns: 44px minmax(0, 1fr); }
 }
+
+/* ── Marktplatz auf der Startseite ── */
+.aktuell {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+@media (max-width: 720px) { .aktuell { grid-template-columns: minmax(0, 1fr); } }
