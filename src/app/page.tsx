@@ -3,21 +3,16 @@ import { RichtungFlaggen } from '@/components/ui/Flagge'
 import Nav from '@/components/ui/Nav'
 import Footer from '@/components/ui/Footer'
 import Netzwerk from '@/components/home/Netzwerk'
-import Ablauf from '@/components/home/Ablauf'
+import IdeenFinden from '@/components/home/IdeenFinden'
+import MusterErklaert from '@/components/home/MusterErklaert'
+import AblaufWarum from '@/components/home/AblaufWarum'
 import Einblenden from '@/components/home/Einblenden'
 import SchrittKopf from '@/components/home/SchrittKopf'
 import SchrittLeiste from '@/components/home/SchrittLeiste'
-import {
-  FUER_WEN,
-  HOME_FAQ,
-  LAUFBAND,
-  MUSTERANZEIGE,
-  PRUEFKRITERIEN,
-  REIFE_STUFEN,
-  SITUATIONEN,
-  WAS_GEHT,
-} from '@/lib/content'
+import { HOME_FAQ, LAUFBAND, WAS_GEHT } from '@/lib/content'
+import { KENNST_DU_DAS, NACH_DEM_MATCH, NACH_DEM_MATCH_WARUM } from '@/lib/ideen'
 import styles from './page.module.css'
+import b from '@/components/home/Bereiche.module.css'
 
 export const metadata = {
   title: 'Easy B2B – das deutsch-dänische Unternehmernetzwerk',
@@ -52,29 +47,27 @@ function Icon({ name }: { name: 'lupe' | 'schloss' | 'haken' }) {
 }
 
 export default function Home() {
-  const reifeIndex = REIFE_STUFEN.indexOf(MUSTERANZEIGE.reife)
-
   return (
     <>
       <Nav />
 
       <main id="start">
         {/* ── 1 · START ── */}
-        <section className={styles.hero}>
+        <section id="worum" className={styles.hero}>
           <Netzwerk />
           <div className={styles.heroInner}>
             <div className={styles.heroText}>
               <span className={styles.pill}>
                 <RichtungFlaggen richtung="beide" hoehe={12} />
-                Grenzüberschreitendes Unternehmernetzwerk
+                Deutsch-dänisches Unternehmernetzwerk
               </span>
               <h1 className={styles.heroTitle}>
-                Gute Kontakte entstehen oft zufällig. <em>Wir machen daraus ein System.</em>
+                Gute Geschäftskontakte über die Grenze entstehen oft zufällig. <em>Wir machen daraus ein System.</em>
               </h1>
               <p className={styles.heroSub}>
-                Easy B2B ist ein Netzwerk für Unternehmen aus Deutschland und Dänemark. Wir bringen zusammen, wer auf der
-                anderen Seite der Grenze etwas vorhat, und vor allem die Menschen hinter den Unternehmen. Persönlich
-                geprüft und Schritt für Schritt.
+                Easy B2B verbindet Unternehmen aus Deutschland und Dänemark und vor allem die Menschen dahinter. Du sagst
+                uns, wen du suchst. Wir prüfen dein Anliegen, suchen das passende Gegenüber und stellen euch einander vor.
+                Erst wenn beide Ja sagen, gibt es den Kontakt.
               </p>
               <div className={styles.heroBtns}>
                 <Link href="/anfrage-einreichen" className={styles.btnNavy}>
@@ -98,8 +91,8 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-              <a href="#fuer-wen" className={styles.scrollHinweis}>
-                <span>In vier Schritten erklärt</span>
+              <a href="#ideen" className={styles.scrollHinweis}>
+                <span>So funktioniert es, in vier Schritten</span>
                 <span className={styles.scrollPfeil} aria-hidden="true">↓</span>
               </a>
             </div>
@@ -117,190 +110,125 @@ export default function Home() {
 
         <SchrittLeiste />
 
-        {/* ── SCHRITT 1 · FÜR WELCHE SITUATIONEN ── */}
-        <section id="fuer-wen" className={`${styles.section} ${styles.bgWhite}`}>
+        {/* ── BEREICH 2 · IDEEN FINDEN ── */}
+        <section id="ideen" className={`${styles.section} ${styles.bgCream}`}>
           <div className={styles.inner}>
             <Einblenden>
-              <SchrittKopf nr={1} von={4} eyebrow="Für welche Situationen">
-                Für wen ist das Netzwerk gedacht? <em>Für Momente wie diese.</em>
+              <SchrittKopf nr={2} von={4} eyebrow="Ideen finden">
+                Was suchen andere? <em>Und was könntest du suchen?</em>
               </SchrittKopf>
-            </Einblenden>
-            <ul className={styles.situationen}>
-              {SITUATIONEN.map((s, i) => (
-                <Einblenden as="li" key={s.titel} verzoegerung={(i % 3) * 90}>
-                  <strong>{s.titel}</strong>
-                  <span>{s.text}</span>
-                </Einblenden>
-              ))}
-            </ul>
-            <Einblenden>
-              <p className={styles.weiter}>
-                Erkennst du dich wieder? Im nächsten Schritt siehst du, wie das konkret aussehen kann.
+              <p className={b.einleitung}>
+                Es fehlt selten an Kontakten. Meist fehlt der eine richtige, und jemand, der beide Seiten versteht.
+                Kommt dir einer dieser Sätze bekannt vor?
               </p>
             </Einblenden>
-          </div>
-        </section>
-
-        {/* ── SCHRITT 2 · BEISPIELE ── */}
-        <section id="gesuche" className={`${styles.section} ${styles.bgCream}`}>
-          <div className={styles.inner}>
-            <Einblenden>
-              <SchrittKopf nr={2} von={4} eyebrow="Beispiele">
-                Wen Unternehmen bei uns suchen. <em>Ein paar Beispiele.</em>
-              </SchrittKopf>
-            </Einblenden>
-            <ul className={styles.tiles}>
-              {FUER_WEN.map((f, i) => (
-                <Einblenden as="li" key={f.titel} verzoegerung={(i % 4) * 80}>
-                  <Link
-                    href={`/anfrage-einreichen?art=${f.art}${f.richtung === 'DK → DE' ? '&richtung=dk_de' : f.richtung === 'DE → DK' ? '&richtung=de_dk' : ''}&gesucht=${encodeURIComponent(f.titel)}`}
-                    className={styles.tile}
-                  >
-                    <span className={styles.tileDir}>
-                      <RichtungFlaggen richtung={f.richtung} /> <span>{f.richtung}</span>
-                    </span>
-                    <strong>{f.titel}</strong>
-                    <span>{f.text}</span>
-                    <span className={styles.tileArrow} aria-hidden="true">→</span>
-                  </Link>
+            <ul className={b.kennst}>
+              {KENNST_DU_DAS.map((k, i) => (
+                <Einblenden as="li" key={k.text} verzoegerung={(i % 3) * 90}>
+                  <span aria-hidden="true">{k.emoji}</span>
+                  <span>{k.text}</span>
                 </Einblenden>
               ))}
             </ul>
-            <p className={styles.tilesNote}>
-              Nichts Passendes dabei? <Link href="/anfrage-einreichen">Beschreib einfach, wen du suchst →</Link>
-            </p>
-
             <Einblenden>
-              <h3 className={styles.zwischen}>Und so sieht ein Gesuch auf dem Marktplatz aus:</h3>
+              <h3 className={b.zwischen}>So sehen Gesuche in deiner Branche aus.</h3>
+              <p className={b.zwischenText}>
+                Wähl eine Branche und klapp ein Beispiel auf. Vielleicht entdeckst du einen Partner, an den du noch gar
+                nicht gedacht hast.
+              </p>
+              <IdeenFinden />
             </Einblenden>
-            <Einblenden>
-            <article className={styles.sample}>
-              <div className={styles.sampleMain}>
-                <div className={styles.chips}>
-                  <span className={styles.chipDashed}>Musteranzeige · fiktiv</span>
-                  <span className={styles.chip}><RichtungFlaggen richtung="DK → DE" /> DK → DE</span>
-                  {MUSTERANZEIGE.eckdaten.slice(1).map(e => (
-                    <span key={e.label} className={styles.chip}>
-                      {e.wert}
-                    </span>
-                  ))}
-                </div>
-                <h3 className={styles.sampleTitle}>{MUSTERANZEIGE.titel}</h3>
-                <div className={styles.sampleCols}>
-                  {MUSTERANZEIGE.abschnitte.map(a => (
-                    <div key={a.titel}>
-                      <strong>{a.titel}</strong>
-                      <p>{a.text}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <div className={styles.sampleSide}>
-                <div>
-                  <span className={styles.monoLabel}>Selbsteinschätzung</span>
-                  <ol className={styles.barometer} aria-label={`Selbsteinschätzung: ${MUSTERANZEIGE.reife}`}>
-                    {REIFE_STUFEN.map((s, i) => (
-                      <li key={s} className={i <= reifeIndex ? styles.barOn : ''} title={s} />
-                    ))}
-                  </ol>
-                  <strong>{MUSTERANZEIGE.reife}</strong>
-                  <p>„{MUSTERANZEIGE.reifeBegruendung}“</p>
-                </div>
-                <div className={styles.sampleCheck}>
-                  <strong>✓ Von Easy B2B geprüft</strong>
-                  <p>{MUSTERANZEIGE.pruefung}</p>
-                </div>
-                <span className={styles.sampleBtn} aria-disabled="true">
-                  Ich interessiere mich · nur Beispiel
-                </span>
-                <p className={styles.small}>
-                  Danach fragen wir dich kurz, was du mitbringst, was noch fehlt und wie dein erster Schritt aussähe.
-                </p>
-              </div>
-            </article>
-            </Einblenden>
-
-            <Einblenden>
-            <div className={styles.rules} id="was-geht">
-              <div>
-                <h3>Was darf ich? Was geht nicht?</h3>
-                <div className={styles.compare}>
-                  <div className={styles.no}>
-                    <span>Werbung</span>
-                    <p>„{WAS_GEHT.werbung}“</p>
-                  </div>
-                  <div className={styles.yes}>
-                    <span>Konkret</span>
-                    <p>„{WAS_GEHT.konkret}“</p>
-                  </div>
-                </div>
-                <p className={styles.small}>{WAS_GEHT.nichtErlaubt}</p>
-              </div>
-              <div>
-                <h3>Fünf Fragen führen dich durch dein Gesuch</h3>
-                <ol className={styles.five}>
-                  {WAS_GEHT.fragen.map(f => (
-                    <li key={f}>{f}</li>
-                  ))}
-                </ol>
-              </div>
-            </div>
-            </Einblenden>
-
-            <Link href="/marktplatz" className={styles.more}>
-              Alle aktuellen Gesuche ansehen →
-            </Link>
           </div>
         </section>
 
-        {/* ── SCHRITT 3 · WIE FUNKTIONIERT DAS ── */}
+        {/* ── BEREICH 3 · WIE FUNKTIONIERT DAS ── */}
         <section id="ablauf" className={`${styles.section} ${styles.bgWhite}`}>
           <div className={styles.inner}>
             <Einblenden>
               <SchrittKopf nr={3} von={4} eyebrow="So funktioniert es">
-                Vom Gesuch bis zum <em>ersten Gespräch.</em>
+                So sieht ein gutes Gesuch aus. <em>Und so wird daraus ein Gespräch.</em>
               </SchrittKopf>
+              <p className={b.einleitung}>
+                Ein gutes Gesuch ist konkret und gut vorbereitet. Es sagt, wen du suchst, was du mitbringst und wer du
+                bist. So weiß die andere Seite sofort, ob sie passt, und ihr habt eine gemeinsame Grundlage, bevor ihr
+                überhaupt sprecht.
+              </p>
             </Einblenden>
             <Einblenden>
-              <Ablauf />
+              <MusterErklaert />
+            </Einblenden>
+            <Einblenden>
+              <div className={b.vergleich}>
+                <div className={b.nein}>
+                  <span>Nicht so</span>
+                  <p>„{WAS_GEHT.werbung}“</p>
+                </div>
+                <div className={b.ja}>
+                  <span>Sondern so</span>
+                  <p>„{WAS_GEHT.konkret}“</p>
+                </div>
+              </div>
+            </Einblenden>
+
+            <Einblenden>
+              <h3 className={b.zwischen}>Beide Seiten werden vorbereitet.</h3>
+              <p className={b.zwischenText}>
+                Nicht nur das Gesuch wird geprüft. Auch wer sich meldet, erzählt erst, warum er helfen kann, und wir
+                sprechen mit ihm. Wähl deine Sicht:
+              </p>
+              <AblaufWarum />
+              <p className={b.ablaufSchluss}>
+                Darum ist jedes Kennenlernen bei uns ein vorbereitetes Gespräch und kein Zufallstreffer. Lieber kein
+                Kontakt als ein schlechter.
+              </p>
             </Einblenden>
           </div>
         </section>
 
-        {/* ── SCHRITT 4 · WORAUF WIR ACHTEN ── */}
-        <section id="pruefung" className={`${styles.section} ${styles.bgCream}`}>
-          <div className={`${styles.inner} ${styles.split}`}>
-            <Einblenden className={styles.splitMain}>
-              <SchrittKopf nr={4} von={4} eyebrow="Worauf wir achten">
-                Ein Mensch liest jedes Gesuch, <em>bevor etwas passiert.</em>
+        {/* ── BEREICH 4 · NACH DEM MATCH ── */}
+        <section id="nach-dem-match" className={`${styles.section} ${styles.bgCream}`}>
+          <div className={styles.inner}>
+            <Einblenden>
+              <SchrittKopf nr={4} von={4} eyebrow="Nach dem Match">
+                Ihr habt beide Ja gesagt. <em>Jetzt redet ihr miteinander.</em>
               </SchrittKopf>
-              <p className={styles.lead}>
-                Jedes Gesuch und jede Interessensbekundung wird gelesen, bevor etwas veröffentlicht oder weitergegeben
-                wird. Wir können nachfragen, einen anderen Weg empfehlen oder ablehnen.
-              </p>
-              <dl className={styles.criteria}>
-                {PRUEFKRITERIEN.map(p => (
-                  <div key={p.titel}>
-                    <dt>{p.titel}</dt>
-                    <dd>{p.text}</dd>
-                  </div>
-                ))}
-              </dl>
-              <p className={styles.small}>
-                Die Basisprüfung umfasst Stammdaten, E-Mail, Telefon und ein persönliches Gespräch. Sie ist kein
-                Gütesiegel für Bonität oder Geschäftserfolg.
+              <p className={b.einleitung}>
+                Ein Match ist bei uns kein Datensatz, den man weiterleitet. Es ist der Anfang eines Gesprächs zwischen
+                zwei Menschen, die sich vorher nicht kannten. Darum geben wir beiden etwas mit auf den Weg.
               </p>
             </Einblenden>
-            <Einblenden verzoegerung={150}>
-            <figure className={styles.quote}>
-              <blockquote>
-                „Wir vernetzen Unternehmen und insbesondere die Menschen hinter den Unternehmen miteinander.“
-              </blockquote>
-              <figcaption>
-                <strong>Jan Thomsen</strong>
-                <span>Easy B2B</span>
-              </figcaption>
-            </figure>
+            <ol className={b.zeitleiste}>
+              {NACH_DEM_MATCH.map((s, i) => (
+                <Einblenden as="li" key={s.titel} verzoegerung={i * 90}>
+                  <span className={b.wann}>{s.wann}</span>
+                  <h4>{s.titel}</h4>
+                  <p>{s.text}</p>
+                </Einblenden>
+              ))}
+            </ol>
+            <Einblenden>
+              <div className={b.matchUnten}>
+                <div className={b.warumKasten}>
+                  <h4>Warum das so ist</h4>
+                  <dl>
+                    {NACH_DEM_MATCH_WARUM.map(w => (
+                      <div key={w.titel}>
+                        <dt>{w.titel}</dt>
+                        <dd>{w.text}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+                <div className={b.kosten}>
+                  <h4>Was kostet das?</h4>
+                  <p>
+                    Ein Gesuch aufgeben und stöbern kostet nichts. <strong>Kosten entstehen erst bei Erfolg</strong>, also
+                    wenn beide Seiten Ja gesagt haben und der Kontakt zustande kommt.
+                  </p>
+                  <p>Bevor du Ja sagst, siehst du, ob und was der Kontakt kostet. Du zahlst für ein Ergebnis, nicht für die Hoffnung darauf.</p>
+                  <Link href="/anfrage-einreichen">Jetzt Gesuch aufgeben →</Link>
+                </div>
+              </div>
             </Einblenden>
           </div>
         </section>

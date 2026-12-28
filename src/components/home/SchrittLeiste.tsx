@@ -4,10 +4,10 @@ import { useEffect, useState } from 'react'
 import styles from './Schritte.module.css'
 
 export const SCHRITTE = [
-  { id: 'fuer-wen', label: 'Für welche Situationen' },
-  { id: 'gesuche', label: 'Beispiele' },
+  { id: 'worum', label: 'Worum es geht' },
+  { id: 'ideen', label: 'Ideen finden' },
   { id: 'ablauf', label: 'So funktioniert es' },
-  { id: 'pruefung', label: 'Worauf wir achten' },
+  { id: 'nach-dem-match', label: 'Nach dem Match' },
 ] as const
 
 /** Feste Schritt-Anzeige am Rand (nur auf breiten Bildschirmen). */

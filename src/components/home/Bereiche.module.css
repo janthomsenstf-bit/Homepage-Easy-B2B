@@ -1,0 +1,448 @@
+/* ══════════════════════════════════════════════
+   STARTSEITE · Bereiche 2 bis 4
+   ══════════════════════════════════════════════ */
+
+.btnNavy {
+  display: inline-block;
+  font-weight: 600;
+  padding: 15px 24px;
+  border-radius: 12px;
+  background: var(--color-primary);
+  color: #FFFFFF;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.btnNavy:hover { background: var(--color-primary-light); color: #FFFFFF; transform: translateY(-1px); }
+.linkPfeil { font-weight: 600; color: var(--color-primary); }
+.linkPfeil:hover { color: var(--color-accent-dark); }
+.monoLabel {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.einleitung { font-size: 17px; line-height: 1.75; max-width: 680px; margin-top: 20px; color: var(--color-text-secondary); }
+.zwischen {
+  margin: 72px 0 8px;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 26px;
+  line-height: 1.3;
+  color: var(--color-primary);
+}
+.zwischenText { font-size: 16px; color: var(--color-text-secondary); max-width: 680px; line-height: 1.7; }
+
+/* ── Bereich 2 · Kennst du das? ── */
+.kennst {
+  list-style: none;
+  margin: 36px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 12px;
+}
+.kennst li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--color-primary);
+}
+.kennst li > span:first-child { font-size: 22px; line-height: 1.2; }
+
+/* ── Bereich 2 · Branchen ── */
+.ideen { margin-top: 28px; }
+.branchen { display: flex; flex-wrap: wrap; gap: 8px; }
+.branche {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--color-primary);
+  background: #FFFFFF;
+  border: 1px solid #DCD4C2;
+  border-radius: 999px;
+  padding: 9px 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.branche:hover { border-color: var(--color-accent); }
+.brancheAktiv, .brancheAktiv:hover { background: var(--color-primary); border-color: var(--color-primary); color: #FFFFFF; }
+
+.ideenPanel {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+  gap: 24px;
+  align-items: start;
+  animation: einblenden 0.35s ease;
+}
+@keyframes einblenden { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.karten {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+.karte {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.karte:hover { border-color: #CDBF9F; }
+.karte[open] { border-color: var(--color-accent); box-shadow: 0 8px 24px rgba(19, 35, 63, 0.06); }
+.karte summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 18px 48px 18px 20px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.karte summary::-webkit-details-marker { display: none; }
+.karte summary strong {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.35;
+  color: var(--color-primary);
+}
+.karteLabel {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent-dark);
+}
+.karteMehr {
+  position: absolute;
+  right: 18px;
+  top: 16px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid #DCD4C2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: var(--color-accent-dark);
+  transition: transform 0.2s ease;
+}
+.karte[open] .karteMehr { transform: rotate(45deg); }
+.karte dl { margin: 0; padding: 0 20px 20px; border-top: 1px solid var(--color-border-light); }
+.karte dt {
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.karte dd { margin: 4px 0 0; font-size: 15px; line-height: 1.6; color: var(--color-text-secondary); }
+
+.gedanke {
+  background: var(--color-primary);
+  color: #FFFFFF;
+  border-radius: 16px;
+  padding: 26px;
+  position: sticky;
+  top: 96px;
+}
+.gedanke span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #E3C88E;
+}
+.gedanke p {
+  margin-top: 12px;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  line-height: 1.5;
+  color: #FFFFFF;
+}
+
+.ideenFuss {
+  margin-top: 36px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+}
+.ideenFuss p { flex: 1 1 100%; font-size: 15px; color: var(--color-text-muted); }
+
+/* ── Bereich 3 · Musteranzeige mit Erklärungen ── */
+.punkt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  vertical-align: middle;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.muster {
+  margin-top: 36px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+.anzeige {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  padding: 32px;
+  box-shadow: 0 12px 32px rgba(19, 35, 63, 0.05);
+}
+.anzeigeChips { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; font-weight: 600; }
+.chip { background: #F4F1EA; border-radius: 999px; padding: 5px 12px; display: inline-flex; align-items: center; gap: 8px; }
+.chipFiktiv { border: 1px dashed #B8A57E; color: var(--color-accent-dark); border-radius: 999px; padding: 4px 12px; }
+.anzeigeTitel {
+  margin-top: 20px;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 27px;
+  line-height: 1.3;
+  color: var(--color-primary);
+}
+.eckdaten {
+  margin: 20px 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  background: var(--color-bg-warm);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.eckdaten dt {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.eckdaten dd { margin: 4px 0 0; font-size: 14.5px; font-weight: 600; color: var(--color-primary); line-height: 1.4; }
+.abschnitte { margin-top: 24px; display: grid; gap: 18px; }
+.abschnitte strong { display: inline-flex; align-items: center; gap: 8px; color: var(--color-primary); font-size: 15.5px; }
+.abschnitte p { margin-top: 4px; font-size: 15px; line-height: 1.65; color: var(--color-text-secondary); }
+.anzeigeFuss {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--color-border-light);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.anzeigeFuss p { margin-top: 4px; font-size: 14px; line-height: 1.55; color: var(--color-text-secondary); }
+.anzeigeFuss strong { font-size: 15px; color: var(--color-primary); }
+.barometer { list-style: none; margin: 10px 0 8px; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+.barometer li { height: 8px; border-radius: 4px; background: #DCD4C2; }
+.barometer .barAn { background: var(--color-primary); }
+.geprueft strong { display: inline-flex; align-items: center; gap: 8px; color: var(--color-success); }
+
+.erklaerungen { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.erklaerungen li {
+  display: flex;
+  gap: 14px;
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--color-border-light);
+}
+.erklaerungen li:last-child { border-bottom: none; }
+.erklaerungen .punkt { margin-top: 2px; }
+.erklaerungen strong { font-size: 15.5px; color: var(--color-primary); }
+.erklaerungen p { margin-top: 3px; font-size: 14.5px; line-height: 1.6; color: var(--color-text-secondary); }
+
+.vergleich {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 900px;
+}
+.nein, .ja { border-radius: 14px; padding: 16px 18px; background: #FFFFFF; border: 1px solid var(--color-border); }
+.nein span, .ja span { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; }
+.nein span { color: #B0102A; }
+.ja span { color: var(--color-success); }
+.nein p { margin-top: 4px; text-decoration: line-through; text-decoration-color: rgba(176, 16, 42, 0.4); }
+.ja p { margin-top: 4px; color: var(--color-primary); }
+
+/* ── Bereich 3 · Ablauf mit Reitern ── */
+.ablauf { margin-top: 28px; }
+.reiter {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--color-bg-cream);
+  border-radius: 12px;
+}
+.reiterKnopf {
+  font: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 11px 20px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+.reiterAktiv { background: var(--color-primary); color: #FFFFFF; }
+.schritte {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+  animation: einblenden 0.35s ease;
+}
+.schritte li {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 8px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--color-border-light);
+}
+.schritte li:last-child { border-bottom: none; }
+.schrittNr { font-family: var(--font-serif); font-size: 30px; line-height: 1; color: var(--color-accent); }
+.schritte h4 { font-size: 18px; color: var(--color-primary); }
+.schritte p { margin-top: 6px; font-size: 15.5px; line-height: 1.6; color: var(--color-text-secondary); max-width: 720px; }
+.schritte .warum { font-size: 14.5px; color: var(--color-text-muted); }
+.warum span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent-dark);
+  margin-right: 6px;
+}
+.ablaufSchluss {
+  margin-top: 28px;
+  padding: 22px 24px;
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-bg-warm);
+  border-radius: 0 12px 12px 0;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--color-primary);
+  max-width: 860px;
+}
+
+/* ── Bereich 4 · Nach dem Match ── */
+.zeitleiste {
+  list-style: none;
+  margin: 40px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  position: relative;
+}
+.zeitleiste::before {
+  content: '';
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  top: 11px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-accent), #D9D0BC);
+}
+.zeitleiste li { position: relative; padding-top: 38px; }
+.zeitleiste li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 2px solid var(--color-accent);
+}
+.zeitleiste li:nth-child(3)::before { background: var(--color-accent); }
+.wann {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent-dark);
+}
+.zeitleiste h4 { margin-top: 6px; font-size: 17px; color: var(--color-primary); }
+.zeitleiste p { margin-top: 6px; font-size: 14.5px; line-height: 1.6; color: var(--color-text-secondary); }
+
+.matchUnten {
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.warumKasten { background: #FFFFFF; border: 1px solid var(--color-border); border-radius: 16px; padding: 26px; }
+.warumKasten h4, .kosten h4 { font-family: var(--font-serif); font-weight: 500; font-size: 22px; color: var(--color-primary); }
+.warumKasten dl { margin: 12px 0 0; display: grid; gap: 14px; }
+.warumKasten dt { font-weight: 600; color: var(--color-primary); }
+.warumKasten dd { margin: 2px 0 0; font-size: 15px; line-height: 1.6; color: var(--color-text-secondary); }
+.kosten {
+  background: var(--color-primary);
+  color: #FFFFFF;
+  border-radius: 16px;
+  padding: 26px;
+}
+.kosten h4 { color: #FFFFFF; }
+.kosten p { margin-top: 12px; font-size: 15.5px; line-height: 1.65; color: rgba(255, 255, 255, 0.88); }
+.kosten strong { color: #E3C88E; }
+.kosten a { display: inline-block; margin-top: 18px; font-weight: 600; color: #E3C88E; }
+.kosten a:hover { color: #FFFFFF; }
+
+/* ── Handy und Tablet ── */
+@media (max-width: 1024px) {
+  .ideenPanel, .muster, .matchUnten { grid-template-columns: minmax(0, 1fr); }
+  .gedanke { position: static; }
+  .zeitleiste { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .zeitleiste::before { left: 11px; right: auto; top: 12px; bottom: 12px; width: 2px; height: auto; background: linear-gradient(180deg, var(--color-accent), #D9D0BC); }
+  .zeitleiste li { padding: 0 0 24px 44px; }
+}
+@media (max-width: 720px) {
+  .karten, .vergleich, .anzeigeFuss { grid-template-columns: minmax(0, 1fr); }
+  .branchen { flex-wrap: nowrap; overflow-x: auto; margin-right: -32px; padding: 2px 32px 8px 0; scrollbar-width: none; }
+  .branchen::-webkit-scrollbar { display: none; }
+  .branche { flex-shrink: 0; }
+  .eckdaten { grid-template-columns: minmax(0, 1fr); }
+  .anzeige { padding: 22px; }
+  .anzeigeTitel { font-size: 23px; }
+  .kennst li { font-size: 17px; }
+  .reiter { display: flex; }
+  .reiterKnopf { flex: 1; padding: 11px 10px; }
+  .schritte li { grid-template-columns: 44px minmax(0, 1fr); }
+}
