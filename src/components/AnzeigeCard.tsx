@@ -4,73 +4,69 @@ import styles from './AnzeigeCard.module.css'
 interface AnzeigeCardProps {
   id: string
   richtung: string
+  titel?: string
   branche: string
   beschreibung: string
   reifegrad: string
+  /** 0 bis 3, für die Balkenanzeige; -1 blendet sie aus */
+  reifeStufe?: number
   gueltigBis: string
 }
 
 export default function AnzeigeCard({
   id,
   richtung,
+  titel,
   branche,
   beschreibung,
   reifegrad,
+  reifeStufe = -1,
   gueltigBis,
 }: AnzeigeCardProps) {
-  // Reifegrad Badge Farbe
-  const statusColors: Record<string, string> = {
-    Idee: '#94a3b8',
-    Konzept: '#f59e0b',
-    Bereit: '#3b82f6',
-    Sofort: '#10b981',
-  }
-
-  // Datum formatieren
-  const dateObj = new Date(gueltigBis)
-  const formattedDate = new Intl.DateTimeFormat('de-DE', {
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).format(dateObj)
-
-  // Richtung in Flags
-  const getRichtungDisplay = (r: string) => {
-    if (r === 'DE→DK') return '🇩🇪 → 🇩🇰'
-    if (r === 'DK→DE') return '🇩🇰 → 🇩🇪'
-    return r
-  }
+  const datum = new Date(gueltigBis)
+  const bis = Number.isNaN(datum.getTime())
+    ? null
+    : new Intl.DateTimeFormat('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' }).format(datum)
 
   return (
-    <div className={styles.card}>
-      <div className={styles.header}>
-        <span className={styles.id}>{id}</span>
-        <span className={styles.richtung}>{getRichtungDisplay(richtung)}</span>
+    <article className={styles.card}>
+      <div className={styles.chips}>
+        <span className={styles.dir}>{richtung}</span>
+        {branche && <span className={styles.chip}>{branche}</span>}
+        <span className={styles.ref}>{id}</span>
       </div>
 
-      <div className={styles.branche}>{branche}</div>
+      {titel && <h3 className={styles.titel}>{titel}</h3>}
+      <p className={styles.text}>{beschreibung}</p>
 
-      <p className={styles.beschreibung}>{beschreibung}</p>
-
-      <div className={styles.footer}>
-        <div className={styles.status}>
-          <span
-            className={styles.statusDot}
-            style={{ background: statusColors[reifegrad] || '#ccc' }}
-          />
-          <span className={styles.statusText}>{reifegrad}</span>
+      <div className={styles.meta}>
+        <div>
+          <span className={styles.label}>Selbsteinschätzung</span>
+          {reifeStufe >= 0 && (
+            <span className={styles.bars} aria-hidden="true">
+              {[0, 1, 2, 3].map(i => (
+                <span key={i} className={i <= reifeStufe ? styles.barOn : ''} />
+              ))}
+            </span>
+          )}
+          <strong>{reifegrad}</strong>
         </div>
-        <span className={styles.gueltig}>Bis {formattedDate}</span>
+        {bis && (
+          <div className={styles.right}>
+            <span className={styles.label}>Gültig bis</span>
+            <strong>{bis}</strong>
+          </div>
+        )}
       </div>
 
       <div className={styles.actions}>
-        <Link href={`/anzeige/${id}`} className={styles.detailLink}>
-          Details
+        <Link href={`/anzeige/${id}`} className={styles.detail}>
+          Ganzes Gesuch lesen
         </Link>
         <Link href={`/interesse/${id}`} className={styles.cta}>
-          Interesse bekunden →
+          Ich interessiere mich →
         </Link>
       </div>
-    </div>
+    </article>
   )
 }

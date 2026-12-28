@@ -10,221 +10,225 @@ interface Anfrage {
   id: string
   anzeigenId: string
   richtung: string
+  ziel?: string | null
   branche: { name: string }
   beschreibung: string
   reifegrad: string
   gueltigBis: string
-  status: string
-  sichtbarkeit: string
+}
+
+// Werte aus der Datenbank und ihre Anzeige
+const RICHTUNGEN = [
+  { value: 'dk_de', label: 'DK → DE', lang: 'Dänemark sucht in Deutschland' },
+  { value: 'de_dk', label: 'DE → DK', lang: 'Deutschland sucht in Dänemark' },
+]
+const REIFE_LABEL: Record<string, string> = {
+  idee: 'Erste Idee',
+  konzept: 'Wir planen',
+  bereit: 'Gut vorbereitet',
+  sofort: 'Startklar',
 }
 
 export default function Marktplatz() {
-  // State für Anfragen und Loading
   const [anfragen, setAnfragen] = useState<Anfrage[]>([])
   const [loading, setLoading] = useState(true)
-  const [error, setError] = useState<string | null>(null)
+  const [fehler, setFehler] = useState(false)
 
-  // Filter State
   const [richtung, setRichtung] = useState<string | null>(null)
   const [branche, setBranche] = useState<string | null>(null)
   const [reifegrad, setReifegrad] = useState<string | null>(null)
 
-  // Lade Anfragen beim Mounten
   useEffect(() => {
-    const fetchAnfragen = async () => {
-      try {
-        setLoading(true)
-        const response = await fetch('/api/anfragen')
-        if (!response.ok) throw new Error('Fehler beim Laden der Anfragen')
-
-        const data = await response.json()
-
-        // Filtere nur aktive und öffentliche/anonyme Anfragen
-        const publicAnfragen = data.filter(
-          (a: Anfrage) =>
-            a.status === 'aktiv' &&
-            (a.sichtbarkeit === 'oeffentlich' || a.sichtbarkeit === 'anonym')
-        )
-
-        setAnfragen(publicAnfragen)
-      } catch (err) {
-        setError(err instanceof Error ? err.message : 'Ein Fehler ist aufgetreten')
-      } finally {
-        setLoading(false)
-      }
-    }
-
-    fetchAnfragen()
+    // Die Schnittstelle liefert nur freigegebene, anonyme und noch gültige Gesuche.
+    fetch('/api/anfragen')
+      .then(r => {
+        if (!r.ok) throw new Error()
+        return r.json()
+      })
+      .then((data: Anfrage[]) => setAnfragen(Array.isArray(data) ? data : []))
+      .catch(() => setFehler(true))
+      .finally(() => setLoading(false))
   }, [])
 
-  // Konvertiere Richtung von DB-Format zu Anzeigeformat
-  const convertRichtung = (dbRichtung: string): string => {
-    if (dbRichtung === 'de_dk') return 'DE→DK'
-    if (dbRichtung === 'dk_de') return 'DK→DE'
-    return dbRichtung
-  }
-
-  // Gefilterte Anfragen basierend auf Filter-State
-  const filteredAnfragen = anfragen.filter(a => {
-    if (richtung && convertRichtung(a.richtung) !== richtung) return false
-    if (branche && a.branche.name !== branche) return false
+  const gefiltert = anfragen.filter(a => {
+    if (richtung && a.richtung !== richtung) return false
+    if (branche && a.branche?.name !== branche) return false
     if (reifegrad && a.reifegrad !== reifegrad) return false
     return true
   })
 
-  // Sammle eindeutige Branchen aus den geladenen Anfragen
-  const uniqueBranchen = Array.from(
-    new Set(anfragen.map(a => a.branche.name))
-  ).sort()
-
-  const handleClearFilters = () => {
+  const branchen = Array.from(new Set(anfragen.map(a => a.branche?.name).filter(Boolean))).sort() as string[]
+  const aktiveFilter = [richtung, branche, reifegrad].filter(Boolean).length
+  const zuruecksetzen = () => {
     setRichtung(null)
     setBranche(null)
     setReifegrad(null)
   }
 
-  const activeFilters = [richtung, branche, reifegrad].filter(Boolean).length
-
   return (
     <>
       <Nav />
 
-      {/* ── HERO ── */}
-      <section className={styles.hero}>
-        <div className={styles.heroContent}>
-          <h1>Marktplatz</h1>
-          <p>Aktuelle B2B-Anfragen – kuratiert und persönlich geprüft.</p>
-        </div>
-      </section>
-
-      {/* ── FILTER ── */}
-      <div className={styles.filterBar}>
-        <div className={styles.filterContent}>
-          <div className={styles.filterGroup}>
-            <label className={styles.filterLabel}>Richtung</label>
-            <select
-              value={richtung || ''}
-              onChange={(e) => setRichtung(e.target.value || null)}
-              className={styles.filterSelect}
-              disabled={loading}
-            >
-              <option value="">Alle</option>
-              <option value="DE→DK">🇩🇪 → 🇩🇰 Deutschland → Dänemark</option>
-              <option value="DK→DE">🇩🇰 → 🇩🇪 Dänemark → Deutschland</option>
-            </select>
+      <main>
+        {/* ── KOPF ── */}
+        <section className={styles.head}>
+          <div className={styles.inner}>
+            <p className="eyebrow">— Marktplatz</p>
+            <h1>
+              Aktuelle Gesuche. <em>Persönlich geprüft.</em>
+            </h1>
+            <p className={styles.lead}>
+              Hier stehen alle freigegebenen Gesuche, ohne Firmennamen und Kontaktdaten. Passt eins zu dir? Dann erklär kurz,
+              warum. Für dich ist das kostenlos.
+            </p>
           </div>
+        </section>
 
-          <div className={styles.filterGroup}>
-            <label className={styles.filterLabel}>Branche</label>
-            <select
-              value={branche || ''}
-              onChange={(e) => setBranche(e.target.value || null)}
-              className={styles.filterSelect}
-              disabled={loading}
-            >
-              <option value="">Alle</option>
-              {uniqueBranchen.map((b) => (
-                <option key={b} value={b}>
-                  {b}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className={styles.filterGroup}>
-            <label className={styles.filterLabel}>Reifegrad</label>
-            <select
-              value={reifegrad || ''}
-              onChange={(e) => setReifegrad(e.target.value || null)}
-              className={styles.filterSelect}
-              disabled={loading}
-            >
-              <option value="">Alle</option>
-              <option value="Idee">Idee</option>
-              <option value="Konzept">Konzept</option>
-              <option value="Bereit">Bereit</option>
-              <option value="Sofort">Sofort</option>
-            </select>
-          </div>
-
-          {activeFilters > 0 && (
-            <button
-              onClick={handleClearFilters}
-              className={styles.clearFiltersBtn}
-              disabled={loading}
-            >
-              Filter löschen ({activeFilters})
-            </button>
-          )}
-        </div>
-      </div>
-
-      {/* ── ERGEBNISSE ── */}
-      <section className={styles.section}>
-        <div className={styles.sectionContent}>
-          {loading ? (
-            <div className={styles.resultHeader}>
-              <p className={styles.resultInfo}>Anfragen werden geladen...</p>
-            </div>
-          ) : error ? (
-            <div className={styles.emptyState}>
-              <div className={styles.emptyIcon}>⚠️</div>
-              <h3>Fehler beim Laden</h3>
-              <p>{error}</p>
-              <button onClick={() => window.location.reload()} className="btn-primary">
-                Seite neu laden
+        {/* ── FILTER ── */}
+        <div className={styles.filterBar}>
+          <div className={`${styles.inner} ${styles.filters}`}>
+            <div className={styles.chipGroup} role="group" aria-label="Richtung">
+              <button
+                type="button"
+                className={`${styles.chip} ${!richtung ? styles.chipOn : ''}`}
+                aria-pressed={!richtung}
+                onClick={() => setRichtung(null)}
+              >
+                Beide Richtungen
               </button>
+              {RICHTUNGEN.map(r => (
+                <button
+                  key={r.value}
+                  type="button"
+                  title={r.lang}
+                  className={`${styles.chip} ${richtung === r.value ? styles.chipOn : ''}`}
+                  aria-pressed={richtung === r.value}
+                  onClick={() => setRichtung(richtung === r.value ? null : r.value)}
+                >
+                  {r.label}
+                </button>
+              ))}
             </div>
-          ) : (
-            <>
-              <div className={styles.resultHeader}>
-                <h2>
-                  {filteredAnfragen.length} Anfrage{filteredAnfragen.length !== 1 ? 'n' : ''}
-                </h2>
-                <p className={styles.resultInfo}>
-                  {activeFilters > 0 ? `${activeFilters} Filter aktiv` : 'Alle Anfragen'}
-                </p>
-              </div>
 
-              {filteredAnfragen.length > 0 ? (
-                <div className={styles.anzeigeGrid}>
-                  {filteredAnfragen.map((anzeige) => (
-                    <AnzeigeCard
-                      key={anzeige.id}
-                      id={anzeige.anzeigenId}
-                      richtung={convertRichtung(anzeige.richtung)}
-                      branche={anzeige.branche.name}
-                      beschreibung={anzeige.beschreibung}
-                      reifegrad={anzeige.reifegrad}
-                      gueltigBis={anzeige.gueltigBis}
-                    />
-                  ))}
-                </div>
-              ) : (
-                <div className={styles.emptyState}>
-                  <div className={styles.emptyIcon}>🔍</div>
-                  <h3>Keine Anfragen gefunden</h3>
-                  <p>Versuche andere Filter oder schau später wieder vorbei.</p>
-                  <button onClick={handleClearFilters} className="btn-primary">
-                    Alle Anfragen anzeigen
+            <label className={styles.select}>
+              <span>Branche</span>
+              <select value={branche ?? ''} onChange={e => setBranche(e.target.value || null)} disabled={loading}>
+                <option value="">Alle</option>
+                {branchen.map(b => (
+                  <option key={b} value={b}>
+                    {b}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <label className={styles.select}>
+              <span>Wie weit</span>
+              <select value={reifegrad ?? ''} onChange={e => setReifegrad(e.target.value || null)} disabled={loading}>
+                <option value="">Alle</option>
+                {Object.entries(REIFE_LABEL).map(([v, l]) => (
+                  <option key={v} value={v}>
+                    {l}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            {aktiveFilter > 0 && (
+              <button type="button" className={styles.reset} onClick={zuruecksetzen}>
+                Filter zurücksetzen ({aktiveFilter})
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* ── ERGEBNISSE ── */}
+        <section className={styles.results}>
+          <div className={styles.inner}>
+            {loading ? (
+              <p className={styles.count}>Gesuche werden geladen …</p>
+            ) : fehler ? (
+              <div className={styles.empty}>
+                <h2>Die Gesuche lassen sich gerade nicht laden.</h2>
+                <p>Bitte versuch es in ein paar Minuten noch einmal. Klappt es dann immer noch nicht, schreib uns kurz.</p>
+                <div className={styles.emptyBtns}>
+                  <button type="button" className={styles.btnNavy} onClick={() => window.location.reload()}>
+                    Seite neu laden
                   </button>
+                  <Link href="/kontakt" className={styles.btnLight}>
+                    Kontakt
+                  </Link>
                 </div>
-              )}
-            </>
-          )}
-        </div>
-      </section>
+              </div>
+            ) : (
+              <>
+                <p className={styles.count}>
+                  {gefiltert.length === 1 ? '1 Gesuch' : `${gefiltert.length} Gesuche`}
+                  {aktiveFilter > 0 ? ' mit deinen Filtern' : ''}
+                </p>
 
-      {/* ── CTA: SELBST ANFRAGE EINREICHEN ── */}
-      <section className={styles.ctaSection}>
-        <div className={styles.ctaContent}>
-          <h2>Du hast selbst etwas anzubieten?</h2>
-          <p>Reiche deine Anfrage ein und finde qualifizierte Partner.</p>
-          <Link href="/anfrage-einreichen" className="btn-primary">
-            Anfrage einreichen →
-          </Link>
-        </div>
-      </section>
+                {gefiltert.length > 0 ? (
+                  <div className={styles.grid}>
+                    {gefiltert.map(a => (
+                      <AnzeigeCard
+                        key={a.id}
+                        id={a.anzeigenId}
+                        richtung={RICHTUNGEN.find(r => r.value === a.richtung)?.label ?? a.richtung}
+                        titel={a.ziel ?? undefined}
+                        branche={a.branche?.name ?? ''}
+                        beschreibung={a.beschreibung}
+                        reifegrad={REIFE_LABEL[a.reifegrad] ?? a.reifegrad}
+                        reifeStufe={Object.keys(REIFE_LABEL).indexOf(a.reifegrad)}
+                        gueltigBis={a.gueltigBis}
+                      />
+                    ))}
+                  </div>
+                ) : anfragen.length > 0 ? (
+                  <div className={styles.empty}>
+                    <h2>Kein Gesuch passt zu diesen Filtern.</h2>
+                    <p>Probier eine andere Auswahl oder schau später wieder vorbei.</p>
+                    <div className={styles.emptyBtns}>
+                      <button type="button" className={styles.btnNavy} onClick={zuruecksetzen}>
+                        Alle Gesuche zeigen
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <div className={styles.empty}>
+                    <h2>Gerade ist kein Gesuch veröffentlicht.</h2>
+                    <p>
+                      Neue Gesuche kommen laufend dazu. Du suchst selbst jemanden auf der anderen Seite der Grenze? Dann sei
+                      das erste.
+                    </p>
+                    <div className={styles.emptyBtns}>
+                      <Link href="/anfrage-einreichen" className={styles.btnNavy}>
+                        Gesuch kostenlos aufgeben →
+                      </Link>
+                    </div>
+                  </div>
+                )}
+              </>
+            )}
+          </div>
+        </section>
+
+        {/* ── ABSCHLUSS ── */}
+        <section className={styles.closing}>
+          <div className={`${styles.inner} ${styles.closingInner}`}>
+            <h2>
+              Du suchst selbst jemanden? <em>Erzähl es uns.</em>
+            </h2>
+            <div className={styles.emptyBtns}>
+              <Link href="/anfrage-einreichen" className={styles.btnGold}>
+                Gesuch kostenlos aufgeben →
+              </Link>
+              <Link href="/#ablauf" className={styles.btnGhost}>
+                So läuft es
+              </Link>
+            </div>
+          </div>
+        </section>
+      </main>
 
       <Footer />
     </>
