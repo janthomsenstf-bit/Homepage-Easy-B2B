@@ -20,14 +20,24 @@
 .logo { text-decoration: none; flex: 0 0 auto; }
 .logoMark {
   display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--font-serif);
-  font-weight: 600;
-  font-size: 22px;
+  flex-direction: column;
+  align-items: stretch;
+  line-height: 1;
   color: var(--color-primary);
 }
+.logoText {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 24px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.logoB2B { color: var(--color-accent); }
+.logoFaden { display: block; width: 100%; height: 9px; margin-top: 3px; overflow: visible; }
+.logoPunkt { fill: var(--color-accent); }
 .logoLight { color: #FFFFFF; }
+.logoLight .logoB2B { color: #E3C88E; }
+.logoLight .logoPunkt { fill: #E3C88E; }
 
 .links {
   display: flex;

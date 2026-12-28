@@ -15,13 +15,18 @@ const links = [
 ]
 
 export function Logo({ light = false }: { light?: boolean }) {
+  // Wortmarke: Schriftzug, darunter ein feiner Faden von Rot (Dänemark) zu Gold (Deutschland).
   return (
     <span className={`${styles.logoMark} ${light ? styles.logoLight : ''}`}>
-      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
-        <circle cx="11" cy="17" r="9" fill="#C8102E" />
-        <circle cx="23" cy="17" r="9" fill="none" stroke={light ? '#FFFFFF' : '#13233F'} strokeWidth="2.5" />
+      <span className={styles.logoText}>
+        Easy <span className={styles.logoB2B}>B2B</span>
+      </span>
+      <svg className={styles.logoFaden} viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M4 3.5 Q50 11 96 3.5" fill="none" stroke="currentColor" strokeOpacity="0.5"
+          strokeWidth="1.1" vectorEffect="non-scaling-stroke" />
+        <circle cx="4" cy="3.5" r="2.6" fill="#C8102E" />
+        <circle cx="96" cy="3.5" r="2.6" className={styles.logoPunkt} />
       </svg>
-      <span>Easy B2B</span>
     </span>
   )
 }
