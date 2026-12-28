@@ -23,13 +23,10 @@ export default function Datenschutz() {
       <address>
         Jan Thomsen · Easy B2B
         <br />
-        Dorfstraße 15 · 24975 Maasbüll · Deutschland
+        Hauptstraße 24a · 24986 Mittelangeln · Deutschland
         <br />
-        E-Mail: jan@easy-b2b.net
+        E-Mail: kontakt@easy-b2b.de
       </address>
-      <p>
-        <Pruefen>Anschrift und E-Mail wie im Impressum bestätigen.</Pruefen>
-      </p>
 
       <h2>2. Aufruf der Webseite</h2>
       <p>

@@ -7,9 +7,9 @@ export const SITE = {
   name: 'EasyB2B',
   tagline: 'Konkrete B2B-Anfragen. Echte Unternehmen. Direkte Vermittlung.',
   kernsatz: 'Wir verbinden konkrete Anfragen mit passenden Unternehmen – persönlich geprüft, nicht automatisiert.',
-  email: 'anfragen@easyb2b.de',
-  phone: '+49 40 123456',
-  address: 'Grindelberg 20, Hamburg, 20144 Deutschland',
+  email: 'kontakt@easy-b2b.de',
+  phone: '', // keine Telefonnummer veröffentlichen, solange Jan keine freigibt
+  address: 'Hauptstraße 24a, 24986 Mittelangeln, Deutschland',
   jan: {
     name: 'Jan Thomsen',
     role: 'Gründer & Matchmaker',

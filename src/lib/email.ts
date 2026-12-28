@@ -7,8 +7,8 @@ const resend = process.env.RESEND_API_KEY
   ? new Resend(process.env.RESEND_API_KEY)
   : null;
 
-const FROM = process.env.RESEND_FROM_EMAIL || 'Easy-B2B <noreply@easyb2b.de>';
-const OPERATOR = process.env.OPERATOR_EMAIL || 'operator@easyb2b.de';
+const FROM = process.env.RESEND_FROM_EMAIL || 'Easy-B2B <noreply@easy-b2b.de>';
+const OPERATOR = process.env.OPERATOR_EMAIL || 'kontakt@easy-b2b.de';
 
 // ─── Hilfsfunktionen ────────────────────────────────────────────
 
