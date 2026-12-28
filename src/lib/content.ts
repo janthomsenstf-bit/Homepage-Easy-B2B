@@ -1456,3 +1456,13 @@ export const LAUFBAND = [
   'Erster Anruf in drei Tagen',
   'Keine Sponsoren',
 ]
+
+// Startseite, Schritt 1: Für welche Situationen das Netzwerk gedacht ist.
+export const SITUATIONEN = [
+  { titel: 'Du willst im Nachbarland verkaufen', text: 'aber dir fehlen dort die Kontakte, die Türen öffnen.' },
+  { titel: 'Du suchst etwas, das es nur drüben gibt', text: 'einen Lieferanten, ein Produkt, eine Spezialität oder Fachwissen.' },
+  { titel: 'Du hast etwas anzubieten', text: 'freie Kapazitäten, ein Angebot oder Erfahrung, die auf der anderen Seite fehlt.' },
+  { titel: 'Du baust drüben gerade etwas auf', text: 'eine Niederlassung oder Gründung, und brauchst erste Kunden und Partner.' },
+  { titel: 'Du denkst an ein gemeinsames Projekt', text: 'eine Kooperation, die zwei Unternehmen allein nicht schaffen würden.' },
+  { titel: 'Du willst erst mal verstehen, wie es drüben läuft', text: 'ein offenes Gespräch mit jemandem, der den Markt kennt.' },
+]

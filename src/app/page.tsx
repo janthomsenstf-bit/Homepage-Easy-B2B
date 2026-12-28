@@ -4,22 +4,25 @@ import Nav from '@/components/ui/Nav'
 import Footer from '@/components/ui/Footer'
 import Netzwerk from '@/components/home/Netzwerk'
 import Ablauf from '@/components/home/Ablauf'
+import Einblenden from '@/components/home/Einblenden'
+import SchrittKopf from '@/components/home/SchrittKopf'
+import SchrittLeiste from '@/components/home/SchrittLeiste'
 import {
-  BEISPIEL_GESUCHE,
   FUER_WEN,
   HOME_FAQ,
   LAUFBAND,
   MUSTERANZEIGE,
   PRUEFKRITERIEN,
   REIFE_STUFEN,
+  SITUATIONEN,
   WAS_GEHT,
 } from '@/lib/content'
 import styles from './page.module.css'
 
 export const metadata = {
-  title: 'Easy B2B – Wen suchst du auf der anderen Seite der Grenze?',
+  title: 'Easy B2B – das deutsch-dänische Unternehmernetzwerk',
   description:
-    'Easy B2B bringt Unternehmen aus Deutschland und Dänemark zusammen, die ein konkretes Anliegen haben. Persönlich geprüft, anonym veröffentlicht, Kontakt erst wenn beide Ja sagen.',
+    'Easy B2B ist ein grenzüberschreitendes Unternehmernetzwerk für Deutschland und Dänemark. Wir machen aus Zufallskontakten ein System und bringen Unternehmen und die Menschen dahinter zusammen.',
 }
 
 const VERTRAUEN = [
@@ -63,15 +66,15 @@ export default function Home() {
             <div className={styles.heroText}>
               <span className={styles.pill}>
                 <RichtungFlaggen richtung="beide" hoehe={12} />
-                Geprüfter B2B-Marktplatz für Deutschland und Dänemark
+                Grenzüberschreitendes Unternehmernetzwerk
               </span>
               <h1 className={styles.heroTitle}>
-                <em>Wen suchst du</em> auf der anderen Seite der Grenze?
+                Gute Kontakte entstehen oft zufällig. <em>Wir machen daraus ein System.</em>
               </h1>
               <p className={styles.heroSub}>
-                Easy B2B bringt Unternehmen aus Deutschland und Dänemark zusammen. Du suchst einen Vertriebspartner,
-                Lieferanten oder Kunden im Nachbarland? Beschreib uns dein Vorhaben. Wir schauen persönlich hin, fragen nach
-                und stellen dir interessierte Kontakte vor, wenn es fachlich passt.
+                Easy B2B ist ein Netzwerk für Unternehmen aus Deutschland und Dänemark. Wir bringen zusammen, wer auf der
+                anderen Seite der Grenze etwas vorhat, und vor allem die Menschen hinter den Unternehmen. Persönlich
+                geprüft und Schritt für Schritt.
               </p>
               <div className={styles.heroBtns}>
                 <Link href="/anfrage-einreichen" className={styles.btnNavy}>
@@ -95,31 +98,11 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
+              <a href="#fuer-wen" className={styles.scrollHinweis}>
+                <span>In vier Schritten erklärt</span>
+                <span className={styles.scrollPfeil} aria-hidden="true">↓</span>
+              </a>
             </div>
-
-            <aside className={styles.board} aria-label="Beispiele für Gesuche">
-              <div className={styles.boardHead}>
-                <span>So sehen Gesuche aus</span>
-                <span className={styles.muted}>Beispiele</span>
-              </div>
-              <ul className={styles.boardList}>
-                {BEISPIEL_GESUCHE.map(g => (
-                  <li key={g.titel}>
-                    <span className={styles.dir}><RichtungFlaggen richtung={g.richtung} /></span>
-                    <div>
-                      <strong>{g.titel}</strong>
-                      <span>{g.ort}</span>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-              <p className={styles.boardNote}>
-                Wir starten gerade. Die ersten echten Gesuche werden jetzt geprüft und erscheinen dann im Marktplatz.
-              </p>
-              <Link href="/marktplatz" className={styles.boardLink}>
-                Zum Marktplatz →
-              </Link>
-            </aside>
           </div>
         </section>
 
@@ -132,16 +115,43 @@ export default function Home() {
           </div>
         </div>
 
-        {/* ── 2 · FÜR WEN IST DAS? ── */}
+        <SchrittLeiste />
+
+        {/* ── SCHRITT 1 · FÜR WELCHE SITUATIONEN ── */}
         <section id="fuer-wen" className={`${styles.section} ${styles.bgWhite}`}>
           <div className={styles.inner}>
-            <p className="eyebrow">— Für wen ist das?</p>
-            <h2>
-              Wen suchst du? <em>Ein paar Ideen.</em>
-            </h2>
+            <Einblenden>
+              <SchrittKopf nr={1} von={4} eyebrow="Für welche Situationen">
+                Für wen ist das Netzwerk gedacht? <em>Für Momente wie diese.</em>
+              </SchrittKopf>
+            </Einblenden>
+            <ul className={styles.situationen}>
+              {SITUATIONEN.map((s, i) => (
+                <Einblenden as="li" key={s.titel} verzoegerung={(i % 3) * 90}>
+                  <strong>{s.titel}</strong>
+                  <span>{s.text}</span>
+                </Einblenden>
+              ))}
+            </ul>
+            <Einblenden>
+              <p className={styles.weiter}>
+                Erkennst du dich wieder? Im nächsten Schritt siehst du, wie das konkret aussehen kann.
+              </p>
+            </Einblenden>
+          </div>
+        </section>
+
+        {/* ── SCHRITT 2 · BEISPIELE ── */}
+        <section id="gesuche" className={`${styles.section} ${styles.bgCream}`}>
+          <div className={styles.inner}>
+            <Einblenden>
+              <SchrittKopf nr={2} von={4} eyebrow="Beispiele">
+                Wen Unternehmen bei uns suchen. <em>Ein paar Beispiele.</em>
+              </SchrittKopf>
+            </Einblenden>
             <ul className={styles.tiles}>
-              {FUER_WEN.map(f => (
-                <li key={f.titel}>
+              {FUER_WEN.map((f, i) => (
+                <Einblenden as="li" key={f.titel} verzoegerung={(i % 4) * 80}>
                   <Link
                     href={`/anfrage-einreichen?art=${f.art}${f.richtung === 'DK → DE' ? '&richtung=dk_de' : f.richtung === 'DE → DK' ? '&richtung=de_dk' : ''}&gesucht=${encodeURIComponent(f.titel)}`}
                     className={styles.tile}
@@ -153,23 +163,17 @@ export default function Home() {
                     <span>{f.text}</span>
                     <span className={styles.tileArrow} aria-hidden="true">→</span>
                   </Link>
-                </li>
+                </Einblenden>
               ))}
             </ul>
             <p className={styles.tilesNote}>
               Nichts Passendes dabei? <Link href="/anfrage-einreichen">Beschreib einfach, wen du suchst →</Link>
             </p>
-          </div>
-        </section>
 
-        {/* ── 3 · GESUCHE: MUSTERANZEIGE UND SPIELREGELN ── */}
-        <section id="gesuche" className={`${styles.section} ${styles.bgCream}`}>
-          <div className={styles.inner}>
-            <p className="eyebrow">— So sieht ein Gesuch aus</p>
-            <h2 className={styles.narrow}>
-              Konkret statt Werbung. <em>Anonym, aber aussagekräftig.</em>
-            </h2>
-
+            <Einblenden>
+              <h3 className={styles.zwischen}>Und so sieht ein Gesuch auf dem Marktplatz aus:</h3>
+            </Einblenden>
+            <Einblenden>
             <article className={styles.sample}>
               <div className={styles.sampleMain}>
                 <div className={styles.chips}>
@@ -214,7 +218,9 @@ export default function Home() {
                 </p>
               </div>
             </article>
+            </Einblenden>
 
+            <Einblenden>
             <div className={styles.rules} id="was-geht">
               <div>
                 <h3>Was darf ich? Was geht nicht?</h3>
@@ -239,6 +245,7 @@ export default function Home() {
                 </ol>
               </div>
             </div>
+            </Einblenden>
 
             <Link href="/marktplatz" className={styles.more}>
               Alle aktuellen Gesuche ansehen →
@@ -246,25 +253,27 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── 4 · SO LÄUFT ES ── */}
+        {/* ── SCHRITT 3 · WIE FUNKTIONIERT DAS ── */}
         <section id="ablauf" className={`${styles.section} ${styles.bgWhite}`}>
           <div className={styles.inner}>
-            <p className="eyebrow">— So läuft es</p>
-            <h2>
-              Vom Gesuch bis zum <em>ersten Anruf.</em>
-            </h2>
-            <Ablauf />
+            <Einblenden>
+              <SchrittKopf nr={3} von={4} eyebrow="So funktioniert es">
+                Vom Gesuch bis zum <em>ersten Gespräch.</em>
+              </SchrittKopf>
+            </Einblenden>
+            <Einblenden>
+              <Ablauf />
+            </Einblenden>
           </div>
         </section>
 
-        {/* ── 5 · WIR SCHAUEN HIN ── */}
+        {/* ── SCHRITT 4 · WORAUF WIR ACHTEN ── */}
         <section id="pruefung" className={`${styles.section} ${styles.bgCream}`}>
           <div className={`${styles.inner} ${styles.split}`}>
-            <div className={styles.splitMain}>
-              <p className="eyebrow">— Wir schauen hin</p>
-              <h2>
+            <Einblenden className={styles.splitMain}>
+              <SchrittKopf nr={4} von={4} eyebrow="Worauf wir achten">
                 Ein Mensch liest jedes Gesuch, <em>bevor etwas passiert.</em>
-              </h2>
+              </SchrittKopf>
               <p className={styles.lead}>
                 Jedes Gesuch und jede Interessensbekundung wird gelesen, bevor etwas veröffentlicht oder weitergegeben
                 wird. Wir können nachfragen, einen anderen Weg empfehlen oder ablehnen.
@@ -281,7 +290,8 @@ export default function Home() {
                 Die Basisprüfung umfasst Stammdaten, E-Mail, Telefon und ein persönliches Gespräch. Sie ist kein
                 Gütesiegel für Bonität oder Geschäftserfolg.
               </p>
-            </div>
+            </Einblenden>
+            <Einblenden verzoegerung={150}>
             <figure className={styles.quote}>
               <blockquote>
                 „Wir vernetzen Unternehmen und insbesondere die Menschen hinter den Unternehmen miteinander.“
@@ -291,12 +301,14 @@ export default function Home() {
                 <span>Easy B2B</span>
               </figcaption>
             </figure>
+            </Einblenden>
           </div>
         </section>
 
         {/* ── 6 · BEGEGNUNGEN ── */}
         <section id="begegnungen" className={`${styles.section} ${styles.bgWhite}`}>
           <div className={`${styles.inner} ${styles.split} ${styles.center}`}>
+          <Einblenden>
             <div className={styles.splitMain}>
               <p className="eyebrow">— Begegnungen</p>
               <h2>Manchmal hilft ein Gesicht mehr als jede Anzeige.</h2>
@@ -322,12 +334,14 @@ export default function Home() {
                 Neue Termine folgen. <Link href="/kontakt">Sag uns Bescheid</Link>, wenn du informiert werden möchtest.
               </p>
             </div>
+          </Einblenden>
           </div>
         </section>
 
         {/* ── 7 · ÜBER UNS ── */}
         <section id="ueber-uns" className={`${styles.section} ${styles.bgCream}`}>
           <div className={`${styles.inner} ${styles.split}`}>
+          <Einblenden>
             <div className={styles.splitSide}>
               <p className="eyebrow">— Über uns</p>
               <h2>
@@ -357,12 +371,14 @@ export default function Home() {
                 <Link href="/kontakt">Partnerpool: Gespräch anfragen →</Link>
               </div>
             </div>
+          </Einblenden>
           </div>
         </section>
 
         {/* ── 8 · KURZ GEFRAGT ── */}
         <section id="fragen" className={`${styles.section} ${styles.bgWhite}`}>
           <div className={`${styles.inner} ${styles.innerNarrow}`}>
+          <Einblenden>
             <p className="eyebrow">— Kurz gefragt</p>
             <h2>Was du vorher wissen solltest.</h2>
             <div className={styles.faq}>
@@ -373,6 +389,7 @@ export default function Home() {
                 </details>
               ))}
             </div>
+          </Einblenden>
           </div>
         </section>
 
