@@ -140,6 +140,8 @@
   font-family: var(--font-mono);
   font-size: 12px;
   color: var(--color-primary) !important;
+  display: flex;
+  justify-content: center;
 }
 .boardLink { display: block; margin-top: 14px; text-align: center; font-weight: 600; font-size: 14px; color: var(--color-primary); }
 
@@ -189,6 +191,9 @@
 .tile strong { font-family: var(--font-serif); font-weight: 500; font-size: 21px; line-height: 1.25; }
 .tile > span { font-size: 14px; color: var(--color-text-secondary); line-height: 1.5; }
 .tile .tileDir {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.08em;
@@ -211,7 +216,7 @@
 }
 .sampleMain { flex: 999 1 520px; min-width: 0; padding: 36px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; font-weight: 600; }
-.chip { background: #F4F1EA; border-radius: 999px; padding: 5px 12px; }
+.chip { background: #F4F1EA; border-radius: 999px; padding: 5px 12px; display: inline-flex; align-items: center; gap: 8px; }
 .chipDashed { border: 1px dashed #B8A57E; color: var(--color-accent-dark); border-radius: 999px; padding: 4px 12px; }
 .sampleTitle { margin-top: 20px; font-family: var(--font-serif); font-weight: 500; font-size: 30px; line-height: 1.25; }
 .sampleCols {

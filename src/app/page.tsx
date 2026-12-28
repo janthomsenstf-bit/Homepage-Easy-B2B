@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { RichtungFlaggen } from '@/components/ui/Flagge'
 import Nav from '@/components/ui/Nav'
 import Footer from '@/components/ui/Footer'
 import Netzwerk from '@/components/home/Netzwerk'
@@ -61,8 +62,8 @@ export default function Home() {
           <div className={styles.heroInner}>
             <div className={styles.heroText}>
               <span className={styles.pill}>
-                <span className={styles.pillDot} />
-                Geprüfter B2B-Marktplatz · Deutschland ⟷ Dänemark
+                <RichtungFlaggen richtung="beide" hoehe={12} />
+                Geprüfter B2B-Marktplatz für Deutschland und Dänemark
               </span>
               <h1 className={styles.heroTitle}>
                 <em>Wen suchst du</em> auf der anderen Seite der Grenze?
@@ -104,7 +105,7 @@ export default function Home() {
               <ul className={styles.boardList}>
                 {BEISPIEL_GESUCHE.map(g => (
                   <li key={g.titel}>
-                    <span className={styles.dir}>{g.richtung}</span>
+                    <span className={styles.dir}><RichtungFlaggen richtung={g.richtung} /></span>
                     <div>
                       <strong>{g.titel}</strong>
                       <span>{g.ort}</span>
@@ -145,7 +146,9 @@ export default function Home() {
                     href={`/anfrage-einreichen?art=${f.art}${f.richtung === 'DK → DE' ? '&richtung=dk_de' : f.richtung === 'DE → DK' ? '&richtung=de_dk' : ''}&gesucht=${encodeURIComponent(f.titel)}`}
                     className={styles.tile}
                   >
-                    <span className={styles.tileDir}>{f.richtung}</span>
+                    <span className={styles.tileDir}>
+                      <RichtungFlaggen richtung={f.richtung} /> <span>{f.richtung}</span>
+                    </span>
                     <strong>{f.titel}</strong>
                     <span>{f.text}</span>
                     <span className={styles.tileArrow} aria-hidden="true">→</span>
@@ -171,7 +174,7 @@ export default function Home() {
               <div className={styles.sampleMain}>
                 <div className={styles.chips}>
                   <span className={styles.chipDashed}>Musteranzeige · fiktiv</span>
-                  <span className={styles.chip}>DK → DE</span>
+                  <span className={styles.chip}><RichtungFlaggen richtung="DK → DE" /> DK → DE</span>
                   {MUSTERANZEIGE.eckdaten.slice(1).map(e => (
                     <span key={e.label} className={styles.chip}>
                       {e.wert}
