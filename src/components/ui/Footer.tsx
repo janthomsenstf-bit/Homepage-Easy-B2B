@@ -18,6 +18,7 @@ export default function Footer() {
           <Link href="/marktplatz" className={styles.link}>Marktplatz</Link>
           <Link href="/anfrage-einreichen" className={styles.link}>Gesuch aufgeben</Link>
           <Link href="/so-funktioniert-es" className={styles.link}>So funktioniert es</Link>
+          <Link href="/#fragen" className={styles.link}>Häufige Fragen</Link>
         </div>
         <div className={styles.col}>
           <span className={styles.colTitle}>Mehr erfahren</span>

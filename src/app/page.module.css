@@ -414,3 +414,5 @@
 @media (prefers-reduced-motion: reduce) {
   .tickerTrack { animation: none; }
 }
+
+.boardNote { margin: 14px 2px 4px; font-size: 13px; line-height: 1.55; color: var(--color-text-muted); }

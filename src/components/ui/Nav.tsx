@@ -10,10 +10,8 @@ const links = [
   { href: '/#fuer-wen',    label: 'Für wen' },
   { href: '/marktplatz',   label: 'Gesuche' },
   { href: '/#ablauf',      label: 'So läuft es' },
-  { href: '/#pruefung',    label: 'Wir schauen hin' },
   { href: '/#begegnungen', label: 'Begegnungen' },
   { href: '/#ueber-uns',   label: 'Über uns' },
-  { href: '/#fragen',      label: 'Fragen' },
 ]
 
 export function Logo({ light = false }: { light?: boolean }) {

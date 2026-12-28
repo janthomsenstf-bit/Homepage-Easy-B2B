@@ -62,14 +62,14 @@ export default function Home() {
             <div className={styles.heroText}>
               <span className={styles.pill}>
                 <span className={styles.pillDot} />
-                Deutschland ⟷ Dänemark · neue Gesuche willkommen
+                Geprüfter B2B-Marktplatz · Deutschland ⟷ Dänemark
               </span>
               <h1 className={styles.heroTitle}>
                 <em>Wen suchst du</em> auf der anderen Seite der Grenze?
               </h1>
               <p className={styles.heroSub}>
-                Du hast ein Produkt, eine Idee oder einen konkreten Auftrag und suchst jemanden in Deutschland oder
-                Dänemark, mit dem du weiterkommst? Beschreib uns dein Vorhaben. Wir schauen persönlich hin, fragen nach
+                Easy B2B bringt Unternehmen aus Deutschland und Dänemark zusammen. Du suchst einen Vertriebspartner,
+                Lieferanten oder Kunden im Nachbarland? Beschreib uns dein Vorhaben. Wir schauen persönlich hin, fragen nach
                 und stellen dir interessierte Kontakte vor, wenn es fachlich passt.
               </p>
               <div className={styles.heroBtns}>
@@ -96,10 +96,10 @@ export default function Home() {
               </ul>
             </div>
 
-            <aside className={styles.board} aria-label="Aktuelle Gesuche">
+            <aside className={styles.board} aria-label="Beispiele für Gesuche">
               <div className={styles.boardHead}>
-                <span>Aktuelle Gesuche</span>
-                <span className={styles.muted}>Beispiele · fiktiv</span>
+                <span>So sehen Gesuche aus</span>
+                <span className={styles.muted}>Beispiele</span>
               </div>
               <ul className={styles.boardList}>
                 {BEISPIEL_GESUCHE.map(g => (
@@ -112,8 +112,11 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
+              <p className={styles.boardNote}>
+                Wir starten gerade. Die ersten echten Gesuche werden jetzt geprüft und erscheinen dann im Marktplatz.
+              </p>
               <Link href="/marktplatz" className={styles.boardLink}>
-                Alle Gesuche ansehen →
+                Zum Marktplatz →
               </Link>
             </aside>
           </div>
