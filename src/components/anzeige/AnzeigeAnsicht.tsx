@@ -51,10 +51,9 @@ const VORBEREITUNG_LABEL: [keyof Vorbereitung, string][] = [
 ]
 
 const VORHER_UEBERLEGEN = [
-  'Warum passt dein Unternehmen dazu?',
-  'Welche Erfahrung bringst du mit?',
-  'Welche Regionen deckst du ab?',
-  'Welche Kontakte hast du schon?',
+  'Was passt?',
+  'Was fehlt noch?',
+  'Wie sähe dein erster Schritt aus?',
 ]
 
 const tag = (d: Date) => new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }).format(d)

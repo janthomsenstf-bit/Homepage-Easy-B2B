@@ -244,6 +244,7 @@ model Interessent {
   ansprechpartner String
   email           String
   telefon         String?
+  nachricht       String?
   antworten       Antwort[]
   status          InteressentStatus   @default(neu)
   freigegeben     Boolean             @default(false)

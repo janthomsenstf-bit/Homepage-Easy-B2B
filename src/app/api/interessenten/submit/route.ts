@@ -1,12 +1,14 @@
 import { prisma } from "@/lib/prisma";
 import { NextRequest, NextResponse } from "next/server";
 import { mailNeuesInteresse, mailInteresseBestaetigung } from "@/lib/email";
+import { OEFFENTLICHE_STATUS } from "@/lib/anzeigen";
 
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
 
     const { anfrageId, firmenname, ansprechpartner, email, telefon } = body;
+    const nachricht = typeof body.nachricht === "string" ? body.nachricht.trim().slice(0, 4000) : "";
 
     if (!anfrageId || !firmenname || !ansprechpartner || !email) {
       return NextResponse.json(
@@ -25,7 +27,7 @@ export async function POST(request: NextRequest) {
       include: { branche: true },
     });
 
-    if (!anfrage || anfrage.status === "archiviert") {
+    if (!anfrage || !OEFFENTLICHE_STATUS.includes(anfrage.status)) {
       return NextResponse.json(
         { error: "Anfrage nicht gefunden oder nicht aktiv" },
         { status: 404 }
@@ -39,6 +41,7 @@ export async function POST(request: NextRequest) {
         ansprechpartner,
         email,
         telefon: telefon || null,
+        nachricht: nachricht || null,
         status: "neu",
       },
     });
@@ -50,6 +53,7 @@ export async function POST(request: NextRequest) {
         interessentName: ansprechpartner,
         interessentEmail: email,
         interessentTelefon: telefon || null,
+        nachricht: nachricht || null,
         anfrageId: anfrage.id,
         anfrageFirma: anfrage.firmenname,
         anfrageAnzeigenId: anfrage.anzeigenId,

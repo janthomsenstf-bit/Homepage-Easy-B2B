@@ -12,6 +12,10 @@ const OPERATOR = process.env.OPERATOR_EMAIL || 'kontakt@easy-b2b.de';
 
 // ─── Hilfsfunktionen ────────────────────────────────────────────
 
+function escapeHtml(t: string) {
+  return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
 function richtungLabel(r: string) {
   return r === 'de_dk' ? '🇩🇪 → 🇩🇰 Deutschland nach Dänemark' : '🇩🇰 → 🇩🇪 Dänemark nach Deutschland';
 }
@@ -122,6 +126,7 @@ export async function mailNeuesInteresse(data: {
   interessentName: string;
   interessentEmail: string;
   interessentTelefon?: string | null;
+  nachricht?: string | null;
   anfrageId: string;
   anfrageFirma: string;
   anfrageAnzeigenId: string;
@@ -144,6 +149,10 @@ export async function mailNeuesInteresse(data: {
               ${data.interessentTelefon ? `<tr><td style="padding:5px 0;color:#666">Telefon</td><td style="padding:5px 0">${data.interessentTelefon}</td></tr>` : ''}
             </table>
           </div>
+          ${data.nachricht ? `<div style="padding:16px;background:#fbfaf7;border-radius:8px;border:1px solid #e7e2d6">
+            <div style="font-size:11px;font-weight:bold;color:#666;letter-spacing:0.5px;margin-bottom:8px">NACHRICHT</div>
+            <div style="font-size:14px;line-height:1.6;white-space:pre-line">${escapeHtml(data.nachricht)}</div>
+          </div>` : ''}
           <div style="padding:16px;background:#f0f4ff;border-radius:8px">
             <div style="font-size:11px;font-weight:bold;color:#666;letter-spacing:0.5px;margin-bottom:8px">ANFRAGE (${data.anfrageAnzeigenId})</div>
             <table style="width:100%;border-collapse:collapse;font-size:14px">
