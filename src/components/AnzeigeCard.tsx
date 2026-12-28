@@ -36,7 +36,11 @@ export default function AnzeigeCard({
         <span className={styles.ref}>{id}</span>
       </div>
 
-      {titel && <h3 className={styles.titel}>{titel}</h3>}
+      <h3 className={styles.titel}>
+        <Link href={`/anzeige/${id}`} className={styles.karteLink}>
+          {titel || 'Gesuch ansehen'}
+        </Link>
+      </h3>
       <p className={styles.text}>{beschreibung}</p>
 
       <div className={styles.meta}>
