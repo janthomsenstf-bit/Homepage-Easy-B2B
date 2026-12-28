@@ -12,7 +12,7 @@ export default function EventCard({ icon, name, beschreibung, status, href }: Ev
   return (
     <div style={{
       background: 'white',
-      border: '1px solid #e2ddd5',
+      border: '1px solid #E7E2D6',
       borderRadius: '16px',
       padding: '24px',
     }}>
@@ -28,10 +28,10 @@ export default function EventCard({ icon, name, beschreibung, status, href }: Ev
           {status}
         </span>
       </div>
-      <h3 style={{ fontSize: '18px', fontWeight: '600', color: '#1a202c', margin: '0 0 8px 0' }}>
+      <h3 style={{ fontSize: '18px', fontWeight: '600', color: '#13233F', margin: '0 0 8px 0' }}>
         {name}
       </h3>
-      <p style={{ fontSize: '14px', color: '#4a5568', margin: 0, lineHeight: '1.6' }}>
+      <p style={{ fontSize: '14px', color: '#3D4A60', margin: 0, lineHeight: '1.6' }}>
         {beschreibung}
       </p>
     </div>

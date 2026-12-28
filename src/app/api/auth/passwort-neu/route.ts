@@ -22,7 +22,7 @@ export async function POST(request: NextRequest) {
 
     if (!user || !nochGueltig(user.resetTokenAblauf)) {
       return NextResponse.json(
-        { error: "Dieser Link ist ungültig oder abgelaufen. Bitte fordern Sie einen neuen an." },
+        { error: "Dieser Link ist ungültig oder abgelaufen. Bitte fordere einen neuen an." },
         { status: 400 }
       );
     }
@@ -45,6 +45,6 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: true });
   } catch (error) {
     console.error("[Passwort neu] Fehler:", error);
-    return NextResponse.json({ error: "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut." }, { status: 500 });
+    return NextResponse.json({ error: "Etwas ist schiefgelaufen. Bitte versuch es noch einmal." }, { status: 500 });
   }
 }

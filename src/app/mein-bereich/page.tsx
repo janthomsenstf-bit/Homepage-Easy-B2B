@@ -44,7 +44,7 @@ export default function MeinBereichPage() {
         if (!res.ok) throw new Error()
         setAnzeigen(await res.json())
       })
-      .catch(() => setFehler('Ihre Anzeigen konnten nicht geladen werden. Bitte laden Sie die Seite neu.'))
+      .catch(() => setFehler('Deine Anzeigen konnten nicht geladen werden. Bitte lade die Seite neu.'))
       .finally(() => setLaedt(false))
   }, [])
 
@@ -65,7 +65,7 @@ export default function MeinBereichPage() {
       }
       router.push(`/mein-bereich/anzeige/${daten.id}`)
     } catch {
-      setFehler('Wir konnten Sie nicht erreichen. Bitte prüfen Sie Ihre Verbindung.')
+      setFehler('Wir konnten dich nicht erreichen. Bitte prüf deine Verbindung.')
       setLegtAn(false)
     }
   }
@@ -78,12 +78,12 @@ export default function MeinBereichPage() {
 
         <div className={styles.kopf}>
           <div>
-            <div className={styles.kicker}>Mein Bereich</div>
+            <div className={styles.kicker}>Mein Easy B2B</div>
             <h1 className={styles.titel}>
-              {session?.user?.firmenname || 'Ihre Gesuche'}
+              {session?.user?.firmenname || 'Deine Gesuche'}
             </h1>
             <p className={styles.untertitel}>
-              Hier verwalten Sie Ihre Gesuche und sehen, wie weit sie sind.
+              Hier verwaltest du deine Gesuche und siehst, wie weit sie sind.
             </p>
           </div>
           <button className={styles.neuButton} onClick={neueAnzeige} disabled={legtAn}>
@@ -97,26 +97,26 @@ export default function MeinBereichPage() {
           <div className={styles.hinweis}>
             <div className={styles.hinweisTitel}>
               {mitRueckfragen.length === 1
-                ? 'Wir haben eine Rückfrage an Sie'
+                ? 'Wir haben eine Rückfrage an dich'
                 : `Wir haben Rückfragen zu ${mitRueckfragen.length} Gesuchen`}
             </div>
             <div className={styles.hinweisText}>
-              Bitte schauen Sie sich die markierten Gesuche an. Sobald Sie geantwortet haben,
+              Bitte schau dir die markierten Gesuche an. Sobald du geantwortet hast,
               prüfen wir weiter.
             </div>
           </div>
         )}
 
         {laedt ? (
-          <div className={styles.laden}>Ihre Gesuche werden geladen …</div>
+          <div className={styles.laden}>Deine Gesuche werden geladen …</div>
         ) : anzeigen.length === 0 ? (
           <div className={styles.leer}>
             <div className={styles.leerIcon}>📋</div>
             <div className={styles.leerTitel}>Noch kein Gesuch angelegt</div>
             <p className={styles.leerText}>
-              Beschreiben Sie, wen oder was Sie auf der anderen Seite der Grenze suchen.
-              Sie müssen nicht alles auf einmal ausfüllen — speichern Sie zwischendurch
-              und machen Sie später weiter.
+              Beschreib, wen oder was du auf der anderen Seite der Grenze suchst.
+              Du musst nicht alles auf einmal ausfüllen. Speicher zwischendurch
+              und mach später weiter.
             </p>
             <button className={styles.neuButton} onClick={neueAnzeige} disabled={legtAn}>
               {legtAn ? 'Wird angelegt …' : 'Erstes Gesuch erstellen'}

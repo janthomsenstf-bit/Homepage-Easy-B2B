@@ -41,7 +41,7 @@ export default function RegistrierenPage() {
       }
       setFertig(true)
     } catch {
-      setFehler('Wir konnten Sie nicht erreichen. Bitte prüfen Sie Ihre Verbindung.')
+      setFehler('Wir konnten dich nicht erreichen. Bitte prüf deine Verbindung.')
       setLaedt(false)
     }
   }
@@ -52,15 +52,15 @@ export default function RegistrierenPage() {
         <div className={styles.card}>
           <div className={styles.zentriert}>
             <div className={styles.gross}>📬</div>
-            <h1 className={styles.title}>Schauen Sie in Ihr Postfach</h1>
+            <h1 className={styles.title}>Schau in dein Postfach</h1>
           </div>
           <div className={styles.erfolg}>
-            Wir haben eine E-Mail an <strong>{email}</strong> geschickt. Klicken Sie auf den Link darin,
-            dann ist Ihr Konto einsatzbereit. Der Link gilt 48&nbsp;Stunden.
+            Wir haben eine E-Mail an <strong>{email}</strong> geschickt. Klick auf den Link darin,
+            dann ist dein Konto einsatzbereit. Der Link gilt 48&nbsp;Stunden.
           </div>
           <p className={styles.fusszeile}>
-            Nichts angekommen? Schauen Sie im Spam-Ordner nach — oder{' '}
-            <Link href="/kontakt" className={styles.link}>schreiben Sie uns</Link>.
+            Nichts angekommen? Schau im Spam-Ordner nach oder{' '}
+            <Link href="/kontakt" className={styles.link}>schreib uns</Link>.
           </p>
         </div>
       </div>
@@ -73,7 +73,7 @@ export default function RegistrierenPage() {
         <div className={styles.kicker}>Konto anlegen</div>
         <h1 className={styles.title}>Willkommen bei Easy-B2B</h1>
         <p className={styles.lead}>
-          Mit einem Konto erstellen Sie eigene Gesuche, verfolgen deren Stand und bekunden
+          Mit einem Konto erstellst du eigene Gesuche, verfolgen deren Stand und bekunden
           Interesse an Anzeigen anderer Unternehmen.
         </p>
 
@@ -157,10 +157,10 @@ export default function RegistrierenPage() {
         </form>
 
         <p className={styles.fusszeile}>
-          Sie haben schon ein Konto? <Link href="/login" className={styles.link}>Hier anmelden</Link>
+          Du hast schon ein Konto? <Link href="/login" className={styles.link}>Hier anmelden</Link>
           <br />
           <span style={{ fontSize: '13px' }}>
-            Mit dem Anlegen stimmen Sie unserer{' '}
+            Mit dem Anlegen stimmst du unserer{' '}
             <Link href="/datenschutz" className={styles.link}>Datenschutzerklärung</Link> zu.
           </span>
         </p>

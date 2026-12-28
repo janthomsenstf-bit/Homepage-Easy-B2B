@@ -5,7 +5,7 @@ import styles from './AnfrageFormular.module.css';
 
 interface Branche { id: string; name: string; }
 
-const SCHRITTE = ['Ihr Unternehmen', 'Was suchen Sie?', 'Details', 'Kontakt'];
+const SCHRITTE = ['Dein Unternehmen', 'Wen suchst du?', 'Details', 'Kontakt'];
 
 const RICHTUNG_OPTIONEN = [
   { value: 'de_dk', label: '🇩🇪 → 🇩🇰  Deutschland sucht dänische Partner' },
@@ -54,7 +54,16 @@ export default function AnfrageFormular() {
     // Standard-Ablaufdatum: 3 Monate
     const d = new Date();
     d.setMonth(d.getMonth() + 3);
-    setForm(f => ({ ...f, gueltigBis: d.toISOString().split('T')[0] }));
+    // Vorauswahl aus den Kacheln „Für wen ist das?“ auf der Startseite
+    const params = new URLSearchParams(window.location.search);
+    const art = params.get('art') ?? '';
+    const gesucht = params.get('gesucht') ?? '';
+    setForm(f => ({
+      ...f,
+      gueltigBis: d.toISOString().split('T')[0],
+      art: ART_OPTIONEN.some(o => o.value === art) ? art : f.art,
+      beschreibung: gesucht && !f.beschreibung ? `Wir suchen: ${gesucht.slice(0, 80)}. ` : f.beschreibung,
+    }));
   }, []);
 
   const set = (k: keyof typeof form, v: string) => setForm(f => ({ ...f, [k]: v }));
@@ -68,7 +77,7 @@ export default function AnfrageFormular() {
       if (!form.brancheId) return 'Bitte Branche auswählen.';
     }
     if (schritt === 1) {
-      if (!form.beschreibung.trim() || form.beschreibung.length < 50) return 'Bitte mindestens 50 Zeichen beschreiben was Sie suchen.';
+      if (!form.beschreibung.trim() || form.beschreibung.length < 50) return 'Bitte mindestens 50 Zeichen beschreiben, wen du suchst.';
       if (!form.ziel.trim()) return 'Bitte das konkrete Ziel eintragen.';
     }
     if (schritt === 2) {
@@ -114,10 +123,10 @@ export default function AnfrageFormular() {
         setGesendet(true);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
-        setFehler(data.error || 'Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut.');
+        setFehler(data.error || 'Ein Fehler ist aufgetreten. Bitte versuch es noch einmal.');
       }
     } catch {
-      setFehler('Verbindungsfehler. Bitte prüfen Sie Ihre Internetverbindung.');
+      setFehler('Verbindungsfehler. Bitte prüf deine Internetverbindung.');
     } finally {
       setLoading(false);
     }
@@ -128,16 +137,16 @@ export default function AnfrageFormular() {
     return (
       <div className={styles.erfolg}>
         <div className={styles.erfolgsIcon}>✅</div>
-        <h2>Ihre Anfrage ist eingegangen!</h2>
-        {anzeigenId && <div className={styles.referenz}>Ihre Referenz: <strong>{anzeigenId}</strong></div>}
-        <p>Wir prüfen Ihre Anfrage persönlich und melden uns innerhalb von <strong>1–2 Werktagen</strong>.</p>
+        <h2>Dein Gesuch ist eingegangen.</h2>
+        {anzeigenId && <div className={styles.referenz}>Deine Referenz: <strong>{anzeigenId}</strong></div>}
+        <p>Wir prüfen dein Gesuch persönlich und melden uns innerhalb von <strong>1–2 Werktagen</strong>.</p>
         <div className={styles.erfolgsSchritte}>
-          <div className={styles.erfolgsSchritt}><span>1</span> Wir prüfen Ihre Angaben</div>
+          <div className={styles.erfolgsSchritt}><span>1</span> Wir prüfen deine Angaben</div>
           <div className={styles.erfolgsSchritt}><span>2</span> Freigabe für den Marktplatz</div>
           <div className={styles.erfolgsSchritt}><span>3</span> Interessenten melden sich</div>
           <div className={styles.erfolgsSchritt}><span>4</span> Wir stellen den Kontakt her</div>
         </div>
-        <p className={styles.erfolgsNote}>Sie haben eine Bestätigung per E-Mail erhalten.</p>
+        <p className={styles.erfolgsNote}>Du hast eine Bestätigung per E-Mail bekommen.</p>
       </div>
     );
   }
@@ -163,7 +172,7 @@ export default function AnfrageFormular() {
       {/* ── SCHRITT 1: Unternehmen ── */}
       {schritt === 0 && (
         <div className={styles.formBlock}>
-          <h3 className={styles.schrittTitel}>Über Ihr Unternehmen</h3>
+          <h3 className={styles.schrittTitel}>Über dein Unternehmen</h3>
 
           <div className={styles.feldGruppe}>
             <label className={styles.label}>Firmenname <span className={styles.pflicht}>*</span></label>
@@ -177,11 +186,11 @@ export default function AnfrageFormular() {
 
           <div className={styles.feldGruppe}>
             <label className={styles.label}>Website <span className={styles.optional}>(optional)</span></label>
-            <input className={styles.input} value={form.website} onChange={e => set('website', e.target.value)} placeholder="https://www.ihre-website.de" />
+            <input className={styles.input} value={form.website} onChange={e => set('website', e.target.value)} placeholder="https://www.deine-website.de" />
           </div>
 
           <div className={styles.feldGruppe}>
-            <label className={styles.label}>In welche Richtung suchen Sie? <span className={styles.pflicht}>*</span></label>
+            <label className={styles.label}>In welche Richtung suchst du? <span className={styles.pflicht}>*</span></label>
             <div className={styles.optionenGrid}>
               {RICHTUNG_OPTIONEN.map(o => (
                 <button key={o.value} type="button" onClick={() => set('richtung', o.value)}
@@ -193,7 +202,7 @@ export default function AnfrageFormular() {
           </div>
 
           <div className={styles.feldGruppe}>
-            <label className={styles.label}>Was suchen Sie? <span className={styles.pflicht}>*</span></label>
+            <label className={styles.label}>Wen suchst du? <span className={styles.pflicht}>*</span></label>
             <div className={styles.optionenGrid}>
               {ART_OPTIONEN.map(o => (
                 <button key={o.value} type="button" onClick={() => set('art', o.value)}
@@ -205,7 +214,7 @@ export default function AnfrageFormular() {
           </div>
 
           <div className={styles.feldGruppe}>
-            <label className={styles.label}>Ihre Branche <span className={styles.pflicht}>*</span></label>
+            <label className={styles.label}>Deine Branche <span className={styles.pflicht}>*</span></label>
             <select className={styles.select} value={form.brancheId} onChange={e => set('brancheId', e.target.value)}>
               <option value="">Bitte wählen…</option>
               {branchen.map(b => <option key={b.id} value={b.id}>{b.name}</option>)}
@@ -214,13 +223,13 @@ export default function AnfrageFormular() {
         </div>
       )}
 
-      {/* ── SCHRITT 2: Was suchen Sie ── */}
+      {/* ── SCHRITT 2: Wen suchst du ── */}
       {schritt === 1 && (
         <div className={styles.formBlock}>
-          <h3 className={styles.schrittTitel}>Was suchen Sie genau?</h3>
+          <h3 className={styles.schrittTitel}>Wen suchst du genau?</h3>
 
           <div className={styles.feldGruppe}>
-            <label className={styles.label}>Beschreibung Ihrer Suche <span className={styles.pflicht}>*</span></label>
+            <label className={styles.label}>Beschreibung deiner Suche <span className={styles.pflicht}>*</span></label>
             <p className={styles.hint}>Mindestens 50 Zeichen. Konkret und klar — das zieht die richtigen Partner an.</p>
             <textarea className={styles.textarea} rows={5} value={form.beschreibung}
               onChange={e => set('beschreibung', e.target.value)}
@@ -260,14 +269,14 @@ export default function AnfrageFormular() {
 
           <div className={styles.feldGruppe}>
             <label className={styles.label}>Persönliche Note <span className={styles.pflicht}>*</span></label>
-            <p className={styles.hint}>Was sollen potenzielle Partner über Sie als Mensch wissen? Das schafft Vertrauen.</p>
+            <p className={styles.hint}>Was sollen potenzielle Partner über dich als Mensch wissen? Das schafft Vertrauen.</p>
             <textarea className={styles.textarea} rows={3} value={form.persönlicherTouch}
               onChange={e => set('persönlicherTouch', e.target.value)}
               placeholder="z.B. Wir sind ein Familienunternehmen in dritter Generation. Uns ist ein ehrlicher Austausch wichtiger als schnelle Deals." />
           </div>
 
           <div className={styles.feldGruppe}>
-            <label className={styles.label}>Wie weit sind Sie? <span className={styles.pflicht}>*</span></label>
+            <label className={styles.label}>Wie weit seid ihr? <span className={styles.pflicht}>*</span></label>
             <div className={styles.optionenGrid}>
               {REIFEGRAD_OPTIONEN.map(o => (
                 <button key={o.value} type="button" onClick={() => set('reifegrad', o.value)}
@@ -301,8 +310,8 @@ export default function AnfrageFormular() {
       {/* ── SCHRITT 4: Kontakt ── */}
       {schritt === 3 && (
         <div className={styles.formBlock}>
-          <h3 className={styles.schrittTitel}>Ihre Kontaktdaten</h3>
-          <p className={styles.hint} style={{ marginBottom: '24px' }}>Ihre Kontaktdaten werden <strong>nicht</strong> öffentlich angezeigt — wir leiten sie nur an geprüfte Interessenten weiter.</p>
+          <h3 className={styles.schrittTitel}>Deine Kontaktdaten</h3>
+          <p className={styles.hint} style={{ marginBottom: '24px' }}>Deine Kontaktdaten werden <strong>nicht</strong> öffentlich angezeigt — wir leiten sie nur an geprüfte Interessenten weiter.</p>
 
           <div className={styles.feldGruppe}>
             <label className={styles.label}>Ansprechpartner (Name) <span className={styles.pflicht}>*</span></label>
@@ -321,7 +330,7 @@ export default function AnfrageFormular() {
 
           {/* Zusammenfassung */}
           <div className={styles.zusammenfassung}>
-            <div className={styles.zusammenfassungTitel}>📋 Ihre Angaben im Überblick</div>
+            <div className={styles.zusammenfassungTitel}>📋 Deine Angaben im Überblick</div>
             <div className={styles.zusammenfassungGrid}>
               <div><span>Firma:</span> {form.firmenname}</div>
               <div><span>Standort:</span> {form.standort}</div>
@@ -333,8 +342,8 @@ export default function AnfrageFormular() {
           </div>
 
           <p className={styles.datenschutz}>
-            Mit dem Absenden stimmen Sie zu, dass Easy-B2B Ihre Daten zur Vermittlung von Geschäftskontakten verarbeitet.
-            Keine Weitergabe an Dritte ohne Ihre Zustimmung.
+            Mit dem Absenden stimmst du zu, dass Easy B2B deine Daten zur Vermittlung von Geschäftskontakten verarbeitet.
+            Keine Weitergabe an Dritte ohne deine Zustimmung.
           </p>
         </div>
       )}

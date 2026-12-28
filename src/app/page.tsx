@@ -1,10 +1,18 @@
 import Link from 'next/link'
-import Image from 'next/image'
 import Nav from '@/components/ui/Nav'
 import Footer from '@/components/ui/Footer'
-import ProcessSection from '@/components/ProcessSection'
-import FAQItem from '@/components/FAQItem'
-import { HOME_FAQ, MUSTERANZEIGE, PRUEFKRITERIEN, REIFE_STUFEN, WAS_GEHT } from '@/lib/content'
+import Netzwerk from '@/components/home/Netzwerk'
+import Ablauf from '@/components/home/Ablauf'
+import {
+  BEISPIEL_GESUCHE,
+  FUER_WEN,
+  HOME_FAQ,
+  LAUFBAND,
+  MUSTERANZEIGE,
+  PRUEFKRITERIEN,
+  REIFE_STUFEN,
+  WAS_GEHT,
+} from '@/lib/content'
 import styles from './page.module.css'
 
 export const metadata = {
@@ -13,272 +21,372 @@ export const metadata = {
     'Easy B2B bringt Unternehmen aus Deutschland und Dänemark zusammen, die ein konkretes Anliegen haben. Persönlich geprüft, anonym veröffentlicht, Kontakt erst wenn beide Ja sagen.',
 }
 
+const VERTRAUEN = [
+  { titel: 'Persönlich geprüft', text: 'jedes Gesuch, jede Antwort', icon: 'lupe' },
+  { titel: 'Anonym veröffentlicht', text: 'ohne Namen und Kontaktdaten', icon: 'schloss' },
+  { titel: 'Kontakt bei Ja + Ja', text: 'erst wenn beide zustimmen', icon: 'haken' },
+] as const
+
+function Icon({ name }: { name: 'lupe' | 'schloss' | 'haken' }) {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+      {name === 'lupe' && (
+        <>
+          <circle cx="11" cy="11" r="7" />
+          <path d="M21 21l-5-5" />
+        </>
+      )}
+      {name === 'schloss' && (
+        <>
+          <rect x="4" y="10" width="16" height="11" rx="2" />
+          <path d="M8 10V7a4 4 0 018 0v3" />
+        </>
+      )}
+      {name === 'haken' && <path d="M5 12l4 4 10-10" />}
+    </svg>
+  )
+}
+
 export default function Home() {
+  const reifeIndex = REIFE_STUFEN.indexOf(MUSTERANZEIGE.reife)
+
   return (
     <>
       <Nav />
 
-      {/* ── 1. EINSTIEG MIT ZWEI WEGEN ── */}
-      <section className={styles.hero}>
-        <div className={styles.heroInner}>
-          <div className={styles.heroContent}>
-            <p className={styles.heroEyebrow}>Deutschland ⟷ Dänemark · in beide Richtungen</p>
-            <h1 className={styles.heroTitle}>
-              Wen suchst du auf der{' '}
-              <span className={styles.heroAccent}>anderen Seite der Grenze?</span>
-            </h1>
-            <p className={styles.heroSub}>
-              Du hast ein Produkt, eine Idee oder einen konkreten Auftrag und suchst jemanden in Deutschland
-              oder Dänemark, mit dem du weiterkommst? Beschreib uns dein Vorhaben. Wir schauen persönlich hin,
-              fragen nach und stellen dir interessierte Kontakte vor, wenn es fachlich passt.
-            </p>
-            <div className={styles.heroBtns}>
-              <Link href="/anfrage-einreichen" className="btn-amber">
-                Gesuch kostenlos aufgeben
-              </Link>
-              <Link
-                href="/marktplatz"
-                className="btn-outline"
-                style={{ borderColor: 'rgba(255,255,255,0.3)', color: 'white' }}
-              >
-                Gesuche ansehen
-              </Link>
-            </div>
-            <p className={styles.heroNote}>
-              Deine Anzeige ist kostenlos. Bevor du einen Kontakt annimmst, siehst du, ob und was die
-              Vermittlung kostet. · <a href="#was-geht">Was darf ich? Was geht nicht?</a>
-            </p>
-          </div>
-          <div className={styles.heroVisual}>
-            <Image
-              src="/images/hero-dosentelefon.png"
-              alt="Zwei Strichmännchen sprechen über ein Dosentelefon, eines mit dänischer, eines mit deutscher Flagge"
-              width={420}
-              height={280}
-              priority
-              className={styles.heroImage}
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* ── ZWEI WEGE ── */}
-      <section className={styles.ways}>
-        <div className={styles.inner}>
-          <div className={styles.waysGrid}>
-            <div className={styles.wayCard}>
-              <span className={styles.wayIcon}>🔍</span>
-              <h3>Du suchst jemanden</h3>
-              <p>
-                Zum Beispiel deinen ersten Vertriebspartner in Deutschland, einen Lieferanten in Dänemark oder
-                Pilotkunden für ein neues Produkt. Du beschreibst dein Anliegen, wir bereiten es auf und
-                veröffentlichen es ohne Firmennamen.
+      <main id="start">
+        {/* ── 1 · START ── */}
+        <section className={styles.hero}>
+          <Netzwerk />
+          <div className={styles.heroInner}>
+            <div className={styles.heroText}>
+              <span className={styles.pill}>
+                <span className={styles.pillDot} />
+                Deutschland ⟷ Dänemark · neue Gesuche willkommen
+              </span>
+              <h1 className={styles.heroTitle}>
+                <em>Wen suchst du</em> auf der anderen Seite der Grenze?
+              </h1>
+              <p className={styles.heroSub}>
+                Du hast ein Produkt, eine Idee oder einen konkreten Auftrag und suchst jemanden in Deutschland oder
+                Dänemark, mit dem du weiterkommst? Beschreib uns dein Vorhaben. Wir schauen persönlich hin, fragen nach
+                und stellen dir interessierte Kontakte vor, wenn es fachlich passt.
               </p>
-              <Link href="/anfrage-einreichen" className="more">Gesuch aufgeben →</Link>
-            </div>
-            <div className={styles.wayCard}>
-              <span className={styles.wayIcon}>🤝</span>
-              <h3>Du kannst helfen</h3>
-              <p>
-                Du bist Handelsvertreter, Händlerin, Dienstleister oder hast genau die Kontakte, die jemand
-                sucht? Dann schau dir die Gesuche an und erklär kurz, warum du passt. Für dich ist das
-                kostenlos.
+              <div className={styles.heroBtns}>
+                <Link href="/anfrage-einreichen" className={styles.btnNavy}>
+                  Gesuch kostenlos aufgeben →
+                </Link>
+                <Link href="/marktplatz" className={styles.btnLight}>
+                  Gesuche ansehen
+                </Link>
+              </div>
+              <p className={styles.heroNote}>
+                Deine Anzeige ist kostenlos. Bevor du einen Kontakt annimmst, siehst du, ob und was er kostet.
               </p>
-              <Link href="/marktplatz" className="more">Gesuche ansehen →</Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── 2. MUSTERANZEIGE ── */}
-      <section className={styles.sample}>
-        <div className={styles.inner}>
-          <p className={styles.eyebrow}>So sieht ein Gesuch aus</p>
-          <h2>Konkret statt Werbung</h2>
-          <p className={styles.sectionIntro}>
-            Ein gutes Gesuch sagt, wen du suchst, was du mitbringst und wie weit du bist. Firma, Namen und
-            Kontaktdaten stehen nicht drin.
-          </p>
-
-          <article className={styles.sampleCard}>
-            <div className={styles.sampleTop}>
-              <span className={styles.sampleBadge}>Musteranzeige · fiktiv</span>
-              <span className={styles.sampleDir}>{MUSTERANZEIGE.richtung}</span>
-            </div>
-            <h3 className={styles.sampleTitle}>{MUSTERANZEIGE.titel}</h3>
-            <div className={styles.sampleFacts}>
-              {MUSTERANZEIGE.eckdaten.map(f => (
-                <div key={f.label}>
-                  <span>{f.label}</span>
-                  <strong>{f.wert}</strong>
-                </div>
-              ))}
-            </div>
-
-            <div className={styles.sampleBody}>
-              {MUSTERANZEIGE.abschnitte.map(a => (
-                <div key={a.titel} className={styles.sampleRow}>
-                  <span className={styles.sampleLabel}>{a.titel}</span>
-                  <p>{a.text}</p>
-                </div>
-              ))}
-
-              <div className={styles.sampleRow}>
-                <span className={styles.sampleLabel}>Wie weit wir sind</span>
-                <div>
-                  <p className={styles.sampleSubLabel}>Selbsteinschätzung des Unternehmens</p>
-                  <ol className={styles.barometer}>
-                    {REIFE_STUFEN.map(s => (
-                      <li key={s} className={s === MUSTERANZEIGE.reife ? styles.barometerActive : ''}>
-                        {s}
-                      </li>
-                    ))}
-                  </ol>
-                  <p className={styles.sampleQuote}>„{MUSTERANZEIGE.reifeBegruendung}“</p>
-                </div>
-              </div>
-
-              <div className={styles.sampleCheck}>
-                <strong>Von Easy B2B geprüft</strong>
-                <p>{MUSTERANZEIGE.pruefung}</p>
-              </div>
-            </div>
-
-            <div className={styles.sampleCta}>
-              <span className={styles.sampleBtn} aria-disabled="true">Ich interessiere mich</span>
-              <p>
-                Danach fragen wir dich kurz, was du mitbringst, was noch fehlt und wie dein erster Schritt
-                aussähe.
-              </p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      {/* ── WAS DARF ICH? WAS GEHT NICHT? ── */}
-      <section className={styles.rules} id="was-geht">
-        <div className={styles.inner}>
-          <p className={styles.eyebrow}>Was darf ich? Was geht nicht?</p>
-          <h2>Ein echtes Anliegen, keine Eigenwerbung</h2>
-          <div className={styles.rulesGrid}>
-            <div className={styles.rulesCompare}>
-              <div className={styles.rulesNo}>
-                <span>Werbung</span>
-                <p>„{WAS_GEHT.werbung}“</p>
-              </div>
-              <div className={styles.rulesYes}>
-                <span>Konkret</span>
-                <p>„{WAS_GEHT.konkret}“</p>
-              </div>
-              <p className={styles.rulesHint}>{WAS_GEHT.hinweis}</p>
-            </div>
-            <div>
-              <p className={styles.rulesLead}>Fünf Fragen führen dich durch dein Gesuch:</p>
-              <ol className={styles.fiveQuestions}>
-                {WAS_GEHT.fragen.map(f => (
-                  <li key={f}>{f}</li>
-                ))}
-              </ol>
-              <p className={styles.rulesSmall}>{WAS_GEHT.nichtErlaubt}</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── 3. ABLAUF AUS SICHT BEIDER SEITEN ── */}
-      <ProcessSection />
-
-      {/* ── 4. WIR SCHAUEN HIN ── */}
-      <section className={styles.whyQuestions} id="wir-schauen-hin">
-        <div className={styles.inner}>
-          <div className={styles.whyGrid}>
-            <div className={styles.whyText}>
-              <p className={styles.eyebrow}>Wir schauen hin</p>
-              <h2>Wer prüft und was dabei geprüft wird</h2>
-              <p className={styles.whyIntro}>
-                Jedes Gesuch und jede Interessensbekundung wird von einem Menschen gelesen, bevor etwas
-                passiert. Wir können nachfragen, einen anderen Weg empfehlen oder ablehnen.
-              </p>
-              <div className={styles.whyPoints}>
-                {PRUEFKRITERIEN.map(p => (
-                  <div key={p.titel} className={styles.whyPoint}>
-                    <span className={styles.whyCheck}>✓</span>
+              <ul className={styles.trust}>
+                {VERTRAUEN.map(v => (
+                  <li key={v.titel}>
+                    <Icon name={v.icon} />
                     <div>
-                      <strong>{p.titel}</strong>
-                      <p>{p.text}</p>
+                      <strong>{v.titel}</strong>
+                      <span>{v.text}</span>
                     </div>
-                  </div>
+                  </li>
                 ))}
-              </div>
-              <p className={styles.whySmall}>
-                Die Basisprüfung umfasst Stammdaten, E-Mail, Telefon und ein persönliches Gespräch. Sie ist
-                kein Gütesiegel für Bonität oder Geschäftserfolg.
-              </p>
+              </ul>
             </div>
-            <div className={styles.whyQuote}>
-              <blockquote>
-                &bdquo;Wir vernetzen Unternehmen und insbesondere die Menschen hinter den Unternehmen
-                miteinander.&ldquo;
-              </blockquote>
-              <div className={styles.whyAuthor}>
-                <strong>Jan Thomsen</strong>
-                <span>Easy B2B</span>
-                <Link href="/ueber-uns" className={styles.whyAuthorLink}>Wer dahintersteht →</Link>
+
+            <aside className={styles.board} aria-label="Aktuelle Gesuche">
+              <div className={styles.boardHead}>
+                <span>Aktuelle Gesuche</span>
+                <span className={styles.muted}>Beispiele · fiktiv</span>
               </div>
-            </div>
+              <ul className={styles.boardList}>
+                {BEISPIEL_GESUCHE.map(g => (
+                  <li key={g.titel}>
+                    <span className={styles.dir}>{g.richtung}</span>
+                    <div>
+                      <strong>{g.titel}</strong>
+                      <span>{g.ort}</span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <Link href="/marktplatz" className={styles.boardLink}>
+                Alle Gesuche ansehen →
+              </Link>
+            </aside>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ── 5. PERSÖNLICHE BEGEGNUNG ── */}
-      <section className={styles.meet}>
-        <div className={styles.inner}>
-          <p className={styles.eyebrow}>Persönlich kennenlernen</p>
-          <h2>Manchmal hilft ein Gesicht mehr als jede Anzeige</h2>
-          <p className={styles.sectionIntro}>
-            Neben dem Marktplatz gibt es Online-Kennenlernen und Treffen vor Ort, zum Beispiel ein
-            Business-Speed-Dating oder „Hotdog trifft Currywurst“. Passt ein Termin zu deinem Gesuch, weisen
-            wir dich darauf hin. Ob du dich dort vorstellst, entscheidest du.
-          </p>
-          <Link href="/events" className="more">Aktuelle Termine ansehen →</Link>
-        </div>
-      </section>
-
-      {/* ── 6. KURZE ANTWORTEN ── */}
-      <section className={styles.faq}>
-        <div className={styles.inner}>
-          <p className={styles.eyebrow}>Kurz gefragt</p>
-          <h2>Was du vorher wissen solltest</h2>
-          <div className={styles.faqList}>
-            {HOME_FAQ.map(f => (
-              <FAQItem key={f.frage} frage={f.frage} antwort={f.antwort} />
+        {/* Laufband */}
+        <div className={styles.ticker} aria-label={LAUFBAND.join(' · ')}>
+          <div className={styles.tickerTrack} aria-hidden="true">
+            {[...LAUFBAND, ...LAUFBAND].map((t, i) => (
+              <span key={i}>● {t}</span>
             ))}
           </div>
         </div>
-      </section>
 
-      {/* ── ERNEUT ZUM GESUCH ── */}
-      <section className={styles.ctaBanner}>
-        <div className={styles.ctaInner}>
-          <h2>Wen suchst du?</h2>
-          <p>
-            Beschreib uns dein Vorhaben in deinen eigenen Worten, auf Deutsch oder Dänisch. Den Rest klären
-            wir gemeinsam.
-          </p>
-          <div className={styles.ctaBtns}>
-            <Link href="/anfrage-einreichen" className="btn-amber">
-              Gesuch kostenlos aufgeben →
-            </Link>
-            <Link
-              href="/marktplatz"
-              className="btn-outline"
-              style={{ borderColor: 'rgba(255,255,255,0.3)', color: 'white' }}
-            >
-              Gesuche ansehen
+        {/* ── 2 · FÜR WEN IST DAS? ── */}
+        <section id="fuer-wen" className={`${styles.section} ${styles.bgWhite}`}>
+          <div className={styles.inner}>
+            <p className="eyebrow">— Für wen ist das?</p>
+            <h2>
+              Wen suchst du? <em>Ein paar Ideen.</em>
+            </h2>
+            <ul className={styles.tiles}>
+              {FUER_WEN.map(f => (
+                <li key={f.titel}>
+                  <Link
+                    href={`/anfrage-einreichen?art=${f.art}&gesucht=${encodeURIComponent(f.titel)}`}
+                    className={styles.tile}
+                  >
+                    <span className={styles.tileDir}>{f.richtung}</span>
+                    <strong>{f.titel}</strong>
+                    <span>{f.text}</span>
+                    <span className={styles.tileArrow} aria-hidden="true">→</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className={styles.tilesNote}>
+              Nichts Passendes dabei? <Link href="/anfrage-einreichen">Beschreib einfach, wen du suchst →</Link>
+            </p>
+          </div>
+        </section>
+
+        {/* ── 3 · GESUCHE: MUSTERANZEIGE UND SPIELREGELN ── */}
+        <section id="gesuche" className={`${styles.section} ${styles.bgCream}`}>
+          <div className={styles.inner}>
+            <p className="eyebrow">— So sieht ein Gesuch aus</p>
+            <h2 className={styles.narrow}>
+              Konkret statt Werbung. <em>Anonym, aber aussagekräftig.</em>
+            </h2>
+
+            <article className={styles.sample}>
+              <div className={styles.sampleMain}>
+                <div className={styles.chips}>
+                  <span className={styles.chipDashed}>Musteranzeige · fiktiv</span>
+                  <span className={styles.chip}>DK → DE</span>
+                  {MUSTERANZEIGE.eckdaten.slice(1).map(e => (
+                    <span key={e.label} className={styles.chip}>
+                      {e.wert}
+                    </span>
+                  ))}
+                </div>
+                <h3 className={styles.sampleTitle}>{MUSTERANZEIGE.titel}</h3>
+                <div className={styles.sampleCols}>
+                  {MUSTERANZEIGE.abschnitte.map(a => (
+                    <div key={a.titel}>
+                      <strong>{a.titel}</strong>
+                      <p>{a.text}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className={styles.sampleSide}>
+                <div>
+                  <span className={styles.monoLabel}>Selbsteinschätzung</span>
+                  <ol className={styles.barometer} aria-label={`Selbsteinschätzung: ${MUSTERANZEIGE.reife}`}>
+                    {REIFE_STUFEN.map((s, i) => (
+                      <li key={s} className={i <= reifeIndex ? styles.barOn : ''} title={s} />
+                    ))}
+                  </ol>
+                  <strong>{MUSTERANZEIGE.reife}</strong>
+                  <p>„{MUSTERANZEIGE.reifeBegruendung}“</p>
+                </div>
+                <div className={styles.sampleCheck}>
+                  <strong>✓ Von Easy B2B geprüft</strong>
+                  <p>{MUSTERANZEIGE.pruefung}</p>
+                </div>
+                <span className={styles.sampleBtn} aria-disabled="true">
+                  Ich interessiere mich
+                </span>
+                <p className={styles.small}>
+                  Danach fragen wir dich kurz, was du mitbringst, was noch fehlt und wie dein erster Schritt aussähe.
+                </p>
+              </div>
+            </article>
+
+            <div className={styles.rules} id="was-geht">
+              <div>
+                <h3>Was darf ich? Was geht nicht?</h3>
+                <div className={styles.compare}>
+                  <div className={styles.no}>
+                    <span>Werbung</span>
+                    <p>„{WAS_GEHT.werbung}“</p>
+                  </div>
+                  <div className={styles.yes}>
+                    <span>Konkret</span>
+                    <p>„{WAS_GEHT.konkret}“</p>
+                  </div>
+                </div>
+                <p className={styles.small}>{WAS_GEHT.nichtErlaubt}</p>
+              </div>
+              <div>
+                <h3>Fünf Fragen führen dich durch dein Gesuch</h3>
+                <ol className={styles.five}>
+                  {WAS_GEHT.fragen.map(f => (
+                    <li key={f}>{f}</li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+
+            <Link href="/marktplatz" className={styles.more}>
+              Alle aktuellen Gesuche ansehen →
             </Link>
           </div>
-        </div>
-      </section>
+        </section>
+
+        {/* ── 4 · SO LÄUFT ES ── */}
+        <section id="ablauf" className={`${styles.section} ${styles.bgWhite}`}>
+          <div className={styles.inner}>
+            <p className="eyebrow">— So läuft es</p>
+            <h2>
+              Vom Gesuch bis zum <em>ersten Anruf.</em>
+            </h2>
+            <Ablauf />
+          </div>
+        </section>
+
+        {/* ── 5 · WIR SCHAUEN HIN ── */}
+        <section id="pruefung" className={`${styles.section} ${styles.bgCream}`}>
+          <div className={`${styles.inner} ${styles.split}`}>
+            <div className={styles.splitMain}>
+              <p className="eyebrow">— Wir schauen hin</p>
+              <h2>
+                Ein Mensch liest jedes Gesuch, <em>bevor etwas passiert.</em>
+              </h2>
+              <p className={styles.lead}>
+                Jedes Gesuch und jede Interessensbekundung wird gelesen, bevor etwas veröffentlicht oder weitergegeben
+                wird. Wir können nachfragen, einen anderen Weg empfehlen oder ablehnen.
+              </p>
+              <dl className={styles.criteria}>
+                {PRUEFKRITERIEN.map(p => (
+                  <div key={p.titel}>
+                    <dt>{p.titel}</dt>
+                    <dd>{p.text}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className={styles.small}>
+                Die Basisprüfung umfasst Stammdaten, E-Mail, Telefon und ein persönliches Gespräch. Sie ist kein
+                Gütesiegel für Bonität oder Geschäftserfolg.
+              </p>
+            </div>
+            <figure className={styles.quote}>
+              <blockquote>
+                „Wir vernetzen Unternehmen und insbesondere die Menschen hinter den Unternehmen miteinander.“
+              </blockquote>
+              <figcaption>
+                <strong>Jan Thomsen</strong>
+                <span>Easy B2B</span>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        {/* ── 6 · BEGEGNUNGEN ── */}
+        <section id="begegnungen" className={`${styles.section} ${styles.bgWhite}`}>
+          <div className={`${styles.inner} ${styles.split} ${styles.center}`}>
+            <div className={styles.splitMain}>
+              <p className="eyebrow">— Begegnungen</p>
+              <h2>Manchmal hilft ein Gesicht mehr als jede Anzeige.</h2>
+              <p className={styles.lead}>
+                Neben dem Marktplatz gibt es Online-Kennenlernen und Treffen vor Ort, zum Beispiel Business-Speed-Dating
+                oder „Hotdog trifft Currywurst“. Passt ein Termin zu deinem Gesuch, sagen wir dir Bescheid. Ob du dich dort
+                vorstellst, entscheidest du.
+              </p>
+              <Link href="/events" className={styles.more}>
+                Alle Veranstaltungen →
+              </Link>
+            </div>
+            <div className={styles.events}>
+              <div className={styles.eventCard}>
+                <span>Hotdog trifft Currywurst</span>
+                <span className={styles.mono}>Termin folgt</span>
+              </div>
+              <div className={styles.eventCard}>
+                <span>Business-Speed-Dating online</span>
+                <span className={styles.mono}>Termin folgt</span>
+              </div>
+              <p className={styles.small}>
+                Neue Termine folgen. <Link href="/kontakt">Sag uns Bescheid</Link>, wenn du informiert werden möchtest.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* ── 7 · ÜBER UNS ── */}
+        <section id="ueber-uns" className={`${styles.section} ${styles.bgCream}`}>
+          <div className={`${styles.inner} ${styles.split}`}>
+            <div className={styles.splitSide}>
+              <p className="eyebrow">— Über uns</p>
+              <h2>
+                Wie Easy B2B <em>entstanden ist.</em>
+              </h2>
+            </div>
+            <div className={`${styles.splitMain} ${styles.story}`}>
+              <p>
+                Bei meiner Arbeit mit{' '}
+                <a href="https://etablering-tyskland.com" target="_blank" rel="noopener noreferrer">
+                  Etablering-Tyskland
+                </a>{' '}
+                begleite ich dänische Unternehmerinnen und Unternehmer bei der Gründung in Deutschland. Dabei habe ich mich
+                gefragt, wie ich ihnen auch bei der Suche nach den ersten Kunden oder einem passenden Vertriebspartner
+                helfen kann.
+              </p>
+              <p>
+                Daraus ist Easy B2B entstanden. Manchmal entsteht eine langjährige Zusammenarbeit. Manchmal bringt schon das
+                erste Gespräch eine Erkenntnis, die beiden Seiten weiterhilft.
+              </p>
+              <p className={styles.small}>
+                Keine Sponsoren, keine bezahlten Platzierungen. Ich bin selbst Mitglied im BVMW und gestalte dort aktiv mit.
+              </p>
+              <p className={styles.signature}>Jan Thomsen</p>
+              <div className={styles.links}>
+                <Link href="/ueber-uns">Mehr über uns →</Link>
+                <Link href="/kontakt">Partnerpool: Gespräch anfragen →</Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ── 8 · KURZ GEFRAGT ── */}
+        <section id="fragen" className={`${styles.section} ${styles.bgWhite}`}>
+          <div className={`${styles.inner} ${styles.innerNarrow}`}>
+            <p className="eyebrow">— Kurz gefragt</p>
+            <h2>Was du vorher wissen solltest.</h2>
+            <div className={styles.faq}>
+              {HOME_FAQ.map((f, i) => (
+                <details key={f.frage} open={i === 0}>
+                  <summary>{f.frage}</summary>
+                  <p>{f.antwort}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── 9 · ABSCHLUSS ── */}
+        <section id="kontakt" className={styles.closing}>
+          <div className={styles.closingInner}>
+            <h2>
+              Wen suchst du? <em>Erzähl es uns.</em>
+            </h2>
+            <div className={styles.heroBtns}>
+              <Link href="/anfrage-einreichen" className={styles.btnGold}>
+                Gesuch kostenlos aufgeben →
+              </Link>
+              <Link href="/kontakt" className={styles.btnGhost}>
+                Erst mal sprechen
+              </Link>
+            </div>
+          </div>
+        </section>
+      </main>
 
       <Footer />
     </>

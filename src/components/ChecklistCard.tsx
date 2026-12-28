@@ -8,7 +8,7 @@ export default function ChecklistCard({ icon, frage, erklärung }: ChecklistCard
   return (
     <div style={{
       background: 'white',
-      border: '1px solid #e2ddd5',
+      border: '1px solid #E7E2D6',
       borderRadius: '16px',
       padding: '20px',
       display: 'flex',
@@ -16,10 +16,10 @@ export default function ChecklistCard({ icon, frage, erklärung }: ChecklistCard
     }}>
       <div style={{ fontSize: '24px', flexShrink: 0 }}>{icon}</div>
       <div>
-        <h3 style={{ fontSize: '16px', fontWeight: '600', color: '#1a202c', margin: '0 0 6px 0' }}>
+        <h3 style={{ fontSize: '16px', fontWeight: '600', color: '#13233F', margin: '0 0 6px 0' }}>
           {frage}
         </h3>
-        <p style={{ fontSize: '13px', color: '#4a5568', margin: 0, lineHeight: '1.5' }}>
+        <p style={{ fontSize: '13px', color: '#3D4A60', margin: 0, lineHeight: '1.5' }}>
           {erklärung}
         </p>
       </div>

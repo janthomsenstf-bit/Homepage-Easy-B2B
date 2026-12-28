@@ -121,7 +121,7 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
       }
       return true
     } catch {
-      setFehler('Wir konnten Sie nicht erreichen. Bitte prüfen Sie Ihre Verbindung.')
+      setFehler('Wir konnten dich nicht erreichen. Bitte prüf deine Verbindung.')
       return false
     } finally {
       setSpeichert(false)
@@ -149,7 +149,7 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
       router.push('/mein-bereich')
       router.refresh()
     } catch {
-      setFehler('Wir konnten Sie nicht erreichen. Bitte prüfen Sie Ihre Verbindung.')
+      setFehler('Wir konnten dich nicht erreichen. Bitte prüf deine Verbindung.')
       setReichtEin(false)
     }
   }
@@ -166,7 +166,7 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
       router.push('/mein-bereich')
       router.refresh()
     } catch {
-      setFehler('Wir konnten Sie nicht erreichen. Bitte prüfen Sie Ihre Verbindung.')
+      setFehler('Wir konnten dich nicht erreichen. Bitte prüf deine Verbindung.')
     }
   }
 
@@ -194,12 +194,12 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
 
         {rueckfragen && status === 'rueckfragen_offen' && (
           <div className={styles.rueckfragenBox}>
-            <div className={styles.rueckfragenTitel}>Unsere Rückfragen an Sie</div>
+            <div className={styles.rueckfragenTitel}>Unsere Rückfragen an dich</div>
             <div className={styles.rueckfragenText}>{rueckfragen}</div>
             {kiGestuetzt && (
               <div className={styles.kiHinweis}>
                 Diese Rückfragen wurden KI-gestützt vorbereitet und von uns persönlich geprüft,
-                bevor wir sie Ihnen geschickt haben.
+                bevor wir sie dir geschickt haben.
               </div>
             )}
           </div>
@@ -222,15 +222,15 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
 
         {gespeichert && <div className={styles.gespeichert}>Gespeichert.</div>}
 
-        {/* ── Was suchen Sie? ── */}
+        {/* ── Wen suchst du? ── */}
         <div className={styles.abschnitt}>
-          <h2 className={styles.abschnittTitel}>Was suchen Sie?</h2>
+          <h2 className={styles.abschnittTitel}>Wen suchst du?</h2>
           <p className={styles.abschnittLead}>
-            Der Kern Ihres Gesuchs. Schreiben Sie so, wie Sie es einem Kollegen erzählen würden.
+            Der Kern deines Gesuchs. Schreib so, wie du es einem Kollegen erzählen würdest.
           </p>
 
           <div className={styles.feld}>
-            <label className={styles.label} htmlFor="ziel">Ihr Ziel in einem Satz</label>
+            <label className={styles.label} htmlFor="ziel">Dein Ziel in einem Satz</label>
             <input
               id="ziel" className={styles.input} value={form.ziel} onChange={setzen('ziel')}
               disabled={!bearbeitbar}
@@ -241,7 +241,7 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
 
           <div className={styles.reihe}>
             <div className={styles.feld}>
-              <label className={styles.label} htmlFor="richtung">Wo suchen Sie?</label>
+              <label className={styles.label} htmlFor="richtung">Wo suchst du?</label>
               <select id="richtung" className={styles.select} value={form.richtung}
                 onChange={setzen('richtung')} disabled={!bearbeitbar}>
                 <option value="dk_de">Ich bin in Dänemark und suche in Deutschland</option>
@@ -261,11 +261,11 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
           </div>
 
           <div className={styles.feld}>
-            <label className={styles.label} htmlFor="beschreibung">Beschreiben Sie Ihr Vorhaben</label>
+            <label className={styles.label} htmlFor="beschreibung">Beschreib dein Vorhaben</label>
             <textarea
               id="beschreibung" className={styles.textarea} value={form.beschreibung}
               onChange={setzen('beschreibung')} disabled={!bearbeitbar}
-              placeholder="Was machen Sie, was soll entstehen, was ist Ihnen dabei wichtig?"
+              placeholder="Was machst du, was soll entstehen, was ist dir dabei wichtig?"
             />
           </div>
 
@@ -307,9 +307,9 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
           </div>
         </div>
 
-        {/* ── Ihr Unternehmen ── */}
+        {/* ── Dein Unternehmen ── */}
         <div className={styles.abschnitt}>
-          <h2 className={styles.abschnittTitel}>Ihr Unternehmen</h2>
+          <h2 className={styles.abschnittTitel}>Dein Unternehmen</h2>
           <p className={styles.abschnittLead}>
             Damit Interessenten wissen, mit wem sie es zu tun haben.
           </p>
@@ -330,7 +330,7 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
 
           <div className={styles.reihe}>
             <div className={styles.feld}>
-              <label className={styles.label} htmlFor="brancheId">Ihre Branche</label>
+              <label className={styles.label} htmlFor="brancheId">Deine Branche</label>
               <select id="brancheId" className={styles.select} value={form.brancheId}
                 onChange={setzen('brancheId')} disabled={!bearbeitbar}>
                 <option value="">Bitte wählen …</option>
@@ -348,7 +348,7 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
           </div>
 
           <div className={styles.feld}>
-            <label className={styles.label} htmlFor="reifegrad">Wie weit sind Sie?</label>
+            <label className={styles.label} htmlFor="reifegrad">Wie weit seid ihr?</label>
             <select id="reifegrad" className={styles.select} value={form.reifegrad}
               onChange={setzen('reifegrad')} disabled={!bearbeitbar}>
               <option value="idee">Idee — ich sondiere gerade</option>
@@ -364,7 +364,7 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
 
         {/* ── Kontakt ── */}
         <div className={styles.abschnitt}>
-          <h2 className={styles.abschnittTitel}>Ihr Kontakt</h2>
+          <h2 className={styles.abschnittTitel}>Dein Kontakt</h2>
           <p className={styles.abschnittLead}>
             Diese Daten sehen Interessenten erst, wenn beide Seiten dem Kontakt zugestimmt haben.
           </p>
@@ -394,15 +394,15 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
         {/* ── Antwort auf Rückfragen ── */}
         {status === 'rueckfragen_offen' && (
           <div className={styles.abschnitt}>
-            <h2 className={styles.abschnittTitel}>Ihre Antwort</h2>
+            <h2 className={styles.abschnittTitel}>Deine Antwort</h2>
             <p className={styles.abschnittLead}>
-              Antworten Sie auf unsere Rückfragen. Danach schauen wir uns das Gesuch erneut an.
+              Antworte auf unsere Rückfragen. Danach schauen wir uns das Gesuch erneut an.
             </p>
             <div className={styles.feld}>
               <textarea
                 className={styles.textarea} value={form.antwortAufRueckfragen}
                 onChange={setzen('antwortAufRueckfragen')}
-                placeholder="Ihre Antwort …"
+                placeholder="Deine Antwort …"
               />
             </div>
           </div>
@@ -423,8 +423,8 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
               </button>
             )}
             <p className={styles.aktionenHinweis}>
-              Sie können jederzeit zwischenspeichern und später weitermachen. Erst beim
-              Einreichen schauen wir uns Ihr Gesuch an.
+              Du kannst jederzeit zwischenspeichern und später weitermachen. Erst beim
+              Einreichen schauen wir uns dein Gesuch an.
             </p>
           </div>
         )}

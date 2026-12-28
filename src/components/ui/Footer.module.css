@@ -1,76 +1,47 @@
 .footer {
-  background: var(--color-bg-navy-deep);
-  padding: 72px 48px 36px;
+  background: var(--color-primary);
+  color: #C9D0DC;
+  padding: 72px 32px 32px;
 }
-
 .top {
-  display: flex;
-  gap: 64px;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  margin-bottom: 48px;
   max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
+  margin: 0 auto 48px;
+  display: grid;
+  grid-template-columns: 1.4fr repeat(3, 1fr);
+  gap: 40px;
 }
-
-.logo {
-  font-family: var(--font-base);
-  color: white;
-  font-size: 22px;
-  text-decoration: none;
-  display: block;
-  margin-bottom: 10px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-.logo span { color: var(--color-accent); }
-
-.claim {
-  font-size: 14px;
-  color: rgba(255, 255, 255, 0.5);
-  line-height: 1.7;
-  max-width: 280px;
-}
-
-.col {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
+.brand { max-width: 320px; }
+.logo { text-decoration: none; }
+.claim { margin-top: 14px; font-size: 14px; line-height: 1.6; color: #C9D0DC; }
+.col { display: flex; flex-direction: column; gap: 10px; }
 .colTitle {
-  font-size: 11px;
-  color: rgba(255, 255, 255, 0.4);
-  letter-spacing: 0.12em;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+  color: #E3C88E;
   margin-bottom: 4px;
-  font-weight: 600;
 }
-
-.link {
-  font-size: 14px;
-  color: rgba(255, 255, 255, 0.6);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-.link:hover { color: var(--color-accent-light); }
-
+.link { color: #C9D0DC; font-size: 14px; text-decoration: none; }
+.link:hover { color: #FFFFFF; }
 .bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding-top: 24px;
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.35);
   max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
+  margin: 0 auto;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  justify-content: space-between;
+  font-size: 14px;
 }
-
-@media (max-width: 768px) {
-  .footer { padding: 48px 24px 24px; }
-  .top { gap: 40px; }
+.legal { display: flex; gap: 20px; flex-wrap: wrap; }
+.legal a { color: #C9D0DC; }
+.legal a:hover { color: #FFFFFF; }
+@media (max-width: 860px) {
+  .top { grid-template-columns: 1fr 1fr; }
+  .brand { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+  .top { grid-template-columns: 1fr; }
 }

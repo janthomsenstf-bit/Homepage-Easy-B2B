@@ -30,7 +30,7 @@ export default function LoginForm() {
     if (ergebnis?.error) {
       if (ergebnis.error.includes('email_nicht_bestaetigt')) {
         setFehler(
-          'Ihr Konto ist noch nicht bestätigt. Bitte klicken Sie auf den Link in unserer Willkommens-E-Mail.'
+          'Dein Konto ist noch nicht bestätigt. Bitte klick auf den Link in unserer Willkommens-E-Mail.'
         )
       } else {
         setFehler('E-Mail oder Passwort stimmen nicht.')
@@ -50,7 +50,7 @@ export default function LoginForm() {
         <div className={styles.kicker}>Anmelden</div>
         <h1 className={styles.title}>Willkommen zurück</h1>
         <p className={styles.lead}>
-          Melden Sie sich an, um Ihre Gesuche zu verwalten und den Stand Ihrer Anzeigen zu sehen.
+          Melde dich an, um deine Gesuche zu verwalten und den Stand deiner Anzeigen zu sehen.
         </p>
 
         {fehler && <div className={styles.fehler}>{fehler}</div>}

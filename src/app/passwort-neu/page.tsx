@@ -39,7 +39,7 @@ function NeuesPasswort() {
       }
       setFertig(true)
     } catch {
-      setFehler('Wir konnten Sie nicht erreichen. Bitte prüfen Sie Ihre Verbindung.')
+      setFehler('Wir konnten dich nicht erreichen. Bitte prüf deine Verbindung.')
       setLaedt(false)
     }
   }
@@ -53,7 +53,7 @@ function NeuesPasswort() {
             <h1 className={styles.title}>Link unvollständig</h1>
           </div>
           <div className={styles.fehler}>
-            Dieser Link ist nicht vollständig. Bitte benutzen Sie den Link aus unserer E-Mail.
+            Dieser Link ist nicht vollständig. Bitte benutz den Link aus unserer E-Mail.
           </div>
           <p className={styles.fusszeile}>
             <Link href="/passwort-vergessen" className={styles.link}>Neuen Link anfordern</Link>
@@ -72,7 +72,7 @@ function NeuesPasswort() {
             <h1 className={styles.title}>Passwort geändert</h1>
           </div>
           <div className={styles.erfolg}>
-            Ihr neues Passwort ist gespeichert. Sie können sich jetzt damit anmelden.
+            Dein neues Passwort ist gespeichert. Du kannst dich jetzt damit anmelden.
           </div>
           <div style={{ marginTop: 'var(--gap-lg)' }}>
             <Link href="/login" className={styles.button} style={{ display: 'block', textAlign: 'center', textDecoration: 'none' }}>
@@ -89,7 +89,7 @@ function NeuesPasswort() {
       <div className={styles.card}>
         <div className={styles.kicker}>Passwort zurücksetzen</div>
         <h1 className={styles.title}>Neues Passwort vergeben</h1>
-        <p className={styles.lead}>Wählen Sie ein Passwort, das Sie sonst nirgends benutzen.</p>
+        <p className={styles.lead}>Wähl ein Passwort, das du sonst nirgends benutzt.</p>
 
         {fehler && <div className={styles.fehler}>{fehler}</div>}
 

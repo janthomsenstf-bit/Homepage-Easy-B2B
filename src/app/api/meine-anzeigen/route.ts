@@ -48,7 +48,7 @@ export async function POST(request: NextRequest) {
       const ersteBranche = await prisma.branche.findFirst({ orderBy: { name: "asc" } });
       if (!ersteBranche) {
         return NextResponse.json(
-          { error: "Es sind noch keine Branchen angelegt. Bitte wenden Sie sich an uns." },
+          { error: "Es sind noch keine Branchen angelegt. Bitte melde dich bei uns." },
           { status: 500 }
         );
       }

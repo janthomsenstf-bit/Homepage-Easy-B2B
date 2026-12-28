@@ -252,7 +252,7 @@ export default async function AnzeigeDetailPage({ params }: AnzeigeDetailProps) 
               <h2 style={{ color: "#0a3d2e", marginBottom: "6px" }}>✓ Von Easy-B2B geklärt</h2>
               <p style={{ fontSize: "12px", color: "#666", marginBottom: "12px", fontStyle: "italic" }}>Diese Angaben wurden im Rahmen der Anfrage mit dem Unternehmen besprochen.</p>
               <p style={{ fontSize: "14px", color: "#15803d", marginBottom: "16px", fontWeight: 500 }}>
-                {klaerungErfuellt} von {klaerung.length} Punkten geklärt — das spart Ihnen Zeit beim Erstkontakt.
+                {klaerungErfuellt} von {klaerung.length} Punkten geklärt — das spart dir Zeit beim Erstkontakt.
               </p>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "10px" }}>
                 {klaerung.map((p, i) => (
@@ -373,20 +373,20 @@ export default async function AnzeigeDetailPage({ params }: AnzeigeDetailProps) 
               </section>
             )}
 
-            {/* 11. Bevor Sie Ihr Interesse bekunden */}
+            {/* 11. Bevor du dein Interesse bekundest */}
             <section className={styles.section} style={{ background: "#eff6ff", border: "1px solid #bfdbfe", borderRadius: "12px", padding: "24px 28px" }}>
-              <h2 style={{ color: "#1e3a8a", marginBottom: "12px" }}>Bevor Sie Ihr Interesse bekunden</h2>
+              <h2 style={{ color: "#13233F", marginBottom: "12px" }}>Bevor du dein Interesse bekundest</h2>
               <p style={{ fontSize: "14px", color: "#1e40af", marginBottom: "14px", fontWeight: 500 }}>
                 Folgende Informationen werden im Anschluss abgefragt — wir empfehlen, diese vor dem Klick kurz zu überlegen:
               </p>
               <ul style={{ margin: 0, padding: 0, listStyle: "none" }}>
                 {[
-                  "Warum passt Ihr Unternehmen zu diesem Projekt?",
-                  "Welche Erfahrung bringen Sie mit?",
-                  "Welche Regionen decken Sie ab?",
+                  "Warum passt dein Unternehmen zu diesem Projekt?",
+                  "Welche Erfahrung bringst du mit?",
+                  "Welche Regionen deckst du ab?",
                   "Welche Kontakte oder Netzwerke sind vorhanden?",
                 ].map((f, i) => (
-                  <li key={i} style={{ display: "flex", gap: "12px", padding: "6px 0", fontSize: "14px", color: "#1e3a8a" }}>
+                  <li key={i} style={{ display: "flex", gap: "12px", padding: "6px 0", fontSize: "14px", color: "#13233F" }}>
                     <span style={{ flexShrink: 0 }}>→</span>
                     <span>{f}</span>
                   </li>
@@ -396,9 +396,9 @@ export default async function AnzeigeDetailPage({ params }: AnzeigeDetailProps) 
 
             {/* CTA */}
             <div className={styles.ctaBlock}>
-              <h3>Passt das zu Ihrem Unternehmen?</h3>
+              <h3>Passt das zu deinem Unternehmen?</h3>
               <p>
-                Wenn Sie denken, dass Sie ein guter Match sind, teilen Sie Ihr
+                Wenn du denkst, dass du gut passt, teil uns dein
                 Interesse — und wir schauen gemeinsam, ob es funktioniert.
               </p>
               <Link href={`/interesse/${anfrage.anzeigenId}`} className="btn-primary">
@@ -434,7 +434,7 @@ export default async function AnzeigeDetailPage({ params }: AnzeigeDetailProps) 
             <div className={styles.card} style={{ background: "#0a3d2e", color: "white" }}>
               <h3 className={styles.cardTitle} style={{ color: "white" }}>Interesse bekunden</h3>
               <p className={styles.cardText} style={{ color: "rgba(255,255,255,0.85)" }}>
-                Erzählen Sie uns kurz, warum Sie ein gutes Match sind — wir
+                Erzähl uns kurz, warum du gut passt — wir
                 kümmern uns um den Kontakt.
               </p>
               <Link href={`/interesse/${anfrage.anzeigenId}`} className="btn-primary">
@@ -446,7 +446,7 @@ export default async function AnzeigeDetailPage({ params }: AnzeigeDetailProps) 
               <div className={styles.card} style={{ background: "#f0f7ff" }}>
                 <h3 className={styles.cardTitle}>🔒 Anonyme Anfrage</h3>
                 <p className={styles.cardText}>
-                  Diese Anfrage wurde anonym eingereicht. Sie können Interesse
+                  Diese Anfrage wurde anonym eingereicht. Du kannst Interesse
                   bekunden, ohne den Namen der Firma zu kennen.
                 </p>
               </div>
@@ -455,7 +455,7 @@ export default async function AnzeigeDetailPage({ params }: AnzeigeDetailProps) 
             <div className={styles.card}>
               <h3 className={styles.cardTitle}>Weitere Anfragen</h3>
               <p className={styles.cardText}>
-                Entdecken Sie weitere interessante Anfragen im Marktplatz.
+                Entdecke weitere Gesuche auf dem Marktplatz.
               </p>
               <Link href="/marktplatz" className="btn-outline">
                 Marktplatz →

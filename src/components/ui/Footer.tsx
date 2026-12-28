@@ -1,37 +1,44 @@
 import Link from 'next/link'
+import { SITE } from '@/lib/content'
+import { Logo } from './Nav'
 import styles from './Footer.module.css'
 
 export default function Footer() {
   return (
     <footer className={styles.footer}>
       <div className={styles.top}>
-        <div>
-          <Link href="/" className={styles.logo}>Easy<span>B2B</span></Link>
-          <p className={styles.claim}>
-            B2B-Matchmaking zwischen<br />
-            🇩🇰 Dänemark · 🇩🇪 Deutschland
-          </p>
+        <div className={styles.brand}>
+          <Link href="/" aria-label="Easy B2B, zur Startseite" className={styles.logo}>
+            <Logo light />
+          </Link>
+          <p className={styles.claim}>Unternehmen aus Deutschland und Dänemark persönlich zusammenbringen.</p>
         </div>
         <div className={styles.col}>
-          <span className={styles.colTitle}>Entdecken</span>
+          <span className={styles.colTitle}>Gesuche</span>
           <Link href="/marktplatz" className={styles.link}>Marktplatz</Link>
-          <Link href="/anfrage-einreichen" className={styles.link}>Anfrage einreichen</Link>
-          <Link href="/so-funktioniert-es" className={styles.link}>So funktioniert\'s</Link>
+          <Link href="/anfrage-einreichen" className={styles.link}>Gesuch aufgeben</Link>
+          <Link href="/so-funktioniert-es" className={styles.link}>So funktioniert es</Link>
         </div>
         <div className={styles.col}>
-          <span className={styles.colTitle}>Support</span>
-          <Link href="/kontakt" className={styles.link}>Kontakt</Link>
-          <a href="mailto:anfragen@easyb2b.de" className={styles.link}>E-Mail</a>
+          <span className={styles.colTitle}>Mehr erfahren</span>
+          <Link href="/events" className={styles.link}>Veranstaltungen</Link>
+          <Link href="/typisch" className={styles.link}>Typisch deutsch, typisch dänisch</Link>
+          <Link href="/ueber-uns" className={styles.link}>Über uns</Link>
         </div>
         <div className={styles.col}>
-          <span className={styles.colTitle}>Rechtliches</span>
-          <Link href="/impressum" className={styles.link}>Impressum</Link>
-          <Link href="/datenschutz" className={styles.link}>Datenschutz</Link>
+          <span className={styles.colTitle}>Kontakt</span>
+          <Link href="/kontakt" className={styles.link}>Kontaktformular</Link>
+          <a href={`mailto:${SITE.email}`} className={styles.link}>{SITE.email}</a>
+          <Link href="/login" className={styles.link}>Anmelden</Link>
         </div>
       </div>
       <div className={styles.bottom}>
-        <span>© 2025 EasyB2B</span>
-        <span>Hamburg · Kopenhagen</span>
+        <span>© 2026 Easy B2B · Deutschland ⟷ Dänemark</span>
+        <span className={styles.legal}>
+          <Link href="/impressum">Impressum</Link>
+          <Link href="/datenschutz">Datenschutz</Link>
+          <span title="Die dänische Fassung folgt">Dansk (folgt)</span>
+        </span>
       </div>
     </footer>
   )

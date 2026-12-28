@@ -24,7 +24,7 @@ export async function POST(request: NextRequest) {
 
     if (!nochGueltig(user.tokenAblauf)) {
       return NextResponse.json(
-        { error: "Dieser Bestätigungslink ist abgelaufen. Bitte fordern Sie einen neuen an.", abgelaufen: true },
+        { error: "Dieser Bestätigungslink ist abgelaufen. Bitte fordere einen neuen an.", abgelaufen: true },
         { status: 400 }
       );
     }

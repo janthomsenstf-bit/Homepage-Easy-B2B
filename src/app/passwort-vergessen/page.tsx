@@ -29,7 +29,7 @@ export default function PasswortVergessenPage() {
       }
       setGesendet(true)
     } catch {
-      setFehler('Wir konnten Sie nicht erreichen. Bitte prüfen Sie Ihre Verbindung.')
+      setFehler('Wir konnten dich nicht erreichen. Bitte prüf deine Verbindung.')
       setLaedt(false)
     }
   }
@@ -60,7 +60,7 @@ export default function PasswortVergessenPage() {
         <div className={styles.kicker}>Passwort zurücksetzen</div>
         <h1 className={styles.title}>Passwort vergessen?</h1>
         <p className={styles.lead}>
-          Kein Problem. Geben Sie Ihre E-Mail-Adresse an, wir schicken Ihnen einen Link zum
+          Kein Problem. Gib deine E-Mail-Adresse an, wir schicken dir einen Link zum
           Zurücksetzen.
         </p>
 

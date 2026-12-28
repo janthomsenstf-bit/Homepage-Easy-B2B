@@ -9,7 +9,7 @@ export async function POST(request: NextRequest) {
     const email = String(body.email || "").toLowerCase().trim();
 
     if (!istEmail(email)) {
-      return NextResponse.json({ error: "Bitte geben Sie eine gültige E-Mail-Adresse an." }, { status: 400 });
+      return NextResponse.json({ error: "Bitte gib eine gültige E-Mail-Adresse an." }, { status: 400 });
     }
 
     const user = await prisma.user.findUnique({ where: { email } });
@@ -32,6 +32,6 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: true });
   } catch (error) {
     console.error("[Passwort-Reset] Fehler:", error);
-    return NextResponse.json({ error: "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut." }, { status: 500 });
+    return NextResponse.json({ error: "Etwas ist schiefgelaufen. Bitte versuch es noch einmal." }, { status: 500 });
   }
 }

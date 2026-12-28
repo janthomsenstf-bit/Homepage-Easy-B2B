@@ -23,13 +23,13 @@ export async function POST(request: NextRequest) {
 
     // ── Validierung ──
     if (!firmenname) {
-      return NextResponse.json({ error: "Bitte geben Sie Ihren Firmennamen an." }, { status: 400 });
+      return NextResponse.json({ error: "Bitte gib deinen Firmennamen an." }, { status: 400 });
     }
     if (!ansprechpartner) {
-      return NextResponse.json({ error: "Bitte geben Sie einen Ansprechpartner an." }, { status: 400 });
+      return NextResponse.json({ error: "Bitte gib einen Ansprechpartner an." }, { status: 400 });
     }
     if (!istEmail(email)) {
-      return NextResponse.json({ error: "Bitte geben Sie eine gültige E-Mail-Adresse an." }, { status: 400 });
+      return NextResponse.json({ error: "Bitte gib eine gültige E-Mail-Adresse an." }, { status: 400 });
     }
     const passwortFehler = pruefePasswort(passwort);
     if (passwortFehler) {
@@ -92,7 +92,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     console.error("[Registrierung] Fehler:", error);
     return NextResponse.json(
-      { error: "Bei der Registrierung ist etwas schiefgelaufen. Bitte versuchen Sie es erneut." },
+      { error: "Bei der Registrierung ist etwas schiefgelaufen. Bitte versuch es noch einmal." },
       { status: 500 }
     );
   }

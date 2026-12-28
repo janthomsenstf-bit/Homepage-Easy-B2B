@@ -108,7 +108,7 @@ export async function DELETE(_request: NextRequest, { params }: { params: { id: 
 
   if (anzeige.status !== "entwurf") {
     return NextResponse.json(
-      { error: "Nur Entwürfe können gelöscht werden. Eingereichte Anzeigen archivieren wir für Sie." },
+      { error: "Nur Entwürfe können gelöscht werden. Eingereichte Anzeigen archivieren wir für dich." },
       { status: 409 }
     );
   }

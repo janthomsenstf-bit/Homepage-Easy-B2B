@@ -6,7 +6,7 @@ import styles from './ProcessSection.module.css'
 
 /* ── Content ── */
 
-const STEPS_SUCHENDE = [
+export const STEPS_SUCHENDE = [
   {
     nr: 1,
     icon: '\u{1F4A1}',
@@ -48,7 +48,7 @@ const STEPS_SUCHENDE = [
   },
 ]
 
-const STEPS_INTERESSENTEN = [
+export const STEPS_INTERESSENTEN = [
   {
     nr: 1,
     icon: '\u{1F50D}',

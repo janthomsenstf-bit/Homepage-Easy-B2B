@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap');
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -7,35 +7,35 @@
      Skandinavisch, seriös, warm, vertrauensvoll */
 
   /* Primär: Tiefes, warmes Navy */
-  --color-primary:       #1a365d;
-  --color-primary-light:  #2a4a7f;
-  --color-primary-dark:   #0f2341;
-  --color-primary-muted:  #1a365d18;
+  --color-primary:       #13233F;
+  --color-primary-light:  #24395E;
+  --color-primary-dark:   #0C182D;
+  --color-primary-muted:  #13233F14;
 
   /* Akzent: Warmes Gold (nicht aggressives Orange) */
-  --color-accent:        #c8842c;
-  --color-accent-light:  #d49a4a;
-  --color-accent-dark:   #a66f22;
-  --color-accent-muted:  #c8842c15;
+  --color-accent:        #9A6B1E;
+  --color-accent-light:  #B07E2C;
+  --color-accent-dark:   #7A5A22;
+  --color-accent-muted:  #9A6B1E14;
 
   /* Erfolg / Bestätigung */
-  --color-success:       #38a169;
+  --color-success:       #2E7D5B;
 
   /* Hintergründe — warm, nicht kalt-grau */
   --color-bg-primary:    #ffffff;
-  --color-bg-warm:       #faf8f5;
-  --color-bg-cream:      #f3efe8;
-  --color-bg-navy:       #1a365d;
-  --color-bg-navy-deep:  #0f2341;
+  --color-bg-warm:       #FBFAF7;
+  --color-bg-cream:      #F6F3EC;
+  --color-bg-navy:       #13233F;
+  --color-bg-navy-deep:  #13233F;
 
   /* Text — lesbar, warm */
-  --color-text-primary:   #1a202c;
-  --color-text-secondary: #4a5568;
-  --color-text-muted:     #a0aec0;
+  --color-text-primary:   #13233F;
+  --color-text-secondary: #3D4A60;
+  --color-text-muted:     #5C6677;
 
   /* Borders — warm, nicht kalt */
-  --color-border:         #e2ddd5;
-  --color-border-light:   #f0ece5;
+  --color-border:         #E7E2D6;
+  --color-border-light:   #ECE6D9;
 
   /* Status / Reifegrad */
   --status-idee:     #a0aec0;
@@ -71,7 +71,9 @@
   --gap-4xl:     96px;
 
   /* Typografie */
-  --font-sans:   'DM Sans', system-ui, -apple-system, "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+  --font-serif:  'Playfair Display', Georgia, serif;
+  --font-mono:   'IBM Plex Mono', ui-monospace, monospace;
+  --font-sans:   'Inter', system-ui, -apple-system, "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
   --font-base:   var(--font-sans);
 
   /* Radien — weicher */
@@ -89,7 +91,7 @@ body {
   font-size: 16px;
   line-height: 1.7;
   color: var(--color-text-primary);
-  background: var(--color-bg-primary);
+  background: var(--color-bg-warm);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -98,12 +100,14 @@ body {
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-base);
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   line-height: 1.25;
   color: var(--color-text-primary);
 }
-h1 { font-size: clamp(36px, 5vw, 56px); line-height: 1.15; font-weight: 700; }
-h2 { font-size: clamp(28px, 4vw, 40px); margin-bottom: 16px; }
+h1, h2 { font-family: var(--font-serif); font-weight: 500; }
+h1 em, h2 em { color: var(--color-accent); }
+h1 { font-size: clamp(36px, 5vw, 60px); line-height: 1.1; }
+h2 { font-size: clamp(28px, 4vw, 44px); line-height: 1.15; margin-bottom: 16px; }
 h3 { font-size: clamp(20px, 2.5vw, 26px); }
 h4 { font-size: 18px; font-weight: 600; }
 h5 { font-size: 15px; font-weight: 600; }
@@ -129,9 +133,10 @@ strong { color: var(--color-text-primary); font-weight: 600; }
   font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--color-accent);
+  color: var(--color-accent-dark);
   margin-bottom: 12px;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-weight: 500;
 }
 
 /* ── SECTION INTRO ── */
@@ -156,17 +161,17 @@ strong { color: var(--color-text-primary); font-weight: 600; }
   font-weight: 600;
   font-family: var(--font-base);
   padding: 14px 32px;
-  border-radius: var(--radius-md);
+  border-radius: 12px;
   border: none;
   cursor: pointer;
   text-decoration: none;
   display: inline-block;
   transition: all 0.3s ease;
-  box-shadow: 0 2px 8px rgba(26, 54, 93, 0.15);
+  box-shadow: 0 2px 8px rgba(19, 35, 63, 0.15);
 }
 .btn-primary:hover {
   background: var(--color-primary-light);
-  box-shadow: 0 6px 20px rgba(26, 54, 93, 0.2);
+  box-shadow: 0 6px 20px rgba(19, 35, 63, 0.2);
   transform: translateY(-1px);
   color: #ffffff;
 }
@@ -179,7 +184,7 @@ strong { color: var(--color-text-primary); font-weight: 600; }
   font-weight: 600;
   font-family: var(--font-base);
   padding: 14px 32px;
-  border-radius: var(--radius-md);
+  border-radius: 12px;
   border: 2px solid var(--color-primary);
   text-decoration: none;
   display: inline-block;
@@ -190,7 +195,7 @@ strong { color: var(--color-text-primary); font-weight: 600; }
   background: var(--color-primary);
   color: white;
   transform: translateY(-1px);
-  box-shadow: 0 4px 16px rgba(26, 54, 93, 0.15);
+  box-shadow: 0 4px 16px rgba(19, 35, 63, 0.15);
 }
 
 .btn-amber {
@@ -200,18 +205,18 @@ strong { color: var(--color-text-primary); font-weight: 600; }
   font-weight: 600;
   font-family: var(--font-base);
   padding: 14px 32px;
-  border-radius: var(--radius-md);
+  border-radius: 12px;
   border: none;
   cursor: pointer;
   text-decoration: none;
   display: inline-block;
   transition: all 0.3s ease;
-  box-shadow: 0 2px 8px rgba(200, 132, 44, 0.2);
+  box-shadow: 0 2px 8px rgba(154, 107, 30, 0.2);
 }
 .btn-amber:hover {
   background: var(--color-accent-light);
   transform: translateY(-1px);
-  box-shadow: 0 6px 20px rgba(200, 132, 44, 0.25);
+  box-shadow: 0 6px 20px rgba(154, 107, 30, 0.25);
   color: #ffffff;
 }
 .btn-amber:active { transform: translateY(0); }
@@ -261,4 +266,11 @@ strong { color: var(--color-text-primary); font-weight: 600; }
   h1 { font-size: 32px; }
   h2 { font-size: 26px; }
   h3 { font-size: 20px; }
+}
+
+/* ── EINHEITLICH IM STIL D ── */
+summary { cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }

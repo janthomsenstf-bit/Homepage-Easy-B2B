@@ -1,0 +1,38 @@
+.netz {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.linien line {
+  stroke: #DDD3BF;
+  stroke-width: 1;
+}
+.impulse line {
+  stroke: #9A6B1E;
+  stroke-opacity: 0.55;
+  stroke-width: 1.4;
+  stroke-dasharray: 6 14;
+  animation: fliessen 6s linear infinite;
+}
+.punkte circle { fill: #C9BCA2; }
+.knotenGold { fill: #9A6B1E; }
+.knotenNavy { fill: #13233F; }
+.knotenHalo {
+  fill: #9A6B1E;
+  opacity: 0.12;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulsieren 4.5s ease-in-out infinite;
+}
+@keyframes fliessen {
+  to { stroke-dashoffset: -200; }
+}
+@keyframes pulsieren {
+  0%, 100% { transform: scale(0.7); opacity: 0.18; }
+  50% { transform: scale(1.35); opacity: 0.05; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .impulse line, .knotenHalo { animation: none; }
+}

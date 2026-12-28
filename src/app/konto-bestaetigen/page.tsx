@@ -17,7 +17,7 @@ function Bestaetigung() {
   useEffect(() => {
     if (!token) {
       setZustand('fehler')
-      setMeldung('Dieser Link ist unvollständig. Bitte benutzen Sie den Link aus unserer E-Mail.')
+      setMeldung('Dieser Link ist unvollständig. Bitte benutz den Link aus unserer E-Mail.')
       return
     }
 
@@ -37,7 +37,7 @@ function Bestaetigung() {
       })
       .catch(() => {
         setZustand('fehler')
-        setMeldung('Wir konnten den Link gerade nicht prüfen. Bitte versuchen Sie es erneut.')
+        setMeldung('Wir konnten den Link gerade nicht prüfen. Bitte versuch es noch einmal.')
       })
   }, [token])
 
@@ -48,7 +48,7 @@ function Bestaetigung() {
           <div className={styles.zentriert}>
             <div className={styles.gross}>⏳</div>
             <h1 className={styles.title}>Einen Moment</h1>
-            <p className={styles.lead}>Wir prüfen Ihren Bestätigungslink.</p>
+            <p className={styles.lead}>Wir prüfen deinen Bestätigungslink.</p>
           </div>
         )}
 
@@ -62,8 +62,8 @@ function Bestaetigung() {
             </div>
             <div className={styles.erfolg}>
               {zustand === 'ok'
-                ? 'Ihre E-Mail-Adresse ist bestätigt. Sie können sich jetzt anmelden und Ihr erstes Gesuch erstellen.'
-                : 'Dieses Konto war bereits bestätigt. Sie können sich direkt anmelden.'}
+                ? 'Deine E-Mail-Adresse ist bestätigt. Du kannst dich jetzt anmelden und dein erstes Gesuch erstellen.'
+                : 'Dieses Konto war bereits bestätigt. Du kannst dich direkt anmelden.'}
             </div>
             <div style={{ marginTop: 'var(--gap-lg)' }}>
               <Link href="/login" className={styles.button} style={{ display: 'block', textAlign: 'center', textDecoration: 'none' }}>

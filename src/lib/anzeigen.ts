@@ -39,12 +39,12 @@ export const STATUS_FARBE: Record<string, string> = {
 
 /** Erklärt dem Unternehmen, was der Status für sie bedeutet. */
 export const STATUS_ERKLAERUNG: Record<string, string> = {
-  entwurf: "Noch nicht eingereicht. Nur Sie sehen diese Anzeige.",
-  eingereicht: "Wir schauen uns Ihre Anzeige an und melden uns innerhalb von 48 Stunden.",
-  rueckfragen_offen: "Wir haben Rückfragen an Sie. Bitte antworten Sie, dann geht es weiter.",
+  entwurf: "Noch nicht eingereicht. Nur du siehst diese Anzeige.",
+  eingereicht: "Wir schauen uns deine Anzeige an und melden uns innerhalb von 48 Stunden.",
+  rueckfragen_offen: "Wir haben Rückfragen an dich. Bitte antworte, dann geht es weiter.",
   abgelehnt: "Diese Anzeige haben wir nicht veröffentlicht.",
-  eingehend: "Wir schauen uns Ihre Anzeige an.",
-  aktiv: "Ihre Anzeige ist öffentlich sichtbar. Interessenten können sich melden.",
+  eingehend: "Wir schauen uns deine Anzeige an.",
+  aktiv: "Deine Anzeige ist öffentlich sichtbar. Interessenten können sich melden.",
   interessent_vorhanden: "Ein Unternehmen hat Interesse bekundet. Wir prüfen die Passung.",
   mehrere_interessenten: "Mehrere Unternehmen haben Interesse. Wir prüfen die Passung.",
   kontakt_laeuft: "Der Kontakt ist hergestellt.",
@@ -77,15 +77,15 @@ export type PflichtFeld = {
 };
 
 export const PFLICHTFELDER: PflichtFeld[] = [
-  { key: "firmenname", label: "Firmenname", hinweis: "Wie heißt Ihr Unternehmen?" },
-  { key: "standort", label: "Standort", hinweis: "Wo sitzen Sie?" },
-  { key: "brancheId", label: "Branche", hinweis: "In welcher Branche sind Sie tätig?" },
-  { key: "richtung", label: "Richtung", hinweis: "Suchen Sie in Dänemark oder in Deutschland?" },
-  { key: "art", label: "Art der Suche", hinweis: "Was für einen Partner suchen Sie?" },
-  { key: "ziel", label: "Ihr Ziel", hinweis: "Was wollen Sie erreichen?" },
-  { key: "beschreibung", label: "Beschreibung", hinweis: "Beschreiben Sie Ihr Vorhaben." },
-  { key: "ansprechpartner", label: "Ansprechpartner", hinweis: "Wer ist Ihr Ansprechpartner?" },
-  { key: "email", label: "E-Mail", hinweis: "Unter welcher Adresse erreichen wir Sie?" },
+  { key: "firmenname", label: "Firmenname", hinweis: "Wie heißt dein Unternehmen?" },
+  { key: "standort", label: "Standort", hinweis: "Wo sitzt ihr?" },
+  { key: "brancheId", label: "Branche", hinweis: "In welcher Branche seid ihr tätig?" },
+  { key: "richtung", label: "Richtung", hinweis: "Suchst du in Dänemark oder in Deutschland?" },
+  { key: "art", label: "Art der Suche", hinweis: "Was für einen Partner suchst du?" },
+  { key: "ziel", label: "Dein Ziel", hinweis: "Was willst du erreichen?" },
+  { key: "beschreibung", label: "Beschreibung", hinweis: "Beschreib dein Vorhaben." },
+  { key: "ansprechpartner", label: "Ansprechpartner", hinweis: "Wer ist eure Ansprechperson?" },
+  { key: "email", label: "E-Mail", hinweis: "Unter welcher Adresse erreichen wir dich?" },
 ];
 
 export type Vollstaendigkeit = {

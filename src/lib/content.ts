@@ -1424,3 +1424,35 @@ export const HOME_FAQ = [
       'Sobald das suchende Unternehmen den geprüften Kontaktvorschlag annimmt. Ein Treffen, ein Umsatz oder ein Vertrag ist dafür nicht nötig. Wie ihr danach zusammenarbeitet, entscheidet ihr selbst.',
   },
 ]
+
+// ─────────────────────────────────────────────
+// ONE-PAGER IM DESIGN D · Stand 28.12.2026 (Seitenplan Homepage)
+// ─────────────────────────────────────────────
+
+// „Für wen ist das?“ Ein Klick führt ins Formular mit vorausgewählter Art.
+export const FUER_WEN = [
+  { titel: 'Handelsvertretung', text: 'jemand, der dein Produkt bei Kunden vor Ort vorstellt', richtung: 'DK → DE', art: 'vertrieb' },
+  { titel: 'Distributor oder Großhändler', text: 'für den Weg in Regale und Sortimente', richtung: 'DK → DE', art: 'vertrieb' },
+  { titel: 'Logistikpartner', text: 'Lager, Versand und Zoll auf der anderen Seite', richtung: 'beide Richtungen', art: 'kooperation' },
+  { titel: 'Lieferant oder Hersteller', text: 'neue Produkte und Spezialitäten fürs eigene Sortiment', richtung: 'DE → DK', art: 'lieferant' },
+  { titel: 'Servicepartner', text: 'Montage, Wartung und Ersatzteile vor Ort', richtung: 'DE → DK', art: 'kooperation' },
+  { titel: 'Pilotkunden', text: 'die ersten Kunden, die dein Produkt ausprobieren', richtung: 'beide Richtungen', art: 'kunden' },
+  { titel: 'Produktionspartner', text: 'Lohnfertigung, Zulieferung, freie Kapazitäten', richtung: 'beide Richtungen', art: 'lieferant' },
+  { titel: 'Kooperationspartner', text: 'gemeinsame Angebote, Lizenzen, Co-Branding', richtung: 'beide Richtungen', art: 'kooperation' },
+]
+
+// Box „Aktuelle Gesuche“ im Startbild. Fiktive Beispiele, solange es zu wenige echte Gesuche gibt.
+export const BEISPIEL_GESUCHE = [
+  { richtung: 'DK→DE', titel: 'Handelsvertretung Gastronomie', ort: 'Hamburg · ab März 2027' },
+  { richtung: 'DE→DK', titel: 'Servicepartner Landtechnik', ort: 'Jütland · ab Frühjahr' },
+  { richtung: 'DK→DE', titel: 'Pilotkunden Kita-Möbel', ort: 'Schleswig-Holstein · sofort' },
+]
+
+export const LAUFBAND = [
+  'Persönlich geprüft',
+  'Anonym veröffentlicht',
+  'Deutsch & Dansk',
+  'Kontakt erst bei beidseitigem Ja',
+  'Erster Anruf in drei Tagen',
+  'Keine Sponsoren',
+]

@@ -13,7 +13,7 @@ export default function FAQItem({ frage, antwort, defaultOpen = false }: FAQItem
 
   return (
     <div style={{
-      border: '1px solid #e2ddd5',
+      border: '1px solid #E7E2D6',
       borderRadius: '16px',
       overflow: 'hidden',
     }}>
@@ -30,10 +30,10 @@ export default function FAQItem({ frage, antwort, defaultOpen = false }: FAQItem
           alignItems: 'center',
           fontSize: '15px',
           fontWeight: '600',
-          color: '#1a202c',
+          color: '#13233F',
           transition: 'all 0.2s ease',
         }}
-        onMouseEnter={(e) => e.currentTarget.style.background = '#faf8f5'}
+        onMouseEnter={(e) => e.currentTarget.style.background = '#FBFAF7'}
         onMouseLeave={(e) => e.currentTarget.style.background = 'white'}
       >
         {frage}
@@ -49,10 +49,10 @@ export default function FAQItem({ frage, antwort, defaultOpen = false }: FAQItem
       {isOpen && (
         <div style={{
           padding: '20px',
-          background: '#faf8f5',
-          borderTop: '1px solid #e2ddd5',
+          background: '#FBFAF7',
+          borderTop: '1px solid #E7E2D6',
           fontSize: '14px',
-          color: '#4a5568',
+          color: '#3D4A60',
           lineHeight: '1.6',
         }}>
           {antwort}
