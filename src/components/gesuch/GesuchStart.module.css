@@ -1,0 +1,21 @@
+.karte { background: #FFFFFF; border: 1px solid var(--color-border); border-radius: 18px; padding: 36px; }
+.label { display: block; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent); margin-bottom: 10px; }
+.titel { font-family: var(--font-serif); font-weight: 500; font-size: clamp(26px, 3vw, 34px); line-height: 1.2; color: var(--color-primary); }
+.titel em { color: var(--color-accent); }
+.schritte { list-style: none; display: grid; gap: 18px; margin: 28px 0 32px; padding: 0; }
+.schritte li { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; }
+.nr { font-family: var(--font-mono); font-size: 14px; color: #FFFFFF; background: var(--color-primary); border-radius: 10px; height: 36px; display: grid; place-items: center; }
+.schritte strong { display: block; color: var(--color-primary); font-size: 17px; margin-bottom: 2px; }
+.schritte p { color: var(--color-text-secondary); font-size: 15px; line-height: 1.6; margin: 0; }
+.knoepfe { display: flex; flex-wrap: wrap; gap: 12px; }
+.btnNavy, .btnLight { display: inline-block; padding: 14px 22px; border-radius: 12px; font-weight: 600; text-decoration: none; font-size: 15px; }
+.btnNavy { background: var(--color-primary); color: #FFFFFF; }
+.btnNavy:hover { background: #0C1830; }
+.btnLight { background: transparent; color: var(--color-primary); border: 1.5px solid var(--color-border); }
+.btnLight:hover { border-color: var(--color-primary); }
+.warum { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--color-border-light); }
+.warum ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; color: var(--color-text-secondary); font-size: 15px; line-height: 1.6; }
+.klein { margin-top: 14px; font-size: 13px; color: var(--color-text-muted); }
+.laden { color: var(--color-text-muted); }
+.fehler { color: #B0102A; margin-bottom: 16px; }
+@media (max-width: 640px) { .karte { padding: 24px; } }

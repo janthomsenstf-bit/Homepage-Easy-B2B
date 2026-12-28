@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { NextRequest, NextResponse } from "next/server";
 import { mailNeueAnfrage, mailAnfrageBestaetigung } from "@/lib/email";
 import { OEFFENTLICHE_STATUS } from "@/lib/anzeigen";
+import { aktuellerBenutzer } from "@/lib/session";
 
 function generateAnzeigenId(): string {
   const year = new Date().getFullYear();
@@ -10,6 +11,16 @@ function generateAnzeigenId(): string {
 }
 
 export async function POST(request: NextRequest) {
+  // Gesuche gibt es nur mit Konto: Unternehmen legen sie unter /mein-bereich an.
+  // Direkt anlegen darf hier nur das Easy-B2B-Team (internes Dashboard).
+  const user = await aktuellerBenutzer();
+  if (!user || user.rolle !== "operator") {
+    return NextResponse.json(
+      { error: "Bitte melde dich an und leg dein Gesuch unter „Mein Easy B2B“ an." },
+      { status: 401 }
+    );
+  }
+
   try {
     const body = await request.json();
 

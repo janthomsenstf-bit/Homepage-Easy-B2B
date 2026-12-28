@@ -7,8 +7,6 @@
 .body { background: var(--color-bg-warm); padding: 48px 32px 96px; scroll-margin-top: 72px; }
 .layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; align-items: start; }
 .formCol { min-width: 0; }
-.alt { margin-top: 16px; font-size: 14px; color: var(--color-text-muted); }
-.alt a { font-weight: 600; color: var(--color-primary); }
 
 .aside { position: sticky; top: 96px; display: flex; flex-direction: column; gap: 14px; }
 .box { background: #FFFFFF; border: 1px solid var(--color-border); border-radius: 18px; padding: 22px; }

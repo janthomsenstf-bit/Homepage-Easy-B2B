@@ -1,7 +1,6 @@
-import Link from 'next/link'
 import Nav from '@/components/ui/Nav'
 import Footer from '@/components/ui/Footer'
-import AnfrageFormular from '@/components/AnfrageFormular'
+import GesuchStart from '@/components/gesuch/GesuchStart'
 import { HOME_FAQ, WAS_GEHT } from '@/lib/content'
 import styles from './page.module.css'
 
@@ -32,7 +31,7 @@ export default function GesuchAufgeben() {
             </h1>
             <p className={styles.lead}>
               Beschreib in deinen eigenen Worten, wen du auf der anderen Seite der Grenze suchst, auf Deutsch oder Dänisch.
-              Das dauert etwa zehn Minuten. Dein Gesuch ist kostenlos und erscheint ohne Firmennamen.
+              Dafür legst du ein kostenloses Konto an. Dein Gesuch erscheint ohne Firmennamen.
             </p>
           </div>
         </section>
@@ -40,11 +39,7 @@ export default function GesuchAufgeben() {
         <section className={styles.body} id="formular">
           <div className={`${styles.inner} ${styles.layout}`}>
             <div className={styles.formCol}>
-              <AnfrageFormular />
-              <p className={styles.alt}>
-                Lieber mit Konto, damit du dein Gesuch später bearbeiten kannst?{' '}
-                <Link href="/registrieren">Konto anlegen</Link> oder <Link href="/login">anmelden</Link>.
-              </p>
+              <GesuchStart />
             </div>
 
             <aside className={styles.aside}>
