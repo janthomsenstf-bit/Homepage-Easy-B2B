@@ -47,7 +47,7 @@ export async function POST(request: NextRequest) {
           where: { id: vorhanden.id },
           data: { verifizierungsToken: token, tokenAblauf: verifizierungsAblauf() },
         });
-        mailVerifizierung({
+        await mailVerifizierung({
           email: vorhanden.email,
           ansprechpartner: vorhanden.ansprechpartner,
           firmenname: vorhanden.firmenname,
@@ -81,7 +81,7 @@ export async function POST(request: NextRequest) {
       },
     });
 
-    mailVerifizierung({
+    await mailVerifizierung({
       email: user.email,
       ansprechpartner: user.ansprechpartner,
       firmenname: user.firmenname,

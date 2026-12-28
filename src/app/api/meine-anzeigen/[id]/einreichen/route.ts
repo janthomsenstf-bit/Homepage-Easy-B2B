@@ -49,7 +49,7 @@ export async function POST(_request: NextRequest, { params }: { params: { id: st
     });
 
     // E-Mails im Hintergrund — ein Fehlschlag darf das Einreichen nicht kippen.
-    Promise.all([
+    await Promise.all([
       mailAnzeigeEingereicht({
         email: aktualisiert.email,
         ansprechpartner: aktualisiert.ansprechpartner,

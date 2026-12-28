@@ -73,7 +73,7 @@ export async function POST(request: NextRequest) {
     });
 
     // E-Mails asynchron senden
-    Promise.all([
+    await Promise.all([
       mailNeueAnfrage({
         anzeigenId: anfrage.anzeigenId,
         firmenname: anfrage.firmenname,

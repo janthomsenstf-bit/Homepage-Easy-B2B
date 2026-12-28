@@ -22,7 +22,7 @@ export async function POST(request: NextRequest) {
         data: { resetToken: token, resetTokenAblauf: resetAblauf() },
       });
 
-      mailPasswortReset({
+      await mailPasswortReset({
         email: user.email,
         ansprechpartner: user.ansprechpartner,
         resetLink: `${basisUrl()}/passwort-neu?token=${token}`,

@@ -44,7 +44,7 @@ export async function POST(request: NextRequest) {
     });
 
     // E-Mails asynchron senden (blockiert Response nicht)
-    Promise.all([
+    await Promise.all([
       mailNeuesInteresse({
         interessentFirma: firmenname,
         interessentName: ansprechpartner,
