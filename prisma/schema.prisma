@@ -111,6 +111,7 @@ model Anfrage {
   telefon         String?
   kiAnzeigentext  String?
   kiStrukturiert  Boolean       @default(false)
+  kiPruefungen    Int           @default(0)   // Anzahl "Mit KI prüfen" (Obergrenze pro Gesuch)
   frageFormular   Frageformular?
   interessenten   Interessent[]
   reviewOk        Boolean       @default(false)

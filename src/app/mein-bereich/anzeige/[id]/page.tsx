@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import styles from './editor.module.css'
+import KiPruefen from '@/components/gesuch/KiPruefen'
 import {
   STATUS_LABEL, STATUS_FARBE, STATUS_ERKLAERUNG,
   istBearbeitbar, type PflichtFeld,
@@ -305,6 +306,21 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
               />
             </div>
           </div>
+
+          {bearbeitbar && (
+            <KiPruefen
+              anzeigeId={params.id}
+              entwurf={{
+                art: form.art, richtung: form.richtung, ziel: form.ziel,
+                beschreibung: form.beschreibung, motivation: form.motivation,
+                mustHaves: form.mustHaves, niceToHaves: form.niceToHaves, reifegrad: form.reifegrad,
+              }}
+              onUebernehmen={(feld, text) => {
+                setForm(f => ({ ...f, [feld]: text }))
+                setGespeichert(false)
+              }}
+            />
+          )}
         </div>
 
         {/* ── Dein Unternehmen ── */}
