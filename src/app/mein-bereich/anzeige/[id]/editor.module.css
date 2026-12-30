@@ -116,17 +116,6 @@
 .fehler ul { margin: 8px 0 0 18px; }
 .fehler li { margin-bottom: 3px; }
 
-.gespeichert {
-  background: #f0fdf4;
-  border: 1px solid #bbf7d0;
-  border-left: 3px solid var(--color-success);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  padding: 12px 18px;
-  font-size: 14px;
-  color: #166534;
-  margin-bottom: var(--gap-md);
-}
-
 /* ── Formularabschnitte ── */
 
 .abschnitt {
@@ -290,4 +279,14 @@
   padding: var(--gap-4xl);
   color: var(--color-text-secondary);
   font-size: 15px;
+}
+
+.fragen { margin-bottom: var(--gap-lg); }
+.sicherungFehler { color: #991b1b; font-weight: 600; }
+.zurFrage { font: inherit; padding: 0; background: none; border: 0; color: inherit; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+@media (max-width: 600px) {
+  .abschnitt { padding: 20px 14px; }
+  .aktionen { padding: 12px 14px; gap: 10px; }
+  .speichern, .einreichen { flex: 1; padding: 11px 10px; font-size: 14px; }
 }

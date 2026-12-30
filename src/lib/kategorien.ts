@@ -267,3 +267,15 @@ export function antwortenListe(f: Fragebogen, nurOeffentlich = false): FrageMitA
 export function bedingungenAus(mustHaves: string | null | undefined): string[] {
   return (mustHaves ?? '').split('\n').map(z => z.trim()).filter(Boolean)
 }
+
+/** Wie viele Fragen eines Gesuchs beantwortet sind. Unternehmen und Kontakt zählen nicht mit. */
+export function gesuchStand(a: {
+  ziel?: string | null; beschreibung?: string | null; mustHaves?: string | null; vorbereitung?: unknown
+}): { beantwortet: number; gesamt: number } | null {
+  const f = leseFragebogen(a.vorbereitung)
+  const k = findeKategorie(f?.kategorie)
+  if (!f || !k) return null
+  const antworten = [...GEMEINSAM_SUCHEND, ...k.suchend].map(x => Boolean(f.antworten[x.key]))
+  const alle = [Boolean(a.ziel?.trim()), Boolean(a.beschreibung?.trim()), bedingungenAus(a.mustHaves).length > 0, ...antworten]
+  return { beantwortet: alle.filter(Boolean).length, gesamt: alle.length }
+}

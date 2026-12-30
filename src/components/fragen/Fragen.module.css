@@ -21,13 +21,13 @@
 .feld:last-child { margin-bottom: 0; }
 .feld label, .bedingungen legend { font-weight: 600; font-size: 15px; color: var(--color-primary); line-height: 1.4; padding: 0; }
 .hilfe { font-size: 13.5px; color: var(--color-text-muted); line-height: 1.5; margin: 0; }
-.feld textarea, .bedingungen input {
+.feld textarea, .feld input, .bedingungen input {
   font: inherit; font-size: 15px; line-height: 1.6; color: var(--color-primary); width: 100%;
   background: #FFFFFF; border: 1px solid var(--color-border); border-radius: 10px; padding: 11px 14px;
 }
 .feld textarea { min-height: 76px; resize: vertical; }
-.feld textarea:focus, .bedingungen input:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(19, 35, 63, 0.1); }
-.feld textarea:disabled, .bedingungen:disabled input { background: var(--color-bg-cream); color: var(--color-text-secondary); }
+.feld textarea:focus, .feld input:focus, .bedingungen input:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(19, 35, 63, 0.1); }
+.feld textarea:disabled, .feld input:disabled, .bedingungen:disabled input { background: var(--color-bg-cream); color: var(--color-text-secondary); }
 
 .bedingungen { border: 0; margin: 0 0 22px; padding: 0; display: grid; gap: 8px; min-width: 0; }
 

@@ -9,6 +9,7 @@ import {
   STATUS_LABEL, STATUS_FARBE, STATUS_ERKLAERUNG,
   RICHTUNG_LABEL, pruefeVollstaendigkeit,
 } from '@/lib/anzeigen'
+import { gesuchStand } from '@/lib/kategorien'
 
 type Anzeige = {
   id: string
@@ -21,6 +22,8 @@ type Anzeige = {
   richtung: string
   art: string
   brancheId: string
+  mustHaves: string | null
+  vorbereitung: unknown
   ansprechpartner: string
   email: string
   rueckfragen: string | null
@@ -127,6 +130,7 @@ export default function MeinBereichPage() {
             {anzeigen.map(a => {
               const pruefung = pruefeVollstaendigkeit(a as unknown as Record<string, unknown>)
               const istEntwurf = a.status === 'entwurf'
+              const stand = gesuchStand(a)
               const anzahl = a._count?.interessenten ?? 0
 
               return (
@@ -152,19 +156,23 @@ export default function MeinBereichPage() {
                     {STATUS_ERKLAERUNG[a.status] || ''}
                   </p>
 
-                  {istEntwurf && !pruefung.vollstaendig && (
+                  {istEntwurf && (
                     <>
                       <div className={styles.fortschritt}>
                         <div
                           className={styles.fortschrittBalken}
-                          style={{ width: `${Math.round(pruefung.anteil * 100)}%` }}
+                          style={{ width: `${stand ? Math.round((stand.beantwortet / stand.gesamt) * 100) : 0}%` }}
                         />
                       </div>
-                      <p className={styles.statusErklaerung}>
-                        {pruefung.fehlend.length === 1
-                          ? 'Es fehlt noch eine Angabe.'
-                          : `Es fehlen noch ${pruefung.fehlend.length} Angaben.`}
-                      </p>
+                      <div className={styles.weiterZeile}>
+                        <span>
+                          {stand
+                            ? <strong>{stand.beantwortet} von {stand.gesamt} Fragen beantwortet</strong>
+                            : 'Als Nächstes wählst du eine Kategorie.'}
+                          {pruefung.vollstaendig && ' Du kannst das Gesuch einreichen.'}
+                        </span>
+                        <span className={styles.weiter}>{pruefung.vollstaendig ? 'Ansehen und einreichen →' : 'Weiter ausfüllen →'}</span>
+                      </div>
                     </>
                   )}
 

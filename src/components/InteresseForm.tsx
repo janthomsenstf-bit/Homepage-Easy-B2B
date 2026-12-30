@@ -1,7 +1,8 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
+import FragenListe, { type FragenPunkt } from '@/components/fragen/FragenListe'
 import { FrageFeld } from '@/components/fragen/GesuchFragen'
 import {
   GEMEINSAM_INTERESSENT_NACH, GEMEINSAM_INTERESSENT_VOR, findeKategorie,
@@ -36,9 +37,55 @@ export default function InteresseForm({ anfrageId, anzeigenId, kategorie = null,
     setDaten(d => ({ ...d, [name]: value }))
   }
 
-  const antworte = (key: string, wert: string) => setAntworten(a => ({ ...a, [key]: wert }))
-  const bedingung = (i: number, teil: Partial<{ wahl: string; beleg: string }>) =>
+  const [offeneFrage, setOffeneFrage] = useState<string | null | undefined>(undefined)
+  const [bereit, setBereit] = useState(false)
+  const [sicherung, setSicherung] = useState('')
+  const geaendert = useRef(false)
+
+  // Interessenten brauchen kein Konto. Antworten (ohne Kontaktdaten) bleiben deshalb nur in diesem Browser.
+  const ablage = `interesse-${anfrageId}`
+  const bedingungsText = bedingungen.join('\n')
+
+  useEffect(() => {
+    if (!vorschau) {
+      try {
+        const alt = JSON.parse(localStorage.getItem(ablage) ?? 'null')
+        if (alt) {
+          setAntworten(alt.antworten ?? {})
+          if (alt.bedingungen === bedingungsText) setErfuellt(alt.erfuellt ?? {})
+          setSicherung('Wir haben deine letzten Antworten wieder eingesetzt.')
+        }
+      } catch { /* Ohne Browserspeicher geht es ohne Zwischenstand weiter. */ }
+    }
+    setBereit(true)
+  }, [ablage, bedingungsText, vorschau])
+
+  const sichern = () => {
+    if (vorschau) { setSicherung('In der Vorschau wird nichts gespeichert.'); return }
+    try {
+      localStorage.setItem(ablage, JSON.stringify({ antworten, erfuellt, bedingungen: bedingungsText }))
+      const uhr = new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })
+      setSicherung(`✓ In diesem Browser gespeichert um ${uhr} Uhr`)
+    } catch {
+      setSicherung('Dein Browser erlaubt kein Zwischenspeichern.')
+    }
+  }
+
+  useEffect(() => {
+    if (!geaendert.current || fertig) return
+    const t = setTimeout(sichern, 800)
+    return () => clearTimeout(t)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [antworten, erfuellt, fertig])
+
+  const antworte = (key: string, wert: string) => {
+    geaendert.current = true
+    setAntworten(a => ({ ...a, [key]: wert }))
+  }
+  const bedingung = (i: number, teil: Partial<{ wahl: string; beleg: string }>) => {
+    geaendert.current = true
     setErfuellt(e => ({ ...e, [i]: { ...(e[i] ?? { wahl: '', beleg: '' }), ...teil } }))
+  }
 
   const eigene = findeKategorie(kategorie)
 
@@ -49,6 +96,13 @@ export default function InteresseForm({ anfrageId, anzeigenId, kategorie = null,
   const absenden = async (e: React.FormEvent) => {
     e.preventDefault()
     if (vorschau) return
+    const offene = punkte.filter(p => !p.beantwortet)
+    if (offene.length > 0) {
+      setFehler(offene.length === 1 ? 'Eine Frage ist noch offen. Wir haben sie dir aufgeklappt.' : `${offene.length} Fragen sind noch offen. Die erste haben wir dir aufgeklappt.`)
+      setOffeneFrage(offene[0].key)
+      setTimeout(() => document.querySelector(`[data-frage="${offene[0].key}"]`)?.scrollIntoView({ block: 'center' }))
+      return
+    }
     setFehler(null)
     setLaedt(true)
     const nachricht = [
@@ -77,6 +131,7 @@ export default function InteresseForm({ anfrageId, anzeigenId, kategorie = null,
         const d = await res.json().catch(() => ({}))
         throw new Error(d.error || 'Das hat leider nicht geklappt.')
       }
+      try { localStorage.removeItem(ablage) } catch { /* nichts zu löschen */ }
       setFertig(true)
     } catch (err) {
       setFehler(err instanceof Error ? err.message : 'Das hat leider nicht geklappt.')
@@ -85,9 +140,39 @@ export default function InteresseForm({ anfrageId, anzeigenId, kategorie = null,
     }
   }
 
-  const feld = (f: Frage) => (
-    <FrageFeld key={f.key} frage={f} wert={antworten[f.key] ?? ''} onChange={antworte} deaktiviert={laedt} pflicht />
-  )
+  const punkt = (gruppe: string) => (f: Frage, i: number): FragenPunkt => ({
+    key: f.key, titel: f.label, gruppe: i === 0 ? gruppe : undefined,
+    beantwortet: Boolean(antworten[f.key]?.trim()), auszug: antworten[f.key]?.trim(),
+    inhalt: <FrageFeld frage={f} wert={antworten[f.key] ?? ''} onChange={antworte} deaktiviert={laedt} />,
+  })
+
+  const punkte: FragenPunkt[] = [
+    ...GEMEINSAM_INTERESSENT_VOR.map(punkt('Eure Zusammenarbeit')),
+    ...bedingungen.map((b, i): FragenPunkt => ({
+      key: `bedingung-${i}`, titel: `Bringst du das mit: ${b}?`,
+      gruppe: i === 0 ? 'Was sich das Unternehmen wünscht' : undefined,
+      beantwortet: Boolean(erfuellt[i]?.wahl),
+      auszug: [erfuellt[i]?.wahl, erfuellt[i]?.beleg.trim()].filter(Boolean).join('. '),
+      inhalt: (
+        <div className={styles.bedingung} role="group" aria-label={b}>
+          <p className={styles.hinweisKlein}>Ehrlich ist besser als perfekt. „Teilweise“ ist oft ein guter Start fürs Gespräch.</p>
+          <div className={styles.wahl}>
+            {WAHL.map(w => (
+              <label key={w} className={erfuellt[i]?.wahl === w ? styles.wahlAn : ''}>
+                <input type="radio" name={`bedingung-${i}`} value={w}
+                  checked={erfuellt[i]?.wahl === w} onChange={() => bedingung(i, { wahl: w })} disabled={laedt} />
+                {w}
+              </label>
+            ))}
+          </div>
+          <input value={erfuellt[i]?.beleg ?? ''} onChange={e => bedingung(i, { beleg: e.target.value })}
+            maxLength={400} disabled={laedt} aria-label={`Woran sieht man das? ${b}`} placeholder="Woran sieht man das? (freiwillig)" />
+        </div>
+      ),
+    })),
+    ...(eigene?.interessent ?? []).map(punkt(eigene?.key === 'anderes' ? 'Zum Vorhaben' : `Zur ${eigene?.titel}`)),
+    ...GEMEINSAM_INTERESSENT_NACH.map(punkt('So könnte es losgehen')),
+  ]
 
   if (fertig) {
     return (
@@ -112,45 +197,8 @@ export default function InteresseForm({ anfrageId, anzeigenId, kategorie = null,
     <form onSubmit={absenden} className={styles.form}>
       {fehler && <div className={styles.fehler}>{fehler}</div>}
 
-      <fieldset className={styles.teil}>
-        <legend className={styles.label}>Eure Zusammenarbeit</legend>
-        <div>{GEMEINSAM_INTERESSENT_VOR.map(feld)}</div>
-      </fieldset>
-
-      {bedingungen.length > 0 && (
-        <fieldset className={styles.teil}>
-          <legend className={styles.label}>Was sich das Unternehmen wünscht</legend>
-          <p className={styles.hinweis}>Ehrlich ist besser als perfekt. „Teilweise“ ist oft ein guter Start fürs Gespräch.</p>
-          {bedingungen.map((b, i) => (
-            <div key={i} className={styles.bedingung} role="group" aria-label={b}>
-              <strong>{b}</strong>
-              <div className={styles.wahl}>
-                {WAHL.map(w => (
-                  <label key={w} className={erfuellt[i]?.wahl === w ? styles.wahlAn : ''}>
-                    <input type="radio" name={`bedingung-${i}`} value={w} required
-                      checked={erfuellt[i]?.wahl === w} onChange={() => bedingung(i, { wahl: w })} disabled={laedt} />
-                    {w}
-                  </label>
-                ))}
-              </div>
-              <input value={erfuellt[i]?.beleg ?? ''} onChange={e => bedingung(i, { beleg: e.target.value })}
-                maxLength={400} disabled={laedt} aria-label={`Woran sieht man das? ${b}`} placeholder="Woran sieht man das? (freiwillig)" />
-            </div>
-          ))}
-        </fieldset>
-      )}
-
-      {eigene && (
-        <fieldset className={styles.teil}>
-          <legend className={styles.label}>{eigene.key === 'anderes' ? 'Zum Vorhaben' : `Zur ${eigene.titel}`}</legend>
-          <div>{eigene.interessent.map(feld)}</div>
-        </fieldset>
-      )}
-
-      <fieldset className={styles.teil}>
-        <legend className={styles.label}>So könnte es losgehen</legend>
-        <div>{GEMEINSAM_INTERESSENT_NACH.map(feld)}</div>
-      </fieldset>
+      {/* Erst nach dem Laden des Zwischenstands, damit die richtige Frage offen ist. */}
+      {bereit && <FragenListe punkte={punkte} offen={offeneFrage} setOffen={setOffeneFrage} />}
 
       <fieldset className={styles.teil}>
         <legend className={styles.label}>Über dich</legend>
@@ -181,8 +229,12 @@ export default function InteresseForm({ anfrageId, anzeigenId, kategorie = null,
         <button type="submit" disabled={laedt} className={styles.btnNavy}>
           {laedt ? 'Wird gesendet …' : 'Interesse senden →'}
         </button>
+        <button type="button" className={styles.btnLight} onClick={sichern} disabled={laedt}>Zwischenspeichern</button>
         <Link href={`/anzeige/${anzeigenId}`} className={styles.zurueck}>Zurück zum Gesuch</Link>
       </div>
+      <p className={styles.sicherung} role="status">
+        {sicherung || 'Deine Antworten werden automatisch in diesem Browser gespeichert, ohne deine Kontaktdaten.'}
+      </p>
 
       <p className={styles.datenschutz}>
         Mit dem Absenden verarbeiten wir deine Angaben, um dich mit dem suchenden Unternehmen in Kontakt zu bringen.

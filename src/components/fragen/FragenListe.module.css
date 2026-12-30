@@ -1,0 +1,44 @@
+.versteckt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.stand { margin-bottom: 20px; }
+.stand p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin: 0 0 8px; font-size: 15px; line-height: 1.4; color: var(--color-text-secondary); }
+.stand strong { color: var(--color-primary); }
+.balken { height: 8px; border-radius: 999px; background: var(--color-border); overflow: hidden; }
+.balken div { height: 100%; border-radius: 999px; background: var(--color-accent); transition: width 0.3s; }
+
+.liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.punkt { min-width: 0; scroll-margin-top: 96px; }
+.gruppe { font-weight: 600; font-size: 17px; color: var(--color-primary); margin: 18px 0 10px; line-height: 1.4; }
+.punkt:first-child .gruppe { margin-top: 0; }
+
+.zeile { background: #FFFFFF; border: 1px solid var(--color-border); border-radius: 12px; }
+.zeileAuf { border-color: var(--color-primary); }
+.kopf {
+  display: flex; align-items: flex-start; gap: 14px; width: 100%; padding: 14px 18px; text-align: left;
+  font: inherit; color: inherit; background: none; border: 0; border-radius: 12px; cursor: pointer;
+}
+.kopf:hover .titel { text-decoration: underline; text-underline-offset: 3px; }
+.kopf:focus-visible { outline: 3px solid rgba(19, 35, 63, 0.35); outline-offset: 1px; }
+.haken {
+  flex: none; width: 24px; height: 24px; margin-top: 8px; border-radius: 50%; display: grid; place-items: center;
+  border: 1.5px solid #A9AFBA; font-size: 13px; font-weight: 700; line-height: 1; color: #FFFFFF;
+}
+.hakenAn { background: #2F7D4F; border-color: #2F7D4F; }
+.text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.nummer { font-size: 13px; line-height: 1.4; color: var(--color-text-secondary); }
+.titel { font-size: 15.5px; font-weight: 600; line-height: 1.4; color: var(--color-primary); overflow-wrap: anywhere; }
+.auszug { font-size: 14px; line-height: 1.5; color: var(--color-text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pfeil { flex: none; margin-top: 6px; font-size: 22px; line-height: 1.2; color: var(--color-primary); }
+
+.inhalt { padding: 2px 18px 18px 56px; }
+.inhalt[hidden] { display: none; }
+.weiter {
+  margin-top: 14px; padding: 11px 20px; font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer;
+  color: #FFFFFF; background: var(--color-primary); border: 0; border-radius: 10px;
+}
+.weiter:hover { background: #0C1830; }
+
+@media (max-width: 600px) {
+  .kopf { padding: 14px; gap: 12px; }
+  .inhalt { padding: 2px 14px 16px; }
+}

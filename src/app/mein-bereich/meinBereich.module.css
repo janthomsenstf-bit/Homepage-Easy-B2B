@@ -182,9 +182,9 @@
 /* ── Fortschritt ── */
 
 .fortschritt {
-  height: 4px;
+  height: 8px;
   background: var(--color-border-light);
-  border-radius: 2px;
+  border-radius: 4px;
   overflow: hidden;
   margin-top: var(--gap-sm);
 }
@@ -192,7 +192,7 @@
 .fortschrittBalken {
   height: 100%;
   background: var(--color-accent);
-  border-radius: 2px;
+  border-radius: 4px;
   transition: width 0.3s;
 }
 
@@ -242,3 +242,7 @@
   color: var(--color-text-secondary);
   font-size: 15px;
 }
+
+.weiterZeile { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; margin-top: var(--gap-sm); font-size: 14px; color: var(--color-text-secondary); }
+.weiterZeile strong { color: var(--color-primary); }
+.weiter { font-weight: 600; color: var(--color-primary); }

@@ -1,12 +1,13 @@
 'use client'
 
-import { useEffect, useState, useCallback } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import styles from './editor.module.css'
 import KiPruefen from '@/components/gesuch/KiPruefen'
-import { Bedingungen, GemeinsameFragen, KategorieFragen, KategorieWahl } from '@/components/fragen/GesuchFragen'
-import { findeKategorie, leseFragebogen } from '@/lib/kategorien'
+import { KategorieWahl } from '@/components/fragen/GesuchFragen'
+import GesuchFragenListe from '@/components/fragen/GesuchFragenListe'
+import { GEMEINSAM_SUCHEND, findeKategorie, leseFragebogen } from '@/lib/kategorien'
 import {
   STATUS_LABEL, STATUS_FARBE, STATUS_ERKLAERUNG,
   istBearbeitbar, type PflichtFeld,
@@ -44,6 +45,24 @@ const LEER: Formular = {
   kategorie: '', antworten: {},
 }
 
+/** Zustand der Sicherung, sichtbar in der Leiste unten. */
+type Sicherung = { art: 'ruhe' | 'offen' | 'laeuft' | 'fertig' | 'fehler'; text: string }
+
+/** Diese Angaben stehen in der Liste zum Aufklappen. */
+const istFrage = (key: string) =>
+  ['ziel', 'beschreibung', 'mustHaves'].includes(key) || GEMEINSAM_SUCHEND.some(f => f.key === key)
+
+const AUTOMATISCH_NACH_MS = 1500
+const ERNEUT_NACH_MS = 10000
+
+function alsDaten(form: Formular) {
+  return JSON.stringify({
+    ...form,
+    persoenlicherTouch: form.motivation,
+    fragebogen: form.kategorie ? { kategorie: form.kategorie, antworten: form.antworten } : undefined,
+  })
+}
+
 export default function AnzeigeEditorPage({ params }: { params: { id: string } }) {
   const router = useRouter()
 
@@ -55,16 +74,25 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
   const [branchen, setBranchen] = useState<Branche[]>([])
 
   const [laedt, setLaedt] = useState(true)
-  const [speichert, setSpeichert] = useState(false)
+  const [sicherung, setSicherung] = useState<Sicherung>({ art: 'ruhe', text: 'Deine Eingaben werden automatisch gespeichert.' })
+  const [offeneFrage, setOffeneFrage] = useState<string | null | undefined>(undefined)
   const [reichtEin, setReichtEin] = useState(false)
   const [fehler, setFehler] = useState('')
   const [fehlendeFelder, setFehlendeFelder] = useState<PflichtFeld[]>([])
-  const [gespeichert, setGespeichert] = useState(false)
-
   const [hatteMotivation, setHatteMotivation] = useState(false)
 
   const bearbeitbar = istBearbeitbar(status)
   const kategorie = findeKategorie(form.kategorie)
+  // Ältere Gesuche ohne Kategorie zeigen ihre bisherigen Angaben weiter.
+  const zeigeFragen = Boolean(kategorie) || status !== 'entwurf'
+
+  // Der jeweils neueste Stand, damit beim Speichern nichts Getipptes verloren geht.
+  const aktuell = useRef<Formular>(LEER)
+  const version = useRef(0)
+  const gesichert = useRef(0)
+  const zeit = useRef<ReturnType<typeof setTimeout>>()
+  const laufend = useRef<Promise<boolean>>(Promise.resolve(true))
+  const beendet = useRef(false)
 
   // ── Laden ──
   useEffect(() => {
@@ -80,7 +108,7 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
         setKiGestuetzt(Boolean(a.rueckfragenKiGestuetzt))
         setHatteMotivation(Boolean(a.motivation?.trim()))
         const fragebogen = leseFragebogen(a.vorbereitung)
-        setForm({
+        const geladen: Formular = {
           firmenname: a.firmenname ?? '',
           standort: a.standort ?? '',
           website: a.website ?? '',
@@ -100,60 +128,115 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
           antwortAufRueckfragen: a.antwortAufRueckfragen ?? '',
           kategorie: fragebogen?.kategorie ?? '',
           antworten: fragebogen?.antworten ?? {},
-        })
+        }
+        aktuell.current = geladen
+        setForm(geladen)
       })
       .catch(() => setFehler('Dieses Gesuch konnte nicht geladen werden.'))
       .finally(() => setLaedt(false))
   }, [params.id])
 
-  const antworten = (key: string, wert: string) => {
-    setForm(f => ({ ...f, antworten: { ...f.antworten, [key]: wert } }))
-    setGespeichert(false)
-  }
-
-  const kategorieWaehlen = (key: string) => {
-    setForm(f => ({ ...f, kategorie: key, art: findeKategorie(key)?.art ?? f.art }))
-    setGespeichert(false)
-  }
-
-  const setzen = (key: Exclude<keyof Formular, 'antworten'>) => (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
-  ) => {
-    setForm(f => ({ ...f, [key]: e.target.value }))
-    setGespeichert(false)
-  }
-
-  const speichern = useCallback(async (still = false) => {
-    setSpeichert(true)
-    setFehler('')
-    setFehlendeFelder([])
+  // ── Speichern ──
+  const senden = useCallback(async (): Promise<boolean> => {
+    clearTimeout(zeit.current)
+    const stand = version.current
+    setSicherung({ art: 'laeuft', text: 'Wird gespeichert …' })
+    const gescheitert = (text: string, erneut: boolean) => {
+      setSicherung({ art: 'fehler', text })
+      if (erneut && !beendet.current) zeit.current = setTimeout(() => { void speichern() }, ERNEUT_NACH_MS)
+      return false
+    }
     try {
       const res = await fetch(`/api/meine-anzeigen/${params.id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          ...form,
-          persoenlicherTouch: form.motivation,
-          fragebogen: form.kategorie ? { kategorie: form.kategorie, antworten: form.antworten } : undefined,
-        }),
+        body: alsDaten(aktuell.current),
       })
-      if (!res.ok) {
-        const d = await res.json()
-        setFehler(d.error || 'Die Änderungen konnten nicht gespeichert werden.')
-        return false
+      if (res.status === 401) {
+        return gescheitert('Nicht gespeichert: Du bist abgemeldet. Melde dich in einem neuen Tab an und klick dann hier auf „Zwischenspeichern“.', false)
       }
-      if (!still) {
-        setGespeichert(true)
-        setTimeout(() => setGespeichert(false), 3000)
+      if (!res.ok) {
+        const d = await res.json().catch(() => ({}))
+        return gescheitert(`Nicht gespeichert: ${d.error || 'Das hat leider nicht geklappt.'}`, res.status >= 500)
+      }
+      gesichert.current = stand
+      if (version.current === stand) {
+        const uhr = new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })
+        setSicherung({ art: 'fertig', text: `Gespeichert um ${uhr} Uhr` })
       }
       return true
     } catch {
-      setFehler('Wir konnten dich nicht erreichen. Bitte prüf deine Verbindung.')
-      return false
-    } finally {
-      setSpeichert(false)
+      return gescheitert('Nicht gespeichert: Keine Verbindung. Wir versuchen es gleich noch einmal.', true)
     }
-  }, [form, params.id])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [params.id])
+
+  // Immer nacheinander, damit ein älterer Stand nie einen neueren überschreibt.
+  const speichern = useCallback((): Promise<boolean> => {
+    laufend.current = laufend.current.then(senden)
+    return laufend.current
+  }, [senden])
+
+  const aendern = (teil: (f: Formular) => Partial<Formular>) => {
+    aktuell.current = { ...aktuell.current, ...teil(aktuell.current) }
+    setForm(aktuell.current)
+    version.current += 1
+    setSicherung({ art: 'offen', text: 'Wird gleich gespeichert …' })
+    clearTimeout(zeit.current)
+    zeit.current = setTimeout(() => { void speichern() }, AUTOMATISCH_NACH_MS)
+  }
+
+  // Beim Verlassen der Seite den letzten Stand noch mitgeben.
+  useEffect(() => {
+    beendet.current = false
+    const nachreichen = () => {
+      if (beendet.current || version.current === gesichert.current) return
+      void fetch(`/api/meine-anzeigen/${params.id}`, {
+        method: 'PATCH', keepalive: true,
+        headers: { 'Content-Type': 'application/json' }, body: alsDaten(aktuell.current),
+      }).catch(() => {})
+    }
+    window.addEventListener('pagehide', nachreichen)
+    return () => {
+      window.removeEventListener('pagehide', nachreichen)
+      clearTimeout(zeit.current)
+      nachreichen()
+      beendet.current = true
+    }
+  }, [params.id])
+
+  // Nur wenn das Speichern gerade scheitert, fragt der Browser vor dem Schließen nach.
+  useEffect(() => {
+    if (sicherung.art !== 'fehler') return
+    const warnen = (e: BeforeUnloadEvent) => { e.preventDefault() }
+    window.addEventListener('beforeunload', warnen)
+    return () => window.removeEventListener('beforeunload', warnen)
+  }, [sicherung.art])
+
+  const antworten = (key: string, wert: string) =>
+    aendern(f => ({ antworten: { ...f.antworten, [key]: wert } }))
+
+  const kategorieWaehlen = (key: string) =>
+    aendern(f => ({ kategorie: key, art: findeKategorie(key)?.art ?? f.art }))
+
+  const setzen = (key: Exclude<keyof Formular, 'antworten'>) => (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+  ) => {
+    const wert = e.target.value
+    aendern(() => ({ [key]: wert }))
+  }
+
+  async function zurueck(e: React.MouseEvent) {
+    if (version.current === gesichert.current || e.metaKey || e.ctrlKey) return
+    e.preventDefault()
+    if (await speichern()) router.push('/mein-bereich')
+  }
+
+  /** Öffnet eine Frage aus der Liste der fehlenden Angaben. */
+  function zeigen(key: string) {
+    setOffeneFrage(key)
+    setTimeout(() => document.querySelector(`[data-frage="${key}"]`)?.scrollIntoView({ block: 'start' }))
+  }
 
   async function einreichen() {
     setReichtEin(true)
@@ -161,7 +244,7 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
     setFehlendeFelder([])
 
     // Erst speichern, dann einreichen — sonst geht der letzte Tippstand verloren.
-    const ok = await speichern(true)
+    const ok = await speichern()
     if (!ok) { setReichtEin(false); return }
 
     try {
@@ -171,8 +254,11 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
         setFehler(daten.error || 'Das Gesuch konnte nicht eingereicht werden.')
         if (Array.isArray(daten.fehlend)) setFehlendeFelder(daten.fehlend)
         setReichtEin(false)
+        window.scrollTo({ top: 0 })
         return
       }
+      beendet.current = true
+      clearTimeout(zeit.current)
       router.push('/mein-bereich')
       router.refresh()
     } catch {
@@ -190,6 +276,8 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
         setFehler(d.error || 'Der Entwurf konnte nicht gelöscht werden.')
         return
       }
+      beendet.current = true
+      clearTimeout(zeit.current)
       router.push('/mein-bereich')
       router.refresh()
     } catch {
@@ -205,7 +293,7 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
     <div className={styles.seite}>
       <div className={styles.inner}>
 
-        <Link href="/mein-bereich" className={styles.zurueck}>← Zurück zu meinen Gesuchen</Link>
+        <Link href="/mein-bereich" className={styles.zurueck} onClick={zurueck}>← Zurück zu meinen Gesuchen</Link>
 
         <div className={styles.kopf}>
           <div style={{ minWidth: 0 }}>
@@ -241,13 +329,17 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
             {fehler}
             {fehlendeFelder.length > 0 && (
               <ul>
-                {fehlendeFelder.map(f => <li key={f.key}><strong>{f.label}</strong> — {f.hinweis}</li>)}
+                {fehlendeFelder.map(f => (
+                  <li key={f.key}>
+                    {istFrage(f.key)
+                      ? <button type="button" className={styles.zurFrage} onClick={() => zeigen(f.key)}>{f.hinweis}</button>
+                      : <><strong>{f.label}</strong>: {f.hinweis}</>}
+                  </li>
+                ))}
               </ul>
             )}
           </div>
         )}
-
-        {gespeichert && <div className={styles.gespeichert}>Gespeichert.</div>}
 
         {/* ── Kategorie ── */}
         <div className={styles.abschnitt}>
@@ -259,92 +351,35 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
           <KategorieWahl wert={form.kategorie} onWahl={kategorieWaehlen} deaktiviert={!bearbeitbar} />
         </div>
 
-        {/* ── Zusammenarbeit (für alle Kategorien) ── */}
+        {/* ── Fragen: einzeln zum Aufklappen, erst nach der Wahl der Kategorie ── */}
         <div className={styles.abschnitt}>
-          <h2 className={styles.abschnittTitel}>Eure Zusammenarbeit</h2>
+          <h2 className={styles.abschnittTitel}>Deine Fragen</h2>
           <p className={styles.abschnittLead}>
-            Ein bis zwei Sätze je Frage reichen. Schreib so, wie du es einem Kollegen erzählen würdest.
+            {zeigeFragen
+              ? 'Ein bis zwei Sätze je Frage reichen. Ist etwas noch offen, schreib das einfach dazu. Du kannst jederzeit aufhören und später weitermachen.'
+              : 'Wähl oben zuerst eine Kategorie, dann erscheinen hier die passenden Fragen.'}
           </p>
-
-          <div className={styles.feld}>
-            <label className={styles.label} htmlFor="ziel">Dein Gesuch in einem Satz</label>
-            <input
-              id="ziel" className={styles.input} value={form.ziel} onChange={setzen('ziel')}
-              disabled={!bearbeitbar}
-              placeholder="Brennerei sucht Vertriebspartner für Bars und Restaurants"
-            />
-            <p className={styles.hinweis}>Das erscheint als Überschrift auf dem Marktplatz.</p>
-          </div>
-
-          <div className={styles.feld}>
-            <label className={styles.label} htmlFor="richtung">Wo suchst du?</label>
-            <select id="richtung" className={styles.select} value={form.richtung}
-              onChange={setzen('richtung')} disabled={!bearbeitbar}>
-              <option value="dk_de">Ich bin in Dänemark und suche in Deutschland</option>
-              <option value="de_dk">Ich bin in Deutschland und suche in Dänemark</option>
-            </select>
-          </div>
-
-          <div className={styles.feld}>
-            <label className={styles.label} htmlFor="beschreibung">Welche Zusammenarbeit wünschst du dir?</label>
-            <textarea
-              id="beschreibung" className={styles.textarea} value={form.beschreibung}
-              onChange={setzen('beschreibung')} disabled={!bearbeitbar}
-              placeholder="Was wollt ihr zusammen machen, und was ist dir dabei wichtig?"
-            />
-          </div>
-
-          {/* Frühere Gesuche: „Warum jetzt?“ bleibt sichtbar, wenn es ausgefüllt ist. */}
-          {hatteMotivation && (
-            <div className={styles.feld}>
-              <label className={styles.label} htmlFor="motivation">
-                Warum jetzt? <span className={styles.optional}>(freiwillig)</span>
-              </label>
-              <textarea
-                id="motivation" className={styles.textarea} value={form.motivation}
-                onChange={setzen('motivation')} disabled={!bearbeitbar} style={{ minHeight: '80px' }}
+          {zeigeFragen && (
+            <div className={styles.fragen}>
+              <GesuchFragenListe
+                werte={form} deaktiviert={!bearbeitbar} offen={offeneFrage} setOffen={setOffeneFrage}
+                onFeld={(feld, wert) => aendern(() => ({ [feld]: wert }))} onAntwort={antworten}
+                zusatz={hatteMotivation && (
+                  <div className={styles.feld} style={{ marginTop: 16 }}>
+                    <label className={styles.label} htmlFor="motivation">
+                      Warum jetzt? <span className={styles.optional}>(freiwillig)</span>
+                    </label>
+                    <textarea
+                      id="motivation" className={styles.textarea} value={form.motivation}
+                      onChange={setzen('motivation')} disabled={!bearbeitbar} style={{ minHeight: '80px' }}
+                    />
+                  </div>
+                )}
               />
             </div>
           )}
 
-          <Bedingungen
-            wert={form.mustHaves} deaktiviert={!bearbeitbar}
-            onChange={wert => { setForm(f => ({ ...f, mustHaves: wert })); setGespeichert(false) }}
-          />
-
-          <div className={styles.feld}>
-            <label className={styles.label} htmlFor="niceToHaves">
-              Was wäre außerdem schön? <span className={styles.optional}>(freiwillig)</span>
-            </label>
-            <textarea
-              id="niceToHaves" className={styles.textarea} value={form.niceToHaves}
-              onChange={setzen('niceToHaves')} disabled={!bearbeitbar}
-              placeholder="Wünschenswert, aber kein Muss" style={{ minHeight: '80px' }}
-            />
-          </div>
-
-          {/* Erst nach der Wahl: Antworten werden zusammen mit der Kategorie gespeichert. */}
-          {kategorie && (
-            <GemeinsameFragen antworten={form.antworten} onAntwort={antworten} deaktiviert={!bearbeitbar} />
-          )}
-        </div>
-
-        {/* ── Fragen der gewählten Kategorie ── */}
-        <div className={styles.abschnitt}>
-          <h2 className={styles.abschnittTitel}>
-            {kategorie ? `Fragen zur ${kategorie.key === 'anderes' ? 'Zusammenarbeit' : kategorie.titel}` : 'Fragen zu deiner Kategorie'}
-          </h2>
-          <p className={styles.abschnittLead}>
-            {kategorie
-              ? 'Je konkreter deine Antworten, desto besser kann ein Partner einschätzen, ob es passt. Ist etwas noch offen, schreib das einfach dazu.'
-              : 'Wähl oben zuerst eine Kategorie, dann erscheinen hier die passenden Fragen.'}
-          </p>
-          <KategorieFragen
-            kategorie={form.kategorie} antworten={form.antworten}
-            onAntwort={antworten} deaktiviert={!bearbeitbar}
-          />
-
-          {bearbeitbar && (
+          {bearbeitbar && zeigeFragen && (
             <KiPruefen
               anzeigeId={params.id}
               entwurf={{
@@ -353,10 +388,7 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
                 mustHaves: form.mustHaves, niceToHaves: form.niceToHaves, reifegrad: form.reifegrad,
                 fragebogen: kategorie ? { kategorie: kategorie.key, antworten: form.antworten } : null,
               }}
-              onUebernehmen={(feld, text) => {
-                setForm(f => ({ ...f, [feld]: text }))
-                setGespeichert(false)
-              }}
+              onUebernehmen={(feld, text) => aendern(() => ({ [feld]: text }))}
             />
           )}
         </div>
@@ -399,6 +431,15 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
                 onChange={setzen('website')} disabled={!bearbeitbar}
                 placeholder="www.ihre-firma.de" />
             </div>
+          </div>
+
+          <div className={styles.feld}>
+            <label className={styles.label} htmlFor="richtung">Wo suchst du?</label>
+            <select id="richtung" className={styles.select} value={form.richtung}
+              onChange={setzen('richtung')} disabled={!bearbeitbar}>
+              <option value="dk_de">Ich bin in Dänemark und suche in Deutschland</option>
+              <option value="de_dk">Ich bin in Deutschland und suche in Dänemark</option>
+            </select>
           </div>
 
           <div className={styles.feld}>
@@ -465,20 +506,22 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
         {/* ── Aktionen ── */}
         {bearbeitbar && (
           <div className={styles.aktionen}>
-            <button className={styles.speichern} onClick={() => speichern()} disabled={speichert || reichtEin}>
-              {speichert ? 'Wird gespeichert …' : 'Zwischenspeichern'}
+            <button className={styles.speichern} onClick={() => { void speichern() }} disabled={reichtEin}>
+              Zwischenspeichern
             </button>
-            <button className={styles.einreichen} onClick={einreichen} disabled={speichert || reichtEin}>
+            <button className={styles.einreichen} onClick={einreichen} disabled={reichtEin}>
               {reichtEin ? 'Wird eingereicht …' : 'Zur Prüfung einreichen'}
             </button>
             {status === 'entwurf' && (
-              <button className={styles.loeschen} onClick={loeschen} disabled={speichert || reichtEin}>
+              <button className={styles.loeschen} onClick={loeschen} disabled={reichtEin}>
                 Entwurf löschen
               </button>
             )}
-            <p className={styles.aktionenHinweis}>
-              Du kannst jederzeit zwischenspeichern und später weitermachen. Erst beim
-              Einreichen schauen wir uns dein Gesuch an.
+            <p
+              className={`${styles.aktionenHinweis} ${sicherung.art === 'fehler' ? styles.sicherungFehler : ''}`}
+              role="status"
+            >
+              {sicherung.art === 'fertig' && <span aria-hidden="true">✓ </span>}{sicherung.text}
             </p>
           </div>
         )}

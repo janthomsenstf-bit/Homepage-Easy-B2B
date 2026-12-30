@@ -2,18 +2,20 @@
 
 import { useState } from 'react'
 import InteresseForm from '@/components/InteresseForm'
-import { findeKategorie } from '@/lib/kategorien'
-import { Bedingungen, GemeinsameFragen, KategorieFragen, KategorieWahl } from './GesuchFragen'
+import { bedingungenAus, findeKategorie } from '@/lib/kategorien'
+import { KategorieWahl } from './GesuchFragen'
+import GesuchFragenListe from './GesuchFragenListe'
 import styles from './FragenVorschau.module.css'
 
 export default function FragenVorschau() {
   const [key, setKey] = useState('vertrieb')
   const [seite, setSeite] = useState<'suchend' | 'interessent'>('suchend')
   const [antworten, setAntworten] = useState<Record<string, string>>({})
-  const [zusammenarbeit, setZusammenarbeit] = useState('')
-  const [bedingungen, setBedingungen] = useState('')
+  const [felder, setFelder] = useState({ ziel: '', beschreibung: '', mustHaves: '', niceToHaves: '' })
+  const [offen, setOffen] = useState<string | null | undefined>(undefined)
+  const [hinweis, setHinweis] = useState('Im echten Formular wird hier automatisch gespeichert.')
   const kategorie = findeKategorie(key)!
-  const liste = bedingungen.split('\n').map(z => z.trim()).filter(Boolean)
+  const liste = bedingungenAus(felder.mustHaves)
   const antworte = (k: string, wert: string) => setAntworten(a => ({ ...a, [k]: wert }))
 
   return (
@@ -30,24 +32,16 @@ export default function FragenVorschau() {
         </div>
 
         {seite === 'suchend' ? (
-          <>
-            <section className={styles.karte}>
-              <h2>Eure Zusammenarbeit</h2>
-              <p className={styles.klein}>Diese Fragen bekommt jeder.</p>
-              <label className={styles.feld}>
-                <span>Welche Zusammenarbeit wünschst du dir?</span>
-                <textarea rows={2} value={zusammenarbeit} onChange={e => setZusammenarbeit(e.target.value)}
-                  placeholder="Was wollt ihr zusammen machen, und was ist dir dabei wichtig?" />
-              </label>
-              <Bedingungen wert={bedingungen} onChange={setBedingungen} />
-              <GemeinsameFragen antworten={antworten} onAntwort={antworte} />
-            </section>
-            <section className={styles.karte}>
-              <h2>Nur für: {kategorie.titel}</h2>
-              <p className={styles.klein}>Diese Fragen wechseln mit der Kategorie.</p>
-              <KategorieFragen kategorie={key} antworten={antworten} onAntwort={antworte} />
-            </section>
-          </>
+          <section className={styles.karte}>
+            <GesuchFragenListe
+              werte={{ ...felder, kategorie: key, antworten }} offen={offen} setOffen={setOffen}
+              onFeld={(feld, wert) => setFelder(f => ({ ...f, [feld]: wert }))} onAntwort={antworte}
+            />
+            <div className={styles.leiste}>
+              <button type="button" onClick={() => setHinweis('In der Vorschau wird nichts gespeichert.')}>Zwischenspeichern</button>
+              <p role="status">{hinweis}</p>
+            </div>
+          </section>
         ) : (
           <InteresseForm
             key={key} anfrageId="" anzeigenId="" kategorie={kategorie.key} vorschau

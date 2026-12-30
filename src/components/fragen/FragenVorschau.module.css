@@ -7,9 +7,7 @@
 .umschalter button { font: inherit; font-size: 15px; font-weight: 600; padding: 12px 20px; border-radius: 12px; cursor: pointer; background: #FFFFFF; color: var(--color-primary); border: 1.5px solid var(--color-border); }
 .umschalter button[aria-pressed='true'] { background: var(--color-primary); border-color: var(--color-primary); color: #FFFFFF; }
 .karte { background: #FFFFFF; border: 1px solid var(--color-border); border-radius: 20px; padding: 32px; margin-bottom: 16px; }
-.karte h2 { font-family: var(--font-serif); font-weight: 500; font-size: 26px; color: var(--color-primary); margin: 0 0 4px; }
-.klein { font-size: 14px; color: var(--color-text-muted); margin-bottom: 24px; }
-.feld { display: grid; gap: 6px; margin-bottom: 22px; }
-.feld span { font-weight: 600; font-size: 15px; color: var(--color-primary); }
-.feld textarea { font: inherit; font-size: 15px; line-height: 1.6; min-height: 76px; border: 1px solid var(--color-border); border-radius: 10px; padding: 11px 14px; color: var(--color-primary); resize: vertical; }
-@media (max-width: 600px) { .karte { padding: 22px; } }
+.leiste { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 24px; }
+.leiste button { font: inherit; font-size: 14.5px; font-weight: 600; padding: 11px 20px; border-radius: 10px; cursor: pointer; background: #FFFFFF; color: var(--color-primary); border: 1.5px solid var(--color-primary); }
+.leiste p { font-size: 14px; color: var(--color-text-secondary); margin: 0; }
+@media (max-width: 600px) { .karte { padding: 20px 14px; } }
