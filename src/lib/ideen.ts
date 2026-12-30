@@ -546,22 +546,3 @@ export function titelTeilen(titel: string) {
   return { wer: titel.slice(0, i), was: 'sucht ' + titel.slice(i + 7) }
 }
 
-// Zeichnungen je Beispiel: [was das Unternehmen macht, wen es sucht], in der Reihenfolge der Beispiele.
-export const BILDPAARE: Record<string, [string, string][]> = {
-  lebensmittel: [['flasche', 'cocktail'], ['fisch', 'laden'], ['bonbon', 'laden'], ['kaffee', 'hotel'], ['glas', 'geschenk'], ['kaese', 'wein']],
-  maschinenbau: [['schweissen', 'schluessel'], ['band', 'zahnrad'], ['greifer', 'person'], ['roboterarm', 'fabrik'], ['pumpe', 'fabrik'], ['zahnrad', 'idee']],
-  energie: [['waermepumpe', 'schluessel'], ['ladesaeule', 'person'], ['laptop', 'rathaus'], ['flamme', 'plan'], ['laterne', 'rathaus'], ['batterie', 'solar']],
-  landwirtschaft: [['kuh', 'schluessel'], ['tropfen', 'baum'], ['sack', 'feld'], ['flamme', 'plan'], ['feldroboter', 'traktor'], ['kuh', 'stethoskop']],
-  it: [['laptop', 'server'], ['chip', 'fabrik'], ['laterne', 'rathaus'], ['route', 'lkw'], ['schild', 'server'], ['laptop', 'hammer']],
-  bau: [['fenster', 'haus'], ['fassade', 'plan'], ['balken', 'hammer'], ['laptop', 'kran'], ['feuerloescher', 'schluessel'], ['modul', 'plan']],
-  logistik: [['wagen', 'lager'], ['vase', 'laptop'], ['kuehlwagen', 'laden'], ['paket', 'lkw'], ['fahrrad', 'ruecksendung'], ['wagen', 'handschlag']],
-  medizin: [['herz', 'klinik'], ['hantel', 'person'], ['pflaster', 'klinik'], ['laptop', 'leute'], ['kruecke', 'laden'], ['chip', 'mikroskop']],
-  dienstleistung: [['diagramm', 'rechner'], ['megafon', 'handschlag'], ['plan', 'rathaus'], ['person', 'leute'], ['lupe', 'leute'], ['person', 'kompass']],
-  kurioses: [['bier', 'zelt'], ['hundebett', 'hotel'], ['fahrrad', 'hotel'], ['schirm', 'welle'], ['kaese', 'wein'], ['maeher', 'ball']],
-}
-
-export function bildpaar(brancheKey: string, titel: string): [string, string] {
-  const branche = IDEEN_BRANCHEN.find(b => b.key === brancheKey)
-  const i = branche ? branche.beispiele.findIndex(b => b.titel === titel) : -1
-  return BILDPAARE[brancheKey]?.[i] ?? ['person', 'handschlag']
-}
