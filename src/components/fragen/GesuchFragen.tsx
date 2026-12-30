@@ -1,6 +1,6 @@
 'use client'
 
-import { ANTWORT_MAX, BEDINGUNGEN_MAX, KATEGORIEN, type Frage } from '@/lib/kategorien'
+import { ANTWORT_MAX, BEDINGUNGEN_MAX, FELD_FRAGEN, KATEGORIEN, type Frage } from '@/lib/kategorien'
 import styles from './Fragen.module.css'
 
 type WahlProps = { wert: string; onWahl: (key: string) => void; deaktiviert?: boolean }
@@ -59,8 +59,8 @@ export function Bedingungen({ wert, onChange, deaktiviert }: BedingungenProps) {
   const felder = Array.from({ length: anzahl }, (_, i) => zeilen[i] ?? '')
   return (
     <fieldset className={styles.bedingungen} disabled={deaktiviert}>
-      <legend className={styles.versteckt}>Was muss dein Partner unbedingt mitbringen?</legend>
-      <p className={styles.hilfe}>Höchstens drei Punkte. Jeder Interessent beantwortet sie einzeln.</p>
+      <legend className={styles.versteckt}>{FELD_FRAGEN.mustHaves.label}</legend>
+      <p className={styles.hilfe}>{FELD_FRAGEN.mustHaves.hilfe}</p>
       {felder.map((z, i) => (
         <input
           key={i} value={z} maxLength={200} aria-label={`Bedingung ${i + 1}`} placeholder={BEISPIELE[i]}

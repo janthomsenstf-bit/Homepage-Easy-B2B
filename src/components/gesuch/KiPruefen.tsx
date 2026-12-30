@@ -65,7 +65,7 @@ export default function KiPruefen({ anzeigeId, entwurf, deaktiviert, onUebernehm
       <div className={styles.kopf}>
         <div>
           <div className={styles.titel}>
-            <span className={styles.kiMarke}>KI</span> Gesuch mit KI prüfen
+            <span className={styles.kiMarke}>KI</span> Ganzes Gesuch mit KI prüfen
           </div>
           <p className={styles.lead}>
             Optional. Die KI schaut, ob dein Entwurf die wichtigsten Fragen beantwortet, und schlägt eine
@@ -146,8 +146,7 @@ export default function KiPruefen({ anzeigeId, entwurf, deaktiviert, onUebernehm
           )}
 
           <p className={styles.klein}>
-            Platzhalter in [eckigen Klammern] ersetzt du bitte selbst. Übernommenes landet erst
-            mit „Zwischenspeichern“ oder „Einreichen“ in deinem Gesuch.
+            Platzhalter in [eckigen Klammern] ersetzt du bitte selbst.
             {' '}{ergebnis.verbleibend > 0
               ? `Du kannst dieses Gesuch noch ${ergebnis.verbleibend}-mal prüfen lassen.`
               : 'Die KI-Prüfungen für dieses Gesuch sind aufgebraucht.'}
@@ -156,7 +155,7 @@ export default function KiPruefen({ anzeigeId, entwurf, deaktiviert, onUebernehm
       )}
 
       <p className={styles.datenschutz}>
-        Für die Prüfung senden wir deine Kategorie und deine Antworten zur Zusammenarbeit an unseren KI-Dienstleister
+        Für beide KI-Prüfungen, einzelne Antwort oder ganzes Gesuch, senden wir deine Kategorie und deine Antworten zur Zusammenarbeit an unseren KI-Dienstleister
         (Anthropic). Kontaktdaten und Firmenname werden nicht übermittelt.
       </p>
     </div>

@@ -37,6 +37,13 @@ export const GEMEINSAM_SUCHEND: Frage[] = [
   { key: 'beginn', label: 'Wann soll die Zusammenarbeit beginnen?', beispiel: 'Ab März 2027' },
 ]
 
+/** Diese drei Antworten liegen in eigenen Datenbankfeldern. Sie stehen immer am Anfang. */
+export const FELD_FRAGEN = {
+  ziel: { key: 'ziel', label: 'Wie lautet dein Gesuch in einem Satz?', hilfe: 'Das erscheint als Überschrift auf dem Marktplatz.' },
+  beschreibung: { key: 'beschreibung', label: 'Welche Zusammenarbeit wünschst du dir?' },
+  mustHaves: { key: 'mustHaves', label: 'Was muss dein Partner unbedingt mitbringen?', hilfe: 'Höchstens drei Punkte. Jeder Interessent beantwortet sie einzeln.' },
+} satisfies Record<string, Frage>
+
 export const GEMEINSAM_INTERESSENT_VOR: Frage[] = [
   { key: 'reiz', label: 'Was reizt dich an dieser Zusammenarbeit?' },
   { key: 'einbringen', label: 'Wer bist du, und was bringst du ein?', hilfe: 'Zum Beispiel Erfahrung, Kontakte, Region oder Team.' },
@@ -221,6 +228,12 @@ const NICHT_OEFFENTLICH = new Set(['anderes_unklar'])
 
 export function findeKategorie(key: unknown): Kategorie | null {
   return KATEGORIEN.find(k => k.key === key) ?? null
+}
+
+/** Sucht eine Frage an den Suchenden in allen Kategorien. */
+export function findeFrageAnSuchende(key: string): Frage | null {
+  return [...Object.values(FELD_FRAGEN), ...GEMEINSAM_SUCHEND, ...KATEGORIEN.flatMap(k => k.suchend)]
+    .find(f => f.key === key) ?? null
 }
 
 /** Liest den Fragebogen aus Anfrage.vorbereitung. Alte Gesuche haben keinen. */

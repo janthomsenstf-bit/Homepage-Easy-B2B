@@ -70,3 +70,17 @@
   .kopf { flex-direction: column; }
   .knopf { width: 100%; }
 }
+
+/* ── Prüfung einer einzelnen Antwort ── */
+.frageKi { margin-top: 12px; }
+.frageKnopf {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; cursor: pointer;
+  font: inherit; font-size: 14px; font-weight: 600; color: #7A5A22; background: #FFFFFF;
+  border: 1px solid #9A6B1E; border-radius: 10px;
+}
+.frageKnopf:hover:not(:disabled) { background: #fff8ea; }
+.frageKnopf:disabled { opacity: 0.55; cursor: not-allowed; }
+.frageErgebnis { margin-top: 10px; padding: 14px 16px; background: var(--color-bg-cream, #F6F3EC); border-radius: 10px; }
+.frageErgebnis .kennzeichnung { margin: 0 0 8px; }
+.frageText { margin: 0; font-size: 14.5px; line-height: 1.6; color: #13233F; }
+.frageErgebnis .vorschlag { margin-top: 10px; background: #FFFFFF; }

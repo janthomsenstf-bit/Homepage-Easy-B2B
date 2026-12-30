@@ -20,3 +20,13 @@ export type KiErgebnis = {
   vorschlagZiel: string
   vorschlagBeschreibung: string
 }
+
+/** Prüfung einer einzelnen Antwort: Obergrenze pro Gesuch, reicht für gut zwei Durchgänge. */
+export const KI_FRAGEN_MAX = 40
+
+export type KiFrageErgebnis = {
+  bewertung: 'klar' | 'duenn'
+  hinweis: string
+  /** Leer, wenn die Antwort schon klar ist. */
+  vorschlag: string
+}

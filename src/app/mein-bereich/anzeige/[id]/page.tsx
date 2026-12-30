@@ -7,6 +7,7 @@ import styles from './editor.module.css'
 import KiPruefen from '@/components/gesuch/KiPruefen'
 import { KategorieWahl } from '@/components/fragen/GesuchFragen'
 import GesuchFragenListe from '@/components/fragen/GesuchFragenListe'
+import type { KiFrageErgebnis } from '@/lib/kiPruefungTypen'
 import { GEMEINSAM_SUCHEND, findeKategorie, leseFragebogen } from '@/lib/kategorien'
 import {
   STATUS_LABEL, STATUS_FARBE, STATUS_ERKLAERUNG,
@@ -226,6 +227,25 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
     aendern(() => ({ [key]: wert }))
   }
 
+  /** Alles, was die KI über das Gesuch erfährt. Firmenname und Kontaktdaten gehören nicht dazu. */
+  const fuerKi = {
+    art: form.art, richtung: form.richtung, ziel: form.ziel,
+    beschreibung: form.beschreibung, motivation: form.motivation,
+    mustHaves: form.mustHaves, niceToHaves: form.niceToHaves, reifegrad: form.reifegrad,
+    fragebogen: kategorie ? { kategorie: kategorie.key, antworten: form.antworten } : null,
+  }
+
+  async function antwortPruefen(frage: string, antwort: string): Promise<KiFrageErgebnis> {
+    const res = await fetch(`/api/meine-anzeigen/${params.id}/ki-frage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...fuerKi, frage, antwort }),
+    }).catch(() => { throw new Error('Wir konnten dich nicht erreichen. Bitte prüf deine Verbindung.') })
+    const d = await res.json().catch(() => ({}))
+    if (!res.ok) throw new Error(d.error || 'Die KI-Prüfung hat gerade nicht geklappt.')
+    return d
+  }
+
   async function zurueck(e: React.MouseEvent) {
     if (version.current === gesichert.current || e.metaKey || e.ctrlKey) return
     e.preventDefault()
@@ -363,13 +383,14 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
           <h2 className={styles.abschnittTitel}>Deine Fragen</h2>
           <p className={styles.abschnittLead}>
             {zeigeFragen
-              ? 'Ein bis zwei Sätze je Frage reichen. Ist etwas noch offen, schreib das einfach dazu. Du kannst jederzeit aufhören und später weitermachen.'
+              ? 'Ein bis zwei Sätze je Frage reichen. Ist etwas noch offen, schreib das einfach dazu. Wenn du magst, prüft die KI jede Antwort einzeln. Du kannst jederzeit aufhören und später weitermachen.'
               : 'Wähl oben zuerst eine Kategorie, dann erscheinen hier die passenden Fragen.'}
           </p>
           {zeigeFragen && (
             <div className={styles.fragen}>
               <GesuchFragenListe
                 werte={form} deaktiviert={!bearbeitbar} offen={offeneFrage} setOffen={setOffeneFrage}
+                kiPruefen={antwortPruefen}
                 onFeld={(feld, wert) => aendern(() => ({ [feld]: wert }))} onAntwort={antworten}
                 zusatz={hatteMotivation && (
                   <div className={styles.feld} style={{ marginTop: 16 }}>
@@ -389,12 +410,7 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
           {bearbeitbar && zeigeFragen && (
             <KiPruefen
               anzeigeId={params.id}
-              entwurf={{
-                art: form.art, richtung: form.richtung, ziel: form.ziel,
-                beschreibung: form.beschreibung, motivation: form.motivation,
-                mustHaves: form.mustHaves, niceToHaves: form.niceToHaves, reifegrad: form.reifegrad,
-                fragebogen: kategorie ? { kategorie: kategorie.key, antworten: form.antworten } : null,
-              }}
+              entwurf={fuerKi}
               onUebernehmen={(feld, text) => aendern(() => ({ [feld]: text }))}
             />
           )}

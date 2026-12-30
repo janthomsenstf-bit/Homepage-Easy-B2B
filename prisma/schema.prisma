@@ -112,6 +112,7 @@ model Anfrage {
   kiAnzeigentext  String?
   kiStrukturiert  Boolean       @default(false)
   kiPruefungen    Int           @default(0)   // Anzahl "Mit KI prüfen" (Obergrenze pro Gesuch)
+  kiFragen        Int           @default(0)   // Anzahl KI-Prüfungen einzelner Antworten (eigene Obergrenze)
   frageFormular   Frageformular?
   interessenten   Interessent[]
   reviewOk        Boolean       @default(false)

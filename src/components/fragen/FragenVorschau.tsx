@@ -5,7 +5,18 @@ import InteresseForm from '@/components/InteresseForm'
 import { bedingungenAus, findeKategorie } from '@/lib/kategorien'
 import { KategorieWahl } from './GesuchFragen'
 import GesuchFragenListe from './GesuchFragenListe'
+import type { KiFrageErgebnis } from '@/lib/kiPruefungTypen'
 import styles from './FragenVorschau.module.css'
+
+/** Hier antwortet keine echte KI, nur ein festes Beispiel zum Ansehen. */
+async function beispielPruefung(_frage: string, antwort: string): Promise<KiFrageErgebnis> {
+  await new Promise(r => setTimeout(r, 900))
+  return {
+    bewertung: 'duenn',
+    hinweis: 'Das ist ein guter Anfang. Ein Partner möchte noch wissen, wo und ab wann.',
+    vorschlag: `${antwort.trim().replace(/[.!]$/, '')}, in [Region ergänzen] ab [Monat ergänzen].`,
+  }
+}
 
 export default function FragenVorschau() {
   const [key, setKey] = useState('vertrieb')
@@ -36,6 +47,7 @@ export default function FragenVorschau() {
             <GesuchFragenListe
               werte={{ ...felder, kategorie: key, antworten }} offen={offen} setOffen={setOffen}
               onFeld={(feld, wert) => setFelder(f => ({ ...f, [feld]: wert }))} onAntwort={antworte}
+              kiPruefen={beispielPruefung} kiZusatz="nur ein Beispiel"
             />
             <div className={styles.leiste}>
               <button type="button" onClick={() => setHinweis('In der Vorschau wird nichts gespeichert.')}>Zwischenspeichern</button>
