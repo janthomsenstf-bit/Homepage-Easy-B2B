@@ -80,10 +80,12 @@ export default function InteresseForm({ anfrageId, anzeigenId, kategorie = null,
 
   const antworte = (key: string, wert: string) => {
     geaendert.current = true
+    setFehler(null)
     setAntworten(a => ({ ...a, [key]: wert }))
   }
   const bedingung = (i: number, teil: Partial<{ wahl: string; beleg: string }>) => {
     geaendert.current = true
+    setFehler(null)
     setErfuellt(e => ({ ...e, [i]: { ...(e[i] ?? { wahl: '', beleg: '' }), ...teil } }))
   }
 

@@ -285,6 +285,13 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
     }
   }
 
+  // Was inzwischen beantwortet ist, verschwindet aus der Liste der fehlenden Angaben.
+  const nochOffen = fehlendeFelder.filter(f => {
+    const wert = f.key in form ? form[f.key as keyof Formular] : form.antworten[f.key]
+    return typeof wert !== 'string' || !wert.trim()
+  })
+  const alleNachgetragen = fehlendeFelder.length > 0 && nochOffen.length === 0
+
   if (laedt) {
     return <div className={styles.seite}><div className={styles.laden}>Gesuch wird geladen …</div></div>
   }
@@ -324,12 +331,12 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
           <div className={styles.statusBox}>{STATUS_ERKLAERUNG[status]}</div>
         )}
 
-        {fehler && (
+        {fehler && !alleNachgetragen && (
           <div className={styles.fehler}>
             {fehler}
-            {fehlendeFelder.length > 0 && (
+            {nochOffen.length > 0 && (
               <ul>
-                {fehlendeFelder.map(f => (
+                {nochOffen.map(f => (
                   <li key={f.key}>
                     {istFrage(f.key)
                       ? <button type="button" className={styles.zurFrage} onClick={() => zeigen(f.key)}>{f.hinweis}</button>
