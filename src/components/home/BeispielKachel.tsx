@@ -9,7 +9,7 @@ export default function BeispielKachel({ b }: { b: BeispielMitBranche }) {
   return (
     <article className={styles.kachel}>
       <Link href={`/ideen/${b.slug}`} className={styles.bildLink} tabIndex={-1}>
-        <BeispielCover titel={b.titel} brancheKey={b.branche.key} emoji={b.branche.emoji} umgekehrt={nr % 3 === 1} />
+        <BeispielCover titel={b.titel} brancheKey={b.branche.key} variante={nr % 3} />
       </Link>
       <div className={styles.koerper}>
         <span className={styles.kategorie}>{b.branche.label}</span>

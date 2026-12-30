@@ -42,7 +42,7 @@ export default function BeispielSeite({ params }: { params: { slug: string } }) 
               <span className={styles.chip}>gilt in beide Richtungen</span>
             </div>
             <div className={styles.cover}>
-              <BeispielCover titel={b.titel} brancheKey={b.branche.key} emoji={b.branche.emoji} gross />
+              <BeispielCover titel={b.titel} brancheKey={b.branche.key} gross />
             </div>
           </div>
         </section>

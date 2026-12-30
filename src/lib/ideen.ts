@@ -524,19 +524,6 @@ export const ABGELAUFENE_BEISPIELE = [
   { richtung: 'DE → DK', branche: 'Logistik', titel: 'Onlinehändler sucht Lager mit Versand', text: 'Ein Onlineshop für Outdoor-Ausrüstung suchte ein Lager, das Versand und Rücksendungen übernimmt.' },
 ] as const
 
-// Titelbild-Farben je Branche (Kachel-Cover).
-export const COVER_FARBEN: Record<string, { bg: string; text: string; akzent: string }> = {
-  lebensmittel: { bg: '#F6DCE1', text: '#13233F', akzent: '#C8102E' },
-  maschinenbau: { bg: '#13233F', text: '#FFFFFF', akzent: '#E3C88E' },
-  energie: { bg: '#E6EED8', text: '#13233F', akzent: '#5F7A2E' },
-  landwirtschaft: { bg: '#F3E6C8', text: '#13233F', akzent: '#9A6B1E' },
-  it: { bg: '#E1EAF4', text: '#13233F', akzent: '#2F5D8C' },
-  bau: { bg: '#EDE4D6', text: '#13233F', akzent: '#9A6B1E' },
-  logistik: { bg: '#24395E', text: '#FFFFFF', akzent: '#E3C88E' },
-  medizin: { bg: '#DDEFEC', text: '#13233F', akzent: '#2E7D5B' },
-  dienstleistung: { bg: '#FBFAF7', text: '#13233F', akzent: '#9A6B1E' },
-  kurioses: { bg: '#0F1A2E', text: '#FFFFFF', akzent: '#F2A7B5' },
-}
 
 export function beispielSlug(titel: string) {
   return titel
@@ -557,4 +544,24 @@ export function titelTeilen(titel: string) {
   const i = titel.indexOf(' sucht ')
   if (i < 0) return { wer: titel, was: '' }
   return { wer: titel.slice(0, i), was: 'sucht ' + titel.slice(i + 7) }
+}
+
+// Zeichnungen je Beispiel: [was das Unternehmen macht, wen es sucht], in der Reihenfolge der Beispiele.
+export const BILDPAARE: Record<string, [string, string][]> = {
+  lebensmittel: [['flasche', 'cocktail'], ['fisch', 'laden'], ['bonbon', 'laden'], ['kaffee', 'hotel'], ['glas', 'geschenk'], ['kaese', 'wein']],
+  maschinenbau: [['schweissen', 'schluessel'], ['band', 'zahnrad'], ['greifer', 'person'], ['roboterarm', 'fabrik'], ['pumpe', 'fabrik'], ['zahnrad', 'idee']],
+  energie: [['waermepumpe', 'schluessel'], ['ladesaeule', 'person'], ['laptop', 'rathaus'], ['flamme', 'plan'], ['laterne', 'rathaus'], ['batterie', 'solar']],
+  landwirtschaft: [['kuh', 'schluessel'], ['tropfen', 'baum'], ['sack', 'feld'], ['flamme', 'plan'], ['feldroboter', 'traktor'], ['kuh', 'stethoskop']],
+  it: [['laptop', 'server'], ['chip', 'fabrik'], ['laterne', 'rathaus'], ['route', 'lkw'], ['schild', 'server'], ['laptop', 'hammer']],
+  bau: [['fenster', 'haus'], ['fassade', 'plan'], ['balken', 'hammer'], ['laptop', 'kran'], ['feuerloescher', 'schluessel'], ['modul', 'plan']],
+  logistik: [['wagen', 'lager'], ['vase', 'laptop'], ['kuehlwagen', 'laden'], ['paket', 'lkw'], ['fahrrad', 'ruecksendung'], ['wagen', 'handschlag']],
+  medizin: [['herz', 'klinik'], ['hantel', 'person'], ['pflaster', 'klinik'], ['laptop', 'leute'], ['kruecke', 'laden'], ['chip', 'mikroskop']],
+  dienstleistung: [['diagramm', 'rechner'], ['megafon', 'handschlag'], ['plan', 'rathaus'], ['person', 'leute'], ['lupe', 'leute'], ['person', 'kompass']],
+  kurioses: [['bier', 'zelt'], ['hundebett', 'hotel'], ['fahrrad', 'hotel'], ['schirm', 'welle'], ['kaese', 'wein'], ['maeher', 'ball']],
+}
+
+export function bildpaar(brancheKey: string, titel: string): [string, string] {
+  const branche = IDEEN_BRANCHEN.find(b => b.key === brancheKey)
+  const i = branche ? branche.beispiele.findIndex(b => b.titel === titel) : -1
+  return BILDPAARE[brancheKey]?.[i] ?? ['person', 'handschlag']
 }
