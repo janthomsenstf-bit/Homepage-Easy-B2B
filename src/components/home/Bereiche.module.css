@@ -84,11 +84,10 @@
 .ideenPanel {
   margin-top: 28px;
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
-  gap: 24px;
-  align-items: start;
+  gap: 20px;
   animation: einblenden 0.35s ease;
 }
+.ideenPanel li > article { width: 100%; }
 @keyframes einblenden { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 .karten {
@@ -164,8 +163,6 @@
   color: #FFFFFF;
   border-radius: 16px;
   padding: 26px;
-  position: sticky;
-  top: 96px;
 }
 .gedanke span {
   font-family: var(--font-mono);
@@ -175,6 +172,7 @@
   color: #E3C88E;
 }
 .gedanke p {
+  max-width: 860px;
   margin-top: 12px;
   font-family: var(--font-serif);
   font-size: 19px;

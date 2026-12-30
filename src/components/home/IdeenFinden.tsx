@@ -2,8 +2,10 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { IDEEN_BRANCHEN } from '@/lib/ideen'
+import { ALLE_BEISPIELE, IDEEN_BRANCHEN } from '@/lib/ideen'
+import BeispielKachel from './BeispielKachel'
 import styles from './Bereiche.module.css'
+import k from './BeispielKachel.module.css'
 
 /** Startseite, Bereich 2: Branchen-Menü mit Beispielgesuchen zum Stöbern. */
 export default function IdeenFinden() {
@@ -37,24 +39,10 @@ export default function IdeenFinden() {
         key={branche.key}
         className={styles.ideenPanel}
       >
-        <ul className={styles.karten}>
-          {branche.beispiele.map(b => (
-            <li key={b.titel}>
-              <details className={styles.karte}>
-                <summary>
-                  <span className={styles.karteLabel}>Beispiel</span>
-                  <strong>{b.titel}</strong>
-                  <span className={styles.karteMehr} aria-hidden="true">+</span>
-                </summary>
-                <dl>
-                  <dt>Wer wir sind</dt>
-                  <dd>{b.wer}</dd>
-                  <dt>Wen wir suchen</dt>
-                  <dd>{b.wen}</dd>
-                  <dt>Ziel</dt>
-                  <dd>{b.ziel}</dd>
-                </dl>
-              </details>
+        <ul className={k.raster}>
+          {ALLE_BEISPIELE.filter(b => b.branche.key === branche.key).map(b => (
+            <li key={b.slug} style={{ display: 'flex' }}>
+              <BeispielKachel b={b} />
             </li>
           ))}
         </ul>

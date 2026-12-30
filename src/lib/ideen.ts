@@ -523,3 +523,38 @@ export const ABGELAUFENE_BEISPIELE = [
   { richtung: 'DK → DE', branche: 'Tourismus', titel: 'Fahrradhersteller sucht Hotels für Radurlaub', text: 'Ein Hersteller von Tourenrädern suchte Hotels, die ihren Gästen Leihräder und geführte Touren anbieten wollten.' },
   { richtung: 'DE → DK', branche: 'Logistik', titel: 'Onlinehändler sucht Lager mit Versand', text: 'Ein Onlineshop für Outdoor-Ausrüstung suchte ein Lager, das Versand und Rücksendungen übernimmt.' },
 ] as const
+
+// Titelbild-Farben je Branche (Kachel-Cover).
+export const COVER_FARBEN: Record<string, { bg: string; text: string; akzent: string }> = {
+  lebensmittel: { bg: '#F6DCE1', text: '#13233F', akzent: '#C8102E' },
+  maschinenbau: { bg: '#13233F', text: '#FFFFFF', akzent: '#E3C88E' },
+  energie: { bg: '#E6EED8', text: '#13233F', akzent: '#5F7A2E' },
+  landwirtschaft: { bg: '#F3E6C8', text: '#13233F', akzent: '#9A6B1E' },
+  it: { bg: '#E1EAF4', text: '#13233F', akzent: '#2F5D8C' },
+  bau: { bg: '#EDE4D6', text: '#13233F', akzent: '#9A6B1E' },
+  logistik: { bg: '#24395E', text: '#FFFFFF', akzent: '#E3C88E' },
+  medizin: { bg: '#DDEFEC', text: '#13233F', akzent: '#2E7D5B' },
+  dienstleistung: { bg: '#FBFAF7', text: '#13233F', akzent: '#9A6B1E' },
+  kurioses: { bg: '#0F1A2E', text: '#FFFFFF', akzent: '#F2A7B5' },
+}
+
+export function beispielSlug(titel: string) {
+  return titel
+    .toLowerCase()
+    .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+}
+
+export type BeispielMitBranche = IdeenBeispiel & { slug: string; branche: IdeenBranche }
+
+export const ALLE_BEISPIELE: BeispielMitBranche[] = IDEEN_BRANCHEN.flatMap(branche =>
+  branche.beispiele.map(b => ({ ...b, slug: beispielSlug(b.titel), branche })),
+)
+
+/** Teilt „X sucht Y“ in Wer und Was für das Titelbild. */
+export function titelTeilen(titel: string) {
+  const i = titel.indexOf(' sucht ')
+  if (i < 0) return { wer: titel, was: '' }
+  return { wer: titel.slice(0, i), was: 'sucht ' + titel.slice(i + 7) }
+}
