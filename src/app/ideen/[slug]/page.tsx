@@ -4,6 +4,7 @@ import Nav from '@/components/ui/Nav'
 import Footer from '@/components/ui/Footer'
 import BeispielCover from '@/components/home/BeispielCover'
 import BeispielKachel from '@/components/home/BeispielKachel'
+import Mitbringen from '@/components/home/Mitbringen'
 import { ALLE_BEISPIELE } from '@/lib/ideen'
 import k from '@/components/home/BeispielKachel.module.css'
 import styles from './page.module.css'
@@ -65,9 +66,10 @@ export default function BeispielSeite({ params }: { params: { slug: string } }) 
                   <dd>{b.ziel}</dd>
                 </div>
               </dl>
+              <Mitbringen brancheKey={b.branche.key} index={b.branche.beispiele.findIndex(x => x.titel === b.titel)} />
               <p className={styles.hinweis}>
                 Dieses Gesuch ist ein erfundenes Beispiel. Ein echtes Gesuch auf dem Marktplatz enthält noch mehr: Region,
-                Zeitraum, was du mitbringst, eine ehrliche Selbsteinschätzung und ein paar Sätze über die Menschen dahinter.{' '}
+                Zeitraum und ein paar Sätze über die Menschen dahinter.{' '}
                 <Link href="/#ablauf">So sieht ein vollständiges Gesuch aus →</Link>
               </p>
             </article>
