@@ -70,8 +70,14 @@ export default async function InteressentDetailPage({
               Formular-Antworten
             </h2>
 
+            {interessent.nachricht && (
+              <p className="text-gray-900" style={{ whiteSpace: "pre-line", marginBottom: 24 }}>
+                {interessent.nachricht}
+              </p>
+            )}
+
             {interessent.antworten.length === 0 ? (
-              <p className="text-gray-600">Keine Antworten vorhanden</p>
+              !interessent.nachricht && <p className="text-gray-600">Keine Antworten vorhanden</p>
             ) : (
               <div className="space-y-6">
                 {interessent.antworten.map((antwort, index) => (

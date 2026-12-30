@@ -2,6 +2,7 @@ import { prisma } from '@/lib/prisma'
 import { NextRequest, NextResponse } from 'next/server'
 import { aktuellerBenutzer } from '@/lib/session'
 import { istBearbeitbar } from '@/lib/anzeigen'
+import { bereinigeFragebogen } from '@/lib/kategorien'
 import { KI_PRUEFUNGEN_MAX, pruefeEntwurfMitKi } from '@/lib/kiPruefung'
 
 export const maxDuration = 60
@@ -63,6 +64,7 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
       mustHaves: text(body.mustHaves),
       niceToHaves: text(body.niceToHaves),
       reifegrad: text(body.reifegrad),
+      fragebogen: bereinigeFragebogen(body.fragebogen),
     })
     return NextResponse.json({ ...ergebnis, verbleibend: Math.max(0, verbleibend) })
   } catch (error) {

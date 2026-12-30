@@ -6,6 +6,7 @@
 import Anthropic from '@anthropic-ai/sdk'
 
 import { FRAGEN, type FrageKey, type Bewertung, type KiErgebnis } from './kiPruefungTypen'
+import { antwortenListe, findeKategorie, type Fragebogen } from './kategorien'
 export { KI_PRUEFUNGEN_MAX } from './kiPruefungTypen'
 
 export type EntwurfFuerKi = {
@@ -17,11 +18,13 @@ export type EntwurfFuerKi = {
   mustHaves: string
   niceToHaves: string
   reifegrad: string
+  fragebogen: Fragebogen | null
 }
 
 const MODELL = 'claude-opus-5-6'
 
 const SYSTEM = `Du hilfst Unternehmen auf Easy B2B, einem geprüften B2B-Marktplatz für Deutschland und Dänemark, ihr Gesuch klarer zu formulieren.
+Bei Easy B2B werden Kooperationen gesucht. Produkte und Leistungen werden nicht direkt verkauft oder angeboten. Formuliere deshalb immer die Zusammenarbeit, nie ein Verkaufsangebot, und weise freundlich darauf hin, wenn der Entwurf wie Werbung klingt.
 Ein gutes Gesuch beantwortet fünf Fragen:
 1. gegenueber – Wen suchst du? (Art des Partners, Branche, Region)
 2. ziel – Was wollt ihr gemeinsam erreichen?
@@ -80,7 +83,7 @@ const ein = (s: unknown, max: number) => (typeof s === 'string' ? s.trim().slice
 
 function entwurfAlsText(e: EntwurfFuerKi): string {
   return [
-    `Gesuchte Partnerart: ${ART_TEXT[e.art] ?? e.art}`,
+    `Gesuchte Partnerart: ${findeKategorie(e.fragebogen?.kategorie)?.titel ?? ART_TEXT[e.art] ?? e.art}`,
     `Richtung: ${RICHTUNG_TEXT[e.richtung] ?? e.richtung}`,
     `Wie weit: ${e.reifegrad}`,
     `Überschrift: ${kurz(e.ziel, 300) || '(leer)'}`,
@@ -88,6 +91,7 @@ function entwurfAlsText(e: EntwurfFuerKi): string {
     `Warum jetzt: ${kurz(e.motivation, 1500) || '(leer)'}`,
     `Was muss passen: ${kurz(e.mustHaves, 1500) || '(leer)'}`,
     `Was wäre schön: ${kurz(e.niceToHaves, 1500) || '(leer)'}`,
+    ...(e.fragebogen ? antwortenListe(e.fragebogen).map(a => `${a.label} ${kurz(a.antwort, 1200)}`) : []),
   ].join('\n')
 }
 

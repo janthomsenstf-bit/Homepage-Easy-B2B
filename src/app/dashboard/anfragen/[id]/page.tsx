@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { antwortenListe, findeKategorie, leseFragebogen } from "@/lib/kategorien";
 
 interface AnfrageDetailProps {
   params: {
@@ -29,6 +30,8 @@ export default async function AnfrageDetailPage({ params }: AnfrageDetailProps) 
   if (!anfrage) {
     notFound();
   }
+
+  const fragebogen = leseFragebogen(anfrage.vorbereitung);
 
   return (
     <div>
@@ -86,7 +89,7 @@ export default async function AnfrageDetailPage({ params }: AnfrageDetailProps) 
               </div>
               <div>
                 <label className="text-sm font-medium text-gray-600">Art</label>
-                <p className="text-gray-900 mt-1 capitalize">{anfrage.art}</p>
+                <p className="text-gray-900 mt-1 capitalize">{findeKategorie(fragebogen?.kategorie)?.titel ?? anfrage.art}</p>
               </div>
               <div>
                 <label className="text-sm font-medium text-gray-600">
@@ -155,6 +158,12 @@ export default async function AnfrageDetailPage({ params }: AnfrageDetailProps) 
                   </p>
                 </div>
               )}
+              {fragebogen && antwortenListe(fragebogen).map((x) => (
+                <div key={x.key}>
+                  <h3 className="font-medium text-gray-900 mb-2">{x.label}</h3>
+                  <p className="text-gray-600" style={{ whiteSpace: "pre-line" }}>{x.antwort}</p>
+                </div>
+              ))}
               {anfrage.niceToHaves && (
                 <div>
                   <h3 className="font-medium text-gray-900 mb-2">

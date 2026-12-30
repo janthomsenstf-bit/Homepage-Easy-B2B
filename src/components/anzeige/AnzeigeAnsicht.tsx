@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { RichtungFlaggen } from '@/components/ui/Flagge'
+import { antwortenListe, bedingungenAus, findeKategorie, type Fragebogen } from '@/lib/kategorien'
 import styles from './AnzeigeAnsicht.module.css'
 
 export type Vorbereitung = {
@@ -28,6 +29,7 @@ export type AnzeigeDaten = {
   niceToHaves?: string | null
   zielgruppe: string[]
   vorbereitung?: Vorbereitung | null
+  fragebogen?: Fragebogen | null
   reifegradScore: number
   reifegradBeschreibung?: string | null
   projektStart?: Date | null
@@ -63,7 +65,10 @@ export default function AnzeigeAnsicht({ a }: { a: AnzeigeDaten }) {
   const stufe = stufeAus(a.reifegradScore)
   const richtungText = a.richtung === 'de_dk' ? 'DE → DK' : 'DK → DE'
   const richtungLang = a.richtung === 'de_dk' ? 'Deutschland sucht in Dänemark' : 'Dänemark sucht in Deutschland'
-  const partner = [...a.partnerErwartungen, ...(a.mustHaves ? [a.mustHaves] : [])]
+  const partner = [...a.partnerErwartungen, ...bedingungenAus(a.mustHaves)]
+  const kategorie = findeKategorie(a.fragebogen?.kategorie)
+  const antworten = a.fragebogen ? antwortenListe(a.fragebogen, true) : []
+  const vorschau = kategorie ? ['Was reizt dich daran?', 'Erfüllst du die Bedingungen?', ...kategorie.interessent.map(f => f.label)] : VORHER_UEBERLEGEN
   const vorhanden = a.vorbereitung
     ? VORBEREITUNG_LABEL.filter(([k]) => !!a.vorbereitung?.[k]).map(([, l]) => l)
     : []
@@ -94,7 +99,7 @@ export default function AnzeigeAnsicht({ a }: { a: AnzeigeDaten }) {
         <div className={`${styles.inner} ${styles.layout}`}>
           <article className={styles.article}>
             <div className={styles.block}>
-              <span className={styles.label}>Wen wir suchen</span>
+              <span className={styles.label}>{kategorie ? 'Welche Zusammenarbeit wir uns wünschen' : 'Wen wir suchen'}</span>
               <p className={styles.lead}>{a.beschreibung}</p>
             </div>
 
@@ -142,6 +147,13 @@ export default function AnzeigeAnsicht({ a }: { a: AnzeigeDaten }) {
               </div>
             )}
 
+            {antworten.map(x => (
+              <div key={x.key} className={styles.block}>
+                <span className={styles.label}>{x.label}</span>
+                <p className={styles.antwort}>{x.antwort}</p>
+              </div>
+            ))}
+
             {(vorhanden.length > 0 || a.vorbereitung?.notiz) && (
               <div className={styles.block}>
                 <span className={styles.label}>Was wir mitbringen</span>
@@ -188,7 +200,7 @@ export default function AnzeigeAnsicht({ a }: { a: AnzeigeDaten }) {
               <span className={styles.ctaLabel}>Passt das zu dir?</span>
               <p>Erzähl uns kurz, warum du gut passt. Wir lesen deine Nachricht und melden uns.</p>
               <span className={styles.ctaKlein}>Das fragen wir dich:</span>
-              <ul>{VORHER_UEBERLEGEN.map(f => <li key={f}>{f}</li>)}</ul>
+              <ul>{vorschau.map(f => <li key={f}>{f}</li>)}</ul>
               <Link href={interesse} className={styles.ctaBtn}>Ich interessiere mich →</Link>
               <span className={styles.ctaHinweis}>Für dich kostenlos. Kontaktdaten gibt es erst, wenn beide Ja sagen.</span>
             </div>

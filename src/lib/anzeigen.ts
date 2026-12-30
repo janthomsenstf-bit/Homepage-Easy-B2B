@@ -2,6 +2,7 @@
 // prüfung vor dem Einreichen, Rechte. Wird von API-Routen und UI benutzt.
 
 import type { AnfrageStatus } from "@prisma/client";
+import { GEMEINSAM_SUCHEND, bedingungenAus, findeKategorie, leseFragebogen } from "./kategorien";
 
 // ─── Status ──────────────────────────────────────────────────────
 
@@ -81,9 +82,8 @@ export const PFLICHTFELDER: PflichtFeld[] = [
   { key: "standort", label: "Standort", hinweis: "Wo sitzt ihr?" },
   { key: "brancheId", label: "Branche", hinweis: "In welcher Branche seid ihr tätig?" },
   { key: "richtung", label: "Richtung", hinweis: "Suchst du in Dänemark oder in Deutschland?" },
-  { key: "art", label: "Art der Suche", hinweis: "Was für einen Partner suchst du?" },
-  { key: "ziel", label: "Dein Ziel", hinweis: "Was willst du erreichen?" },
-  { key: "beschreibung", label: "Beschreibung", hinweis: "Beschreib dein Vorhaben." },
+  { key: "ziel", label: "Dein Gesuch in einem Satz", hinweis: "Das wird die Überschrift." },
+  { key: "beschreibung", label: "Zusammenarbeit", hinweis: "Welche Zusammenarbeit wünschst du dir?" },
   { key: "ansprechpartner", label: "Ansprechpartner", hinweis: "Wer ist eure Ansprechperson?" },
   { key: "email", label: "E-Mail", hinweis: "Unter welcher Adresse erreichen wir dich?" },
 ];
@@ -103,10 +103,28 @@ export function pruefeVollstaendigkeit(anzeige: Record<string, unknown>): Vollst
     return false;
   });
 
+  const fragebogen = leseFragebogen(anzeige.vorbereitung);
+  // Vor der Umstellung eingereichte Gesuche haben keine Kategorie. Offene Rückfragen
+  // dazu lassen sich weiter beantworten, ohne dass alles neu ausgefüllt werden muss.
+  const altesGesuch = !fragebogen && anzeige.status === "rueckfragen_offen";
+  let gesamt = PFLICHTFELDER.length;
+  if (!altesGesuch) {
+    gesamt += 2 + GEMEINSAM_SUCHEND.length;
+    if (!findeKategorie(fragebogen?.kategorie)) {
+      fehlend.unshift({ key: "kategorie", label: "Kategorie", hinweis: "Welche Partnerschaft suchst du?" });
+    }
+    if (bedingungenAus(anzeige.mustHaves as string | null).length === 0) {
+      fehlend.push({ key: "mustHaves", label: "Bedingungen", hinweis: "Was muss dein Partner unbedingt mitbringen?" });
+    }
+    for (const f of GEMEINSAM_SUCHEND) {
+      if (!fragebogen?.antworten[f.key]) fehlend.push({ key: f.key, label: "Zusammenarbeit", hinweis: f.label });
+    }
+  }
+
   return {
     vollstaendig: fehlend.length === 0,
     fehlend,
-    anteil: (PFLICHTFELDER.length - fehlend.length) / PFLICHTFELDER.length,
+    anteil: (gesamt - fehlend.length) / gesamt,
   };
 }
 

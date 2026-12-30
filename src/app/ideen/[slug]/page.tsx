@@ -81,7 +81,7 @@ export default function BeispielSeite({ params }: { params: { slug: string } }) 
               </div>
               <div className={styles.aktion}>
                 <h2>Suchst du etwas Ähnliches?</h2>
-                <p>Beschreib in fünf Fragen, wen du suchst. Wir lesen es persönlich und helfen beim Formulieren.</p>
+                <p>Wähl eine Kategorie und beschreib, wen du suchst. Wir lesen es persönlich und helfen beim Formulieren.</p>
                 <Link href="/anfrage-einreichen" className={styles.btnNavy}>
                   Eigenes Gesuch aufgeben →
                 </Link>

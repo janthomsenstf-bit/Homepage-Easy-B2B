@@ -3,10 +3,12 @@
 import { useState } from 'react'
 import styles from './KiPruefen.module.css'
 import { FRAGEN, type KiErgebnis } from '@/lib/kiPruefungTypen'
+import type { Fragebogen } from '@/lib/kategorien'
 
 type Entwurf = {
   art: string; richtung: string; ziel: string; beschreibung: string
   motivation: string; mustHaves: string; niceToHaves: string; reifegrad: string
+  fragebogen: Fragebogen | null
 }
 
 type Props = {
@@ -66,7 +68,7 @@ export default function KiPruefen({ anzeigeId, entwurf, deaktiviert, onUebernehm
             <span className={styles.kiMarke}>KI</span> Gesuch mit KI prüfen
           </div>
           <p className={styles.lead}>
-            Optional. Die KI schaut, ob dein Entwurf die fünf Fragen beantwortet, und schlägt eine
+            Optional. Die KI schaut, ob dein Entwurf die wichtigsten Fragen beantwortet, und schlägt eine
             klarere Formulierung vor. Du entscheidest, was du übernimmst. Vor der Veröffentlichung
             prüfen wir jedes Gesuch persönlich.
           </p>
@@ -154,7 +156,7 @@ export default function KiPruefen({ anzeigeId, entwurf, deaktiviert, onUebernehm
       )}
 
       <p className={styles.datenschutz}>
-        Für die Prüfung senden wir die Texte aus „Wen suchst du?“ an unseren KI-Dienstleister
+        Für die Prüfung senden wir deine Kategorie und deine Antworten zur Zusammenarbeit an unseren KI-Dienstleister
         (Anthropic). Kontaktdaten und Firmenname werden nicht übermittelt.
       </p>
     </div>

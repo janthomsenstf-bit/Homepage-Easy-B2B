@@ -4,6 +4,7 @@ import Nav from "@/components/ui/Nav";
 import Footer from "@/components/ui/Footer";
 import AnzeigeAnsicht, { type Vorbereitung } from "@/components/anzeige/AnzeigeAnsicht";
 import { OEFFENTLICHE_STATUS, ART_LABEL } from "@/lib/anzeigen";
+import { findeKategorie, leseFragebogen } from "@/lib/kategorien";
 
 interface AnzeigeDetailProps {
   params: { id: string };
@@ -30,6 +31,8 @@ export default async function AnzeigeDetailPage({ params }: AnzeigeDetailProps) 
     ({ idee: 2, konzept: 5, bereit: 7, sofort: 10 } as Record<string, number>)[anfrage.reifegrad] ||
     5;
 
+  const fragebogen = leseFragebogen(anfrage.vorbereitung);
+
   return (
     <>
       <Nav />
@@ -38,7 +41,7 @@ export default async function AnzeigeDetailPage({ params }: AnzeigeDetailProps) 
           anzeigenId: anfrage.anzeigenId,
           richtung: anfrage.richtung,
           branche: anfrage.branche.name,
-          artLabel: ART_LABEL[anfrage.art] ?? "",
+          artLabel: findeKategorie(fragebogen?.kategorie)?.titel ?? ART_LABEL[anfrage.art] ?? "",
           standort: anfrage.standort,
           ziel: anfrage.ziel,
           beschreibung: anfrage.beschreibung,
@@ -49,6 +52,7 @@ export default async function AnzeigeDetailPage({ params }: AnzeigeDetailProps) 
           niceToHaves: anfrage.niceToHaves,
           zielgruppe: anfrage.zielgruppe ?? [],
           vorbereitung: anfrage.vorbereitung as Vorbereitung | null,
+          fragebogen,
           reifegradScore: score,
           reifegradBeschreibung: anfrage.reifegradBeschreibung,
           projektStart: anfrage.projektStartDatum,

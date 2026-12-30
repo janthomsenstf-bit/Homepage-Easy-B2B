@@ -69,3 +69,5 @@
 .ablauf li::before { content: counter(a, decimal-leading-zero); position: absolute; left: 0; top: 1px; font-family: var(--font-mono); font-size: 12px; color: var(--color-accent); }
 .ablauf strong { color: var(--color-primary); }
 .ablauf span { color: var(--color-text-secondary); }
+
+.antwort { white-space: pre-line; overflow-wrap: anywhere; }

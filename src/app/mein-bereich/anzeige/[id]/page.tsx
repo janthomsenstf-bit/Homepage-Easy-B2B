@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import styles from './editor.module.css'
 import KiPruefen from '@/components/gesuch/KiPruefen'
+import { Bedingungen, GemeinsameFragen, KategorieFragen, KategorieWahl } from '@/components/fragen/GesuchFragen'
+import { findeKategorie, leseFragebogen } from '@/lib/kategorien'
 import {
   STATUS_LABEL, STATUS_FARBE, STATUS_ERKLAERUNG,
   istBearbeitbar, type PflichtFeld,
@@ -30,6 +32,8 @@ type Formular = {
   email: string
   telefon: string
   antwortAufRueckfragen: string
+  kategorie: string
+  antworten: Record<string, string>
 }
 
 const LEER: Formular = {
@@ -37,6 +41,7 @@ const LEER: Formular = {
   richtung: 'dk_de', art: 'vertrieb', ziel: '', beschreibung: '', motivation: '',
   mustHaves: '', niceToHaves: '', reifegrad: 'bereit',
   ansprechpartner: '', email: '', telefon: '', antwortAufRueckfragen: '',
+  kategorie: '', antworten: {},
 }
 
 export default function AnzeigeEditorPage({ params }: { params: { id: string } }) {
@@ -56,7 +61,10 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
   const [fehlendeFelder, setFehlendeFelder] = useState<PflichtFeld[]>([])
   const [gespeichert, setGespeichert] = useState(false)
 
+  const [hatteMotivation, setHatteMotivation] = useState(false)
+
   const bearbeitbar = istBearbeitbar(status)
+  const kategorie = findeKategorie(form.kategorie)
 
   // ── Laden ──
   useEffect(() => {
@@ -70,6 +78,8 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
         setAnzeigenId(a.anzeigenId)
         setRueckfragen(a.rueckfragen)
         setKiGestuetzt(Boolean(a.rueckfragenKiGestuetzt))
+        setHatteMotivation(Boolean(a.motivation?.trim()))
+        const fragebogen = leseFragebogen(a.vorbereitung)
         setForm({
           firmenname: a.firmenname ?? '',
           standort: a.standort ?? '',
@@ -88,13 +98,25 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
           email: a.email ?? '',
           telefon: a.telefon ?? '',
           antwortAufRueckfragen: a.antwortAufRueckfragen ?? '',
+          kategorie: fragebogen?.kategorie ?? '',
+          antworten: fragebogen?.antworten ?? {},
         })
       })
       .catch(() => setFehler('Dieses Gesuch konnte nicht geladen werden.'))
       .finally(() => setLaedt(false))
   }, [params.id])
 
-  const setzen = (key: keyof Formular) => (
+  const antworten = (key: string, wert: string) => {
+    setForm(f => ({ ...f, antworten: { ...f.antworten, [key]: wert } }))
+    setGespeichert(false)
+  }
+
+  const kategorieWaehlen = (key: string) => {
+    setForm(f => ({ ...f, kategorie: key, art: findeKategorie(key)?.art ?? f.art }))
+    setGespeichert(false)
+  }
+
+  const setzen = (key: Exclude<keyof Formular, 'antworten'>) => (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => {
     setForm(f => ({ ...f, [key]: e.target.value }))
@@ -109,7 +131,11 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
       const res = await fetch(`/api/meine-anzeigen/${params.id}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, persoenlicherTouch: form.motivation }),
+        body: JSON.stringify({
+          ...form,
+          persoenlicherTouch: form.motivation,
+          fragebogen: form.kategorie ? { kategorie: form.kategorie, antworten: form.antworten } : undefined,
+        }),
       })
       if (!res.ok) {
         const d = await res.json()
@@ -223,89 +249,100 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
 
         {gespeichert && <div className={styles.gespeichert}>Gespeichert.</div>}
 
-        {/* ── Wen suchst du? ── */}
+        {/* ── Kategorie ── */}
         <div className={styles.abschnitt}>
-          <h2 className={styles.abschnittTitel}>Wen suchst du?</h2>
+          <h2 className={styles.abschnittTitel}>Welche Partnerschaft suchst du?</h2>
           <p className={styles.abschnittLead}>
-            Der Kern deines Gesuchs. Schreib so, wie du es einem Kollegen erzählen würdest.
+            Bei Easy B2B geht es um Zusammenarbeit, nicht um den direkten Verkauf. Wähl aus, was am
+            besten passt. Danach siehst du nur die Fragen, die dazugehören.
+          </p>
+          <KategorieWahl wert={form.kategorie} onWahl={kategorieWaehlen} deaktiviert={!bearbeitbar} />
+        </div>
+
+        {/* ── Zusammenarbeit (für alle Kategorien) ── */}
+        <div className={styles.abschnitt}>
+          <h2 className={styles.abschnittTitel}>Eure Zusammenarbeit</h2>
+          <p className={styles.abschnittLead}>
+            Ein bis zwei Sätze je Frage reichen. Schreib so, wie du es einem Kollegen erzählen würdest.
           </p>
 
           <div className={styles.feld}>
-            <label className={styles.label} htmlFor="ziel">Dein Ziel in einem Satz</label>
+            <label className={styles.label} htmlFor="ziel">Dein Gesuch in einem Satz</label>
             <input
               id="ziel" className={styles.input} value={form.ziel} onChange={setzen('ziel')}
               disabled={!bearbeitbar}
-              placeholder="Vertriebspartner für unsere Bio-Backwaren in Norddeutschland"
+              placeholder="Brennerei sucht Vertriebspartner für Bars und Restaurants"
             />
             <p className={styles.hinweis}>Das erscheint als Überschrift auf dem Marktplatz.</p>
           </div>
 
-          <div className={styles.reihe}>
-            <div className={styles.feld}>
-              <label className={styles.label} htmlFor="richtung">Wo suchst du?</label>
-              <select id="richtung" className={styles.select} value={form.richtung}
-                onChange={setzen('richtung')} disabled={!bearbeitbar}>
-                <option value="dk_de">Ich bin in Dänemark und suche in Deutschland</option>
-                <option value="de_dk">Ich bin in Deutschland und suche in Dänemark</option>
-              </select>
-            </div>
-            <div className={styles.feld}>
-              <label className={styles.label} htmlFor="art">Was für einen Partner?</label>
-              <select id="art" className={styles.select} value={form.art}
-                onChange={setzen('art')} disabled={!bearbeitbar}>
-                <option value="vertrieb">Vertrieb / Handelspartner</option>
-                <option value="lieferant">Lieferant / Hersteller</option>
-                <option value="kunden">Kunden / Abnehmer</option>
-                <option value="kooperation">Kooperationspartner</option>
-              </select>
-            </div>
+          <div className={styles.feld}>
+            <label className={styles.label} htmlFor="richtung">Wo suchst du?</label>
+            <select id="richtung" className={styles.select} value={form.richtung}
+              onChange={setzen('richtung')} disabled={!bearbeitbar}>
+              <option value="dk_de">Ich bin in Dänemark und suche in Deutschland</option>
+              <option value="de_dk">Ich bin in Deutschland und suche in Dänemark</option>
+            </select>
           </div>
 
           <div className={styles.feld}>
-            <label className={styles.label} htmlFor="beschreibung">Beschreib dein Vorhaben</label>
+            <label className={styles.label} htmlFor="beschreibung">Welche Zusammenarbeit wünschst du dir?</label>
             <textarea
               id="beschreibung" className={styles.textarea} value={form.beschreibung}
               onChange={setzen('beschreibung')} disabled={!bearbeitbar}
-              placeholder="Was machst du, was soll entstehen, was ist dir dabei wichtig?"
+              placeholder="Was wollt ihr zusammen machen, und was ist dir dabei wichtig?"
             />
           </div>
+
+          {/* Frühere Gesuche: „Warum jetzt?“ bleibt sichtbar, wenn es ausgefüllt ist. */}
+          {hatteMotivation && (
+            <div className={styles.feld}>
+              <label className={styles.label} htmlFor="motivation">
+                Warum jetzt? <span className={styles.optional}>(freiwillig)</span>
+              </label>
+              <textarea
+                id="motivation" className={styles.textarea} value={form.motivation}
+                onChange={setzen('motivation')} disabled={!bearbeitbar} style={{ minHeight: '80px' }}
+              />
+            </div>
+          )}
+
+          <Bedingungen
+            wert={form.mustHaves} deaktiviert={!bearbeitbar}
+            onChange={wert => { setForm(f => ({ ...f, mustHaves: wert })); setGespeichert(false) }}
+          />
 
           <div className={styles.feld}>
-            <label className={styles.label} htmlFor="motivation">
-              Warum jetzt? <span className={styles.optional}>(optional)</span>
+            <label className={styles.label} htmlFor="niceToHaves">
+              Was wäre außerdem schön? <span className={styles.optional}>(freiwillig)</span>
             </label>
             <textarea
-              id="motivation" className={styles.textarea} value={form.motivation}
-              onChange={setzen('motivation')} disabled={!bearbeitbar}
-              placeholder="Was hat den Ausschlag gegeben? Das hilft uns, die richtigen Leute anzusprechen."
-              style={{ minHeight: '80px' }}
+              id="niceToHaves" className={styles.textarea} value={form.niceToHaves}
+              onChange={setzen('niceToHaves')} disabled={!bearbeitbar}
+              placeholder="Wünschenswert, aber kein Muss" style={{ minHeight: '80px' }}
             />
           </div>
 
-          <div className={styles.reihe}>
-            <div className={styles.feld}>
-              <label className={styles.label} htmlFor="mustHaves">
-                Was muss passen? <span className={styles.optional}>(optional)</span>
-              </label>
-              <textarea
-                id="mustHaves" className={styles.textarea} value={form.mustHaves}
-                onChange={setzen('mustHaves')} disabled={!bearbeitbar}
-                placeholder="Bedingungen, ohne die es nicht geht"
-                style={{ minHeight: '80px' }}
-              />
-            </div>
-            <div className={styles.feld}>
-              <label className={styles.label} htmlFor="niceToHaves">
-                Was wäre schön? <span className={styles.optional}>(optional)</span>
-              </label>
-              <textarea
-                id="niceToHaves" className={styles.textarea} value={form.niceToHaves}
-                onChange={setzen('niceToHaves')} disabled={!bearbeitbar}
-                placeholder="Wünschenswert, aber kein Muss"
-                style={{ minHeight: '80px' }}
-              />
-            </div>
-          </div>
+          {/* Erst nach der Wahl: Antworten werden zusammen mit der Kategorie gespeichert. */}
+          {kategorie && (
+            <GemeinsameFragen antworten={form.antworten} onAntwort={antworten} deaktiviert={!bearbeitbar} />
+          )}
+        </div>
+
+        {/* ── Fragen der gewählten Kategorie ── */}
+        <div className={styles.abschnitt}>
+          <h2 className={styles.abschnittTitel}>
+            {kategorie ? `Fragen zur ${kategorie.key === 'anderes' ? 'Zusammenarbeit' : kategorie.titel}` : 'Fragen zu deiner Kategorie'}
+          </h2>
+          <p className={styles.abschnittLead}>
+            {kategorie
+              ? 'Je konkreter deine Antworten, desto besser kann ein Partner einschätzen, ob es passt. Ist etwas noch offen, schreib das einfach dazu.'
+              : 'Wähl oben zuerst eine Kategorie, dann erscheinen hier die passenden Fragen.'}
+          </p>
+          <KategorieFragen
+            kategorie={form.kategorie} antworten={form.antworten}
+            onAntwort={antworten} deaktiviert={!bearbeitbar}
+          />
 
           {bearbeitbar && (
             <KiPruefen
@@ -314,6 +351,7 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
                 art: form.art, richtung: form.richtung, ziel: form.ziel,
                 beschreibung: form.beschreibung, motivation: form.motivation,
                 mustHaves: form.mustHaves, niceToHaves: form.niceToHaves, reifegrad: form.reifegrad,
+                fragebogen: kategorie ? { kategorie: kategorie.key, antworten: form.antworten } : null,
               }}
               onUebernehmen={(feld, text) => {
                 setForm(f => ({ ...f, [feld]: text }))

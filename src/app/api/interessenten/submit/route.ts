@@ -8,7 +8,7 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
 
     const { anfrageId, firmenname, ansprechpartner, email, telefon } = body;
-    const nachricht = typeof body.nachricht === "string" ? body.nachricht.trim().slice(0, 4000) : "";
+    const nachricht = typeof body.nachricht === "string" ? body.nachricht.trim().slice(0, 20000) : "";
 
     if (!anfrageId || !firmenname || !ansprechpartner || !email) {
       return NextResponse.json(

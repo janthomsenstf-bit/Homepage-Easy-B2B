@@ -2,24 +2,31 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { FrageFeld } from '@/components/fragen/GesuchFragen'
+import {
+  GEMEINSAM_INTERESSENT_NACH, GEMEINSAM_INTERESSENT_VOR, findeKategorie,
+  type Frage, type KategorieKey,
+} from '@/lib/kategorien'
 import styles from './InteresseForm.module.css'
 
 interface InteresseFormProps {
   anfrageId: string
   anzeigenId: string
+  /** Kategorie des Gesuchs. Ältere Gesuche haben keine, dann gelten nur die gemeinsamen Fragen. */
+  kategorie?: KategorieKey | null
+  bedingungen?: string[]
+  /** Nur ansehen: Es wird nichts gesendet. */
+  vorschau?: boolean
 }
 
-const FRAGEN = [
-  { key: 'passt', label: 'Was passt?', hilfe: 'Erfahrung, Kunden, Region, Branche: warum bist du die richtige Wahl?', pflicht: true },
-  { key: 'fehlt', label: 'Was fehlt noch?', hilfe: 'Ehrlich gesagt: Was müsstest du noch klären oder lernen?', pflicht: false },
-  { key: 'schritt', label: 'Wie sähe dein erster Schritt aus?', hilfe: 'Zum Beispiel ein Termin, ein Testlauf oder ein erstes Gespräch.', pflicht: false },
-] as const
+const WAHL = ['Ja', 'Teilweise', 'Nein']
 
-export default function InteresseForm({ anfrageId, anzeigenId }: InteresseFormProps) {
+export default function InteresseForm({ anfrageId, anzeigenId, kategorie = null, bedingungen = [], vorschau = false }: InteresseFormProps) {
   const [daten, setDaten] = useState({
     firmenname: '', ansprechpartner: '', email: '', telefon: '',
-    passt: '', fehlt: '', schritt: '',
   })
+  const [antworten, setAntworten] = useState<Record<string, string>>({})
+  const [erfuellt, setErfuellt] = useState<Record<number, { wahl: string; beleg: string }>>({})
   const [laedt, setLaedt] = useState(false)
   const [fehler, setFehler] = useState<string | null>(null)
   const [fertig, setFertig] = useState(false)
@@ -29,14 +36,30 @@ export default function InteresseForm({ anfrageId, anzeigenId }: InteresseFormPr
     setDaten(d => ({ ...d, [name]: value }))
   }
 
+  const antworte = (key: string, wert: string) => setAntworten(a => ({ ...a, [key]: wert }))
+  const bedingung = (i: number, teil: Partial<{ wahl: string; beleg: string }>) =>
+    setErfuellt(e => ({ ...e, [i]: { ...(e[i] ?? { wahl: '', beleg: '' }), ...teil } }))
+
+  const eigene = findeKategorie(kategorie)
+
+  const alsText = (fragen: Frage[]) => fragen
+    .filter(f => antworten[f.key]?.trim())
+    .map(f => `${f.label}\n${antworten[f.key].trim()}`)
+
   const absenden = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (vorschau) return
     setFehler(null)
     setLaedt(true)
-    const nachricht = FRAGEN
-      .filter(f => daten[f.key].trim())
-      .map(f => `${f.label}\n${daten[f.key].trim()}`)
-      .join('\n\n')
+    const nachricht = [
+      ...alsText(GEMEINSAM_INTERESSENT_VOR),
+      ...bedingungen.map((b, i) => {
+        const e = erfuellt[i]
+        return `Bedingung: ${b}\n${e?.wahl ?? ''}${e?.beleg.trim() ? `. ${e.beleg.trim()}` : ''}`
+      }),
+      ...alsText(eigene?.interessent ?? []),
+      ...alsText(GEMEINSAM_INTERESSENT_NACH),
+    ].join('\n\n')
     try {
       const res = await fetch('/api/interessenten/submit', {
         method: 'POST',
@@ -62,6 +85,10 @@ export default function InteresseForm({ anfrageId, anzeigenId }: InteresseFormPr
     }
   }
 
+  const feld = (f: Frage) => (
+    <FrageFeld key={f.key} frage={f} wert={antworten[f.key] ?? ''} onChange={antworte} deaktiviert={laedt} pflicht />
+  )
+
   if (fertig) {
     return (
       <div className={styles.erfolg}>
@@ -86,24 +113,43 @@ export default function InteresseForm({ anfrageId, anzeigenId }: InteresseFormPr
       {fehler && <div className={styles.fehler}>{fehler}</div>}
 
       <fieldset className={styles.teil}>
-        <legend className={styles.label}>Deine Antwort</legend>
-        {FRAGEN.map(f => (
-          <div key={f.key} className={styles.feld}>
-            <label htmlFor={f.key}>
-              {f.label} {!f.pflicht && <span className={styles.optional}>optional</span>}
-            </label>
-            <span className={styles.hilfe}>{f.hilfe}</span>
-            <textarea
-              id={f.key}
-              name={f.key}
-              rows={f.pflicht ? 5 : 3}
-              value={daten[f.key]}
-              onChange={aendern}
-              required={f.pflicht}
-              disabled={laedt}
-            />
-          </div>
-        ))}
+        <legend className={styles.label}>Eure Zusammenarbeit</legend>
+        <div>{GEMEINSAM_INTERESSENT_VOR.map(feld)}</div>
+      </fieldset>
+
+      {bedingungen.length > 0 && (
+        <fieldset className={styles.teil}>
+          <legend className={styles.label}>Was sich das Unternehmen wünscht</legend>
+          <p className={styles.hinweis}>Ehrlich ist besser als perfekt. „Teilweise“ ist oft ein guter Start fürs Gespräch.</p>
+          {bedingungen.map((b, i) => (
+            <div key={i} className={styles.bedingung} role="group" aria-label={b}>
+              <strong>{b}</strong>
+              <div className={styles.wahl}>
+                {WAHL.map(w => (
+                  <label key={w} className={erfuellt[i]?.wahl === w ? styles.wahlAn : ''}>
+                    <input type="radio" name={`bedingung-${i}`} value={w} required
+                      checked={erfuellt[i]?.wahl === w} onChange={() => bedingung(i, { wahl: w })} disabled={laedt} />
+                    {w}
+                  </label>
+                ))}
+              </div>
+              <input value={erfuellt[i]?.beleg ?? ''} onChange={e => bedingung(i, { beleg: e.target.value })}
+                maxLength={400} disabled={laedt} aria-label={`Woran sieht man das? ${b}`} placeholder="Woran sieht man das? (freiwillig)" />
+            </div>
+          ))}
+        </fieldset>
+      )}
+
+      {eigene && (
+        <fieldset className={styles.teil}>
+          <legend className={styles.label}>{eigene.key === 'anderes' ? 'Zum Vorhaben' : `Zur ${eigene.titel}`}</legend>
+          <div>{eigene.interessent.map(feld)}</div>
+        </fieldset>
+      )}
+
+      <fieldset className={styles.teil}>
+        <legend className={styles.label}>So könnte es losgehen</legend>
+        <div>{GEMEINSAM_INTERESSENT_NACH.map(feld)}</div>
       </fieldset>
 
       <fieldset className={styles.teil}>

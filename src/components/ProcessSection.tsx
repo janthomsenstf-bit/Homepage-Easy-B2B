@@ -11,7 +11,7 @@ export const STEPS_SUCHENDE = [
     nr: 1,
     icon: '\u{1F4A1}',
     title: 'Gesuch beschreiben',
-    desc: 'Mit einem kostenlosen Konto beantwortest du fünf Fragen: Wen suchst du, was wollt ihr erreichen, was bringst du ein, was muss dein Gegenüber mitbringen, wann geht es los? Auf Deutsch oder Dänisch.',
+    desc: 'Mit einem kostenlosen Konto wählst du eine Kategorie und beantwortest die passenden Fragen: Wen suchst du, was wollt ihr erreichen, was bringst du ein, was muss dein Gegenüber mitbringen, wann geht es los? Auf Deutsch oder Dänisch.',
   },
   {
     nr: 2,

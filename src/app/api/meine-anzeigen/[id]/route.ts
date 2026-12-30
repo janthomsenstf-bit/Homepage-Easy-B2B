@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { NextRequest, NextResponse } from "next/server";
 import { aktuellerBenutzer } from "@/lib/session";
 import { istBearbeitbar } from "@/lib/anzeigen";
+import { bereinigeFragebogen, findeKategorie } from "@/lib/kategorien";
 
 /** Lädt eine Anzeige und prüft, ob sie dem angemeldeten Benutzer gehört. */
 async function eigeneAnzeige(id: string, userId: string) {
@@ -74,6 +75,17 @@ export async function PATCH(request: NextRequest, { params }: { params: { id: st
     if (["lieferant", "kunden", "kooperation", "vertrieb"].includes(body.art)) setze("art", body.art);
     if (["idee", "konzept", "bereit", "sofort"].includes(body.reifegrad)) setze("reifegrad", body.reifegrad);
     if (["intern", "anonym", "oeffentlich"].includes(body.sichtbarkeit)) setze("sichtbarkeit", body.sichtbarkeit);
+
+    // Kategorie und Antworten liegen in „vorbereitung“, ältere Angaben dort bleiben erhalten.
+    const fragebogen = bereinigeFragebogen(body.fragebogen);
+    if (fragebogen) {
+      const bisher =
+        anzeige.vorbereitung && typeof anzeige.vorbereitung === "object" && !Array.isArray(anzeige.vorbereitung)
+          ? anzeige.vorbereitung
+          : {};
+      setze("vorbereitung", { ...bisher, fragebogen });
+      setze("art", findeKategorie(fragebogen.kategorie)?.art);
+    }
 
     if (body.reifegradScore !== undefined && body.reifegradScore !== null && body.reifegradScore !== "") {
       const n = parseInt(String(body.reifegradScore), 10);

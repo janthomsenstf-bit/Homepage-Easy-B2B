@@ -36,3 +36,12 @@
   .form, .erfolg { padding: 24px; }
   .reihe { grid-template-columns: 1fr; }
 }
+
+.bedingung { display: grid; gap: 10px; padding: 16px 18px; background: var(--color-bg-warm); border: 1px solid var(--color-border); border-radius: 12px; }
+.bedingung strong { font-size: 15px; color: var(--color-primary); overflow-wrap: anywhere; }
+.bedingung > input { font: inherit; font-size: 15px; width: 100%; background: #FFFFFF; border: 1px solid var(--color-border); border-radius: 10px; padding: 10px 14px; color: var(--color-primary); }
+.wahl { display: flex; flex-wrap: wrap; gap: 8px; }
+.wahl label { position: relative; padding: 8px 16px; border: 1.5px solid var(--color-border); border-radius: 999px; background: #FFFFFF; font-size: 14px; font-weight: 600; color: var(--color-primary); cursor: pointer; }
+.wahl label:focus-within { box-shadow: 0 0 0 3px rgba(19, 35, 63, 0.15); }
+.wahl input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.wahl .wahlAn { background: var(--color-primary); border-color: var(--color-primary); color: #FFFFFF; }
