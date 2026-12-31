@@ -1,0 +1,53 @@
+.seite {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px 32px;
+  background: radial-gradient(ellipse at 30% 0%, #24395E 0%, #13233F 60%);
+  color: #F6F3EC;
+}
+.karte { width: 100%; max-width: 560px; }
+.logo { font-family: var(--font-serif); font-size: 30px; font-weight: 600; letter-spacing: -0.01em; }
+.logo span { color: #E3C88E; }
+.eyebrow {
+  margin-top: 56px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #E3C88E;
+}
+.titel { color: #FFFFFF; margin-top: 14px; font-family: var(--font-serif); font-weight: 500; font-size: clamp(32px, 5vw, 46px); line-height: 1.15; }
+.titel em { color: #E3C88E; }
+.text { margin-top: 20px; font-size: 17px; line-height: 1.7; color: #C9D0DC; }
+.form { margin-top: 36px; }
+.label { display: block; font-size: 13px; color: #9FB0CC; margin-bottom: 8px; }
+.zeile { display: flex; gap: 10px; flex-wrap: wrap; }
+.eingabe {
+  flex: 1 1 220px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(227, 200, 142, 0.35);
+  background: rgba(255, 255, 255, 0.06);
+  color: #FFFFFF;
+  font-size: 16px;
+}
+.eingabe:focus { outline: 2px solid #E3C88E; outline-offset: 1px; }
+.knopf {
+  padding: 14px 22px;
+  border-radius: 999px;
+  border: 0;
+  background: #9A6B1E;
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.knopf:hover { background: #B07D27; }
+.knopf:disabled { opacity: 0.7; cursor: default; }
+.fehler { margin-top: 12px; font-size: 14px; color: #F2B8A0; }
+.fuss { margin-top: 64px; display: flex; gap: 24px; font-size: 13px; }
+.fuss a { color: #9FB0CC; text-decoration: none; }
+.fuss a:hover { color: #FFFFFF; }

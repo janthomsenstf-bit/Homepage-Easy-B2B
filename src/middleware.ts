@@ -1,9 +1,25 @@
 import { getToken } from "next-auth/jwt";
 import { NextRequest, NextResponse } from "next/server";
+import { ZUGANG_COOKIE, zugangsWert } from "@/lib/zugang";
+
+// Seiten, die auch ohne Passwort erreichbar bleiben (Pflichtangaben und Links aus E-Mails).
+const OFFEN = ["/bald", "/impressum", "/datenschutz", "/konto-bestaetigen", "/passwort-neu"];
 
 export async function middleware(request: NextRequest) {
-  const token = await getToken({ req: request, secret: process.env.NEXTAUTH_SECRET });
   const pfad = request.nextUrl.pathname;
+
+  // ── Passwortschutz, solange die Seite in Bearbeitung ist ──
+  const seitenPasswort = process.env.SEITEN_PASSWORT;
+  if (seitenPasswort && !OFFEN.some((p) => pfad === p || pfad.startsWith(p + "/"))) {
+    const cookie = request.cookies.get(ZUGANG_COOKIE)?.value;
+    if (cookie !== (await zugangsWert(seitenPasswort))) {
+      const antwort = NextResponse.rewrite(new URL("/bald", request.url));
+      antwort.headers.set("X-Robots-Tag", "noindex, nofollow");
+      return antwort;
+    }
+  }
+
+  const token = await getToken({ req: request, secret: process.env.NEXTAUTH_SECRET });
 
   // ── Operator-Bereich ──
   if (pfad.startsWith("/dashboard")) {
@@ -31,5 +47,6 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/mein-bereich/:path*"],
+  // Alle Seiten außer API, Next-Dateien und statischen Dateien (Bilder, Icons …).
+  matcher: ["/((?!api/|_next/|.*\\..*).*)"],
 };
