@@ -22,7 +22,7 @@
 .haupt p { font-size: 16.5px; line-height: 1.7; color: var(--color-text-secondary); }
 .haupt p + p { margin-top: 12px; }
 
-.liste, .schritte, .status { list-style: none; margin: 0; padding: 0; }
+.liste, .menschen, .kontakt, .status { list-style: none; margin: 0; padding: 0; }
 .kacheln { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .kacheln li { flex: 1 1 30%; min-width: 190px; display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: #FFFFFF; border: 1px solid var(--color-border); border-radius: 14px; font-size: 15.5px; font-weight: 600; line-height: 1.35; color: var(--color-primary); }
 .iconRund { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; background: #F3E6CB; color: var(--color-primary); }
@@ -42,11 +42,15 @@
 .aufgaben strong { color: var(--color-primary); }
 .zwei .unter { margin-bottom: 10px; }
 
-.schritte { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.schritte li { border-top: 3px solid #C99A45; padding-top: 12px; }
-.schritte .iconRund { display: flex; margin-bottom: 12px; }
-.schritte li > span { font-size: 14px; color: var(--color-text-muted); }
-.haupt .schritte p { margin-top: 4px; font-size: 15px; line-height: 1.55; }
+.menschen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 20px; }
+.menschen li { border-top: 3px solid #C99A45; padding-top: 14px; }
+.menschen .iconRund { display: flex; margin-bottom: 12px; }
+.haupt .menschen p { margin-top: 4px; font-size: 15px; line-height: 1.55; }
+.kontakt { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; margin-top: 24px; padding: 20px 22px; background: var(--color-bg-cream); border: 1px solid var(--color-border); border-radius: 14px; }
+.kontakt li { display: flex; gap: 12px; font-size: 15.5px; line-height: 1.5; color: var(--color-text-secondary); }
+.kontakt strong { display: block; color: var(--color-primary); }
+
+.haupt .schluss { margin-top: 20px; font-weight: 600; color: var(--color-primary); }
 
 .anmerkung { border-left: 4px solid #C99A45; padding-left: 24px; }
 .anmerkung p { font-style: italic; }
@@ -92,6 +96,6 @@
   .rechts { justify-content: flex-start; }
   .kopf, .fuss { padding: 28px 22px; }
   .inhalt { padding: 30px 22px; gap: 36px; }
-  .listeZwei, .zwei, .schritte { grid-template-columns: minmax(0, 1fr); }
+  .listeZwei, .zwei, .menschen, .kontakt { grid-template-columns: minmax(0, 1fr); }
   .richtung { font-size: 14px; padding: 9px 14px; }
 }
