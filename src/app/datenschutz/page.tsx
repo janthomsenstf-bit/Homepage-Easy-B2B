@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function Datenschutz() {
   return (
-    <Rechtliches titel="Datenschutz" stand="Entwurf vom 28.12.2026">
+    <Rechtliches titel="Datenschutz" stand="Entwurf vom 31.12.2026">
       <p>
         <Pruefen>
           Der Text von 2020 stammt aus einer Vorlage für eine Kanzlei-Webseite (er nennt etwa „Kanzleiwebseite“ und § 83
@@ -88,7 +88,43 @@ export default function Datenschutz() {
         </Pruefen>
       </p>
 
-      <h2>5. E-Mails der Plattform</h2>
+      <h2>5. KI-Hilfe beim Ausfüllen</h2>
+      <p>
+        Beim Ausfüllen deines Gesuchs kannst du dir von einer Künstlichen Intelligenz helfen lassen. Das ist freiwillig. Es
+        werden nur dann Daten übermittelt, wenn du selbst auf einen KI-Knopf klickst. Ohne KI-Hilfe kannst du dein Gesuch
+        genauso einreichen.
+      </p>
+      <ul>
+        <li>
+          Übermittelt werden die gewählte Kategorie, die Richtung (Deutschland oder Dänemark) und deine bisherigen Antworten
+          zur Zusammenarbeit, damit die KI den Zusammenhang versteht.
+        </li>
+        <li>
+          Die Felder mit Firmenname, Ansprechperson, E-Mail-Adresse und Telefonnummer übermitteln wir nicht. Bitte schreib
+          solche Angaben deshalb auch nicht in deine Antworten.
+        </li>
+        <li>
+          Empfänger ist unser Dienstleister Anthropic mit Sitz in den USA. Anthropic löscht Eingaben und Ergebnisse nach
+          eigenen Angaben in der Regel innerhalb von 30 Tagen. Länger werden sie zum Beispiel aufbewahrt, wenn ein Verstoß
+          gegen die Nutzungsregeln vermutet wird oder ein Gesetz es verlangt.
+        </li>
+        <li>
+          Die KI macht nur Vorschläge. Ob du einen Vorschlag übernimmst, entscheidest du. Über die Veröffentlichung deines
+          Gesuchs entscheidet ein Mensch. Wir speichern außerdem, wie oft du die KI-Hilfe für ein Gesuch genutzt hast.
+        </li>
+      </ul>
+      <p>
+        Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, weil wir die Hilfe auf deinen Wunsch bereitstellen.
+      </p>
+      <p>
+        <Pruefen>
+          Rechtsgrundlage und Vertragspartner bei Anthropic bestätigen. Der Vertrag zur Auftragsverarbeitung mit
+          Standardvertragsklauseln ist laut Anthropic Teil der Geschäftsbedingungen für Unternehmen. Bitte prüfen, ob er für
+          das eigene Konto gilt, und die Übermittlungsgrundlage hier nennen.
+        </Pruefen>
+      </p>
+
+      <h2>6. E-Mails der Plattform</h2>
       <p>
         Bestätigungen, Passwort-Links und Benachrichtigungen verschicken wir über den Dienst Resend. Dabei werden deine
         E-Mail-Adresse und der Inhalt der Nachricht an Resend übermittelt. Wir protokollieren, an wen welche Art von E-Mail
@@ -101,27 +137,28 @@ export default function Datenschutz() {
         </Pruefen>
       </p>
 
-      <h2>6. Cookies</h2>
+      <h2>7. Cookies</h2>
       <p>
         Wir setzen nur ein Cookie, das technisch nötig ist: Es hält dich nach dem Anmelden bis zu 30 Tage angemeldet. Ohne
         Anmeldung setzen wir keine Cookies. Es gibt keine Analyse- oder Werbe-Cookies. Rechtsgrundlage ist § 25 Abs. 2 TDDDG
         und Art. 6 Abs. 1 lit. b DSGVO.
       </p>
 
-      <h2>7. Schriftarten</h2>
+      <h2>8. Schriftarten</h2>
       <p>
         Die Schriften dieser Seite liegen auf unserem eigenen Server. Beim Aufruf werden keine Daten an Google oder andere
         Schriftanbieter übertragen.
       </p>
 
-      <h2>8. Weitergabe an Dritte</h2>
+      <h2>9. Weitergabe an Dritte</h2>
       <p>
-        Wir geben personenbezogene Daten nur weiter, wenn du eingewilligt hast, wenn es für die Vermittlung nötig ist, wenn
+        Wir geben personenbezogene Daten nur weiter, wenn du eingewilligt hast, wenn es für die Vermittlung oder eine von
+        dir gestartete Funktion wie die KI-Hilfe nötig ist, wenn
         eine gesetzliche Pflicht besteht oder wenn es zur Durchsetzung von Rechtsansprüchen erforderlich ist. Wir verkaufen
         keine Daten und haben keine Sponsoren.
       </p>
 
-      <h2>9. Deine Rechte</h2>
+      <h2>10. Deine Rechte</h2>
       <p>Du hast jederzeit das Recht auf</p>
       <ul>
         <li>Auskunft über die Daten, die wir über dich speichern (Art. 15 DSGVO),</li>
@@ -137,7 +174,7 @@ export default function Datenschutz() {
         Schleswig-Holstein.
       </p>
 
-      <h2>10. Stand</h2>
+      <h2>11. Stand</h2>
       <p>
         Diese Datenschutzerklärung hat den Stand Dezember 2026. Wenn sich die Plattform ändert, passen wir sie an. Fragen?{' '}
         <Link href="/kontakt">Schreib uns</Link>.

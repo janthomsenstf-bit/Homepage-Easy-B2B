@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useState } from 'react'
 import styles from './KiPruefen.module.css'
 import { FRAGEN, type KiErgebnis } from '@/lib/kiPruefungTypen'
@@ -156,7 +157,8 @@ export default function KiPruefen({ anzeigeId, entwurf, deaktiviert, onUebernehm
 
       <p className={styles.datenschutz}>
         Für beide KI-Prüfungen, einzelne Antwort oder ganzes Gesuch, senden wir deine Kategorie und deine Antworten zur Zusammenarbeit an unseren KI-Dienstleister
-        (Anthropic). Kontaktdaten und Firmenname werden nicht übermittelt.
+        (Anthropic). Kontaktdaten und Firmenname werden nicht übermittelt. Mehr dazu in der{' '}
+        <Link href="/datenschutz" target="_blank">Datenschutzerklärung</Link>.
       </p>
     </div>
   )
