@@ -1,13 +1,13 @@
 .karte { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto; }
-.land, .start, .spaeter { stroke: #FFFFFF; stroke-width: 1.4; stroke-linejoin: round; }
+.land, .gesucht { stroke: #FFFFFF; stroke-width: 1.4; stroke-linejoin: round; }
 .land { fill: #DDD6C6; }
-.start { fill: #C99A45; }
-.spaeter { fill: #E8CF9C; }
+.gesucht { fill: #C99A45; }
+.umkreis { fill: rgba(19, 35, 63, 0.14); stroke: var(--color-primary); stroke-width: 1.5; stroke-dasharray: 4 3; }
 .stab { stroke: var(--color-primary); stroke-width: 2.2; stroke-linecap: round; }
 .kopf { fill: var(--color-primary); }
 .schatten { fill: rgba(19, 35, 63, 0.28); }
-.nadel .fahne { fill: var(--color-primary); }
-.nadel text { fill: #FFFFFF; }
-.nadelSpaeter .fahne { fill: #FFFFFF; stroke: var(--color-primary); stroke-width: 1.4; }
-.nadelSpaeter text { fill: var(--color-primary); }
+.nadelLand .fahne { fill: var(--color-primary); }
+.nadelLand text { fill: #FFFFFF; }
+.nadelStadt .fahne { fill: #FFFFFF; stroke: var(--color-primary); stroke-width: 1.4; }
+.nadelStadt text { fill: var(--color-primary); }
 .karte text { font-family: var(--font-sans); font-size: 16px; font-weight: 600; }

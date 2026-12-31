@@ -3,6 +3,8 @@
 // Grundsatz: Gesucht wird eine Kooperation. Die Anzeige verkauft kein Produkt.
 // Der Inhalt beantwortet die Fragen der Kategorie „Vertriebspartnerschaft“ (kategorien.ts).
 
+import type { IconName } from './icons'
+
 export const MUSTER = {
   titel: 'Dänischer Fischproduzent sucht Vertriebspartner in Norddeutschland',
   richtung: 'DK → DE',
@@ -14,30 +16,53 @@ export const MUSTER = {
     'Wir sind ein Familienbetrieb aus Jütland und verarbeiten seit über 20 Jahren Fisch und Meeresfrüchte. In Dänemark arbeiten wir eng mit Restaurants, Feinkostläden und Großhändlern zusammen.',
     'In Deutschland stehen wir am Anfang. Diesen Markt möchten wir nicht allein erschließen, sondern gemeinsam mit jemandem, der ihn kennt.',
   ],
-  wenIntro: 'Wir suchen einen Vertriebspartner oder gut vernetzten Branchenkenner mit Kontakten zu:',
-  wen: ['Fischrestaurants', 'gehobener Gastronomie', 'Fischgroßhändlern', 'lokalen Fischhändlern', 'Feinkostgeschäften'],
+  wenIntro: 'Wir suchen einen Vertriebspartner oder gut vernetzten Branchenkenner. Diese Kontakte helfen uns am meisten:',
+  wen: [
+    { icon: 'restaurant', text: 'Fischrestaurants' },
+    { icon: 'gastronomie', text: 'Gehobene Gastronomie' },
+    { icon: 'grosshandel', text: 'Fischgroßhändler' },
+    { icon: 'fisch', text: 'Lokale Fischhändler' },
+    { icon: 'feinkost', text: 'Feinkostgeschäfte' },
+  ] as { icon: IconName; text: string }[],
   mussIntro: 'Das solltest du unbedingt mitbringen:',
   muss: [
     'Bestehende Kontakte in Gastronomie oder Lebensmittelhandel',
     'Erfahrung mit frischer oder gekühlter Ware',
     'Mindestens einen Tag pro Woche Zeit',
   ],
-  ziel: 'Nach einem Jahr arbeiten wir fest mit 20 Restaurants und Händlern in Norddeutschland zusammen. Wir beginnen in Hamburg und Schleswig-Holstein. Bremen und Niedersachsen folgen, sobald die ersten Kunden zufrieden sind.',
-  du: ['Du wählst mit uns die ersten Kunden aus.', 'Du öffnest Türen und hältst den Kontakt.', 'Du sagst uns ehrlich, was der Markt braucht.'],
-  wir: ['Wir schulen dich zwei Tage bei uns im Betrieb.', 'Wir stellen Kostproben und Unterlagen auf Deutsch.', 'Wir kommen zu den ersten Terminen mit.'],
+  ziel: 'Nach einem Jahr arbeiten wir fest mit 20 Restaurants und Händlern in Norddeutschland zusammen. Wir beginnen in Schleswig-Holstein und Hamburg. Die Räume Bremen und Hannover folgen, sobald die ersten Kunden zufrieden sind.',
+  du: [
+    { kurz: 'Kunden auswählen', text: 'Du schlägst 20 Restaurants und Händler vor, die zu uns passen.' },
+    { kurz: 'Türen öffnen', text: 'Du vereinbarst die ersten Termine und stellst uns persönlich vor.' },
+    { kurz: 'Kontakt halten', text: 'Du besuchst unsere Kunden etwa einmal im Monat oder rufst sie an.' },
+    { kurz: 'Aufträge weitergeben', text: 'Du klärst, was gebraucht wird, und schickst es uns. Den Rest machen wir.' },
+    { kurz: 'Ehrlich berichten', text: 'Du sagst uns alle zwei Wochen kurz, was gut läuft und wo es hakt.' },
+  ],
+  wir: [
+    { kurz: 'Einarbeiten', text: 'Wir schulen dich zwei Tage bei uns im Betrieb und zahlen Anreise und Hotel.' },
+    { kurz: 'Ausstatten', text: 'Du bekommst Kostproben, Preisliste und Unterlagen auf Deutsch, kostenlos.' },
+    { kurz: 'Begleiten', text: 'Zu den ersten fünf Terminen kommen wir mit, danach einmal im Quartal.' },
+    { kurz: 'Liefern und abrechnen', text: 'Wir übernehmen Kühltransport, Rechnung und Zahlungseingang.' },
+    { kurz: 'Geradestehen', text: 'Bei Reklamationen melden wir uns am selben Tag beim Kunden und regeln es.' },
+  ],
+  gemeinsam: [
+    { kurz: 'Ziele', text: 'Jedes Quartal legen wir fest, welche Kunden als Nächstes dran sind.' },
+    { kurz: 'Konditionen', text: 'Über besondere Preise oder größere Aktionen entscheiden wir zusammen.' },
+    { kurz: 'Zwischenbilanz', text: 'Nach drei Monaten schauen wir, was wir anders verteilen sollten.' },
+  ],
   bedeutet: [
-    'Direkter Draht zur Geschäftsführung, einen Tag pro Woche fest für dich',
-    'Antwort spätestens am nächsten Werktag',
-    'Gespräche auf Deutsch, Dänisch und Englisch',
-    'Lieferung gekühlt innerhalb von 48 Stunden',
-    'Provision auf jeden Auftrag, auch auf Nachbestellungen',
-    'Ein festes Gebiet, das wir gemeinsam vereinbaren',
-  ],
+    { icon: 'gespraech', text: 'Direkter Draht zur Geschäftsführung, einen Tag pro Woche fest für dich' },
+    { icon: 'uhr', text: 'Antwort spätestens am nächsten Werktag' },
+    { icon: 'sprachen', text: 'Gespräche auf Deutsch, Dänisch und Englisch' },
+    { icon: 'kuehlung', text: 'Lieferung gekühlt innerhalb von 48 Stunden' },
+    { icon: 'provision', text: 'Provision auf jeden Auftrag, auch auf Nachbestellungen' },
+    { icon: 'gebiet', text: 'Ein festes Gebiet, das wir gemeinsam vereinbaren' },
+  ] as { icon: IconName; text: string }[],
   schritte: [
-    { wann: 'Februar', titel: 'Kennenlernen', text: 'Ein Videogespräch, danach besuchst du uns in Jütland.' },
-    { wann: 'März', titel: 'Erste Termine', text: 'Wir gehen zusammen zu fünf Kunden in Hamburg.' },
-    { wann: 'April', titel: 'Start', text: 'Wir beginnen mit einer Probezeit von sechs Monaten.' },
-  ],
+    { icon: 'video', wann: 'Februar', titel: 'Kennenlernen', text: 'Ein Videogespräch, danach besuchst du uns in Jütland.' },
+    { icon: 'team', wann: 'März', titel: 'Erste Termine', text: 'Wir gehen zusammen zu fünf Kunden in Hamburg.' },
+    { icon: 'handschlag', wann: 'April', titel: 'Start', text: 'Wir beginnen mit einer Probezeit von sechs Monaten.' },
+  ] as { icon: IconName; wann: string; titel: string; text: string }[],
   anmerkung:
     'Wir suchen keinen klassischen Verkäufer, sondern einen Partner, der den deutschen Markt mit uns entwickelt. Wenn du Lust auf eine langfristige Zusammenarbeit auf Augenhöhe hast, freuen wir uns auf ein erstes Gespräch.',
   reife: 8,
@@ -52,16 +77,14 @@ export const MUSTER = {
   ],
   region: 'Norddeutschland',
   karte: {
-    start: ['HH', 'SH'],
-    spaeter: ['HB', 'NI'],
-    startText: 'Hamburg und Schleswig-Holstein',
-    spaeterText: 'Bremen und Niedersachsen',
     // Lage auf der Karte in src/lib/deutschlandkarte.ts
-    nadeln: [
-      { name: 'Hannover', x: 127, y: 143, breite: 88, spaeter: true },
-      { name: 'Bremen', x: 98, y: 106, breite: 78, links: true, spaeter: true },
-      { name: 'Hamburg', x: 136, y: 80, breite: 90, hoehe: 30 },
-      { name: 'Kiel', x: 140, y: 38, breite: 50 },
+    laender: [
+      { kuerzel: 'HH', name: 'Hamburg', x: 136, y: 80, breite: 90, hoehe: 30 },
+      { kuerzel: 'SH', name: 'Schleswig-Holstein', x: 122, y: 38, breite: 168 },
+    ],
+    staedte: [
+      { name: 'Hannover', x: 127, y: 143, breite: 88 },
+      { name: 'Bremen', x: 98, y: 106, breite: 78, links: true },
     ],
   },
 }

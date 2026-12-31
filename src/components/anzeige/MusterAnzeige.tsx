@@ -1,4 +1,5 @@
 import { Flagge } from '@/components/ui/Flagge'
+import Icon from '@/components/ui/Icon'
 import DeutschlandKarte from './DeutschlandKarte'
 import { MUSTER as m } from '@/lib/musteranzeige'
 import s from './MusterAnzeige.module.css'
@@ -17,6 +18,10 @@ function Pfeil() {
       <path d="M2 7h18m0 0l-5-5m5 5l-5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
+}
+
+function Aufgaben({ liste }: { liste: { kurz: string; text: string }[] }) {
+  return <ul className={s.aufgaben}>{liste.map(x => <li key={x.kurz}><strong>{x.kurz}:</strong> {x.text}</li>)}</ul>
 }
 
 /**
@@ -44,6 +49,8 @@ export default function MusterAnzeige({ erklaert = false }: { erklaert?: boolean
           </span>
           </span>
         </div>
+        <div className={s.kopfRaster}>
+        <div>
         <Titel className={s.titel}>{m.titel} {nr(1)}</Titel>
         <p className={s.richtung}>
           <Flagge land="dk" hoehe={15} /><Pfeil /><Flagge land="de" hoehe={15} /> {m.richtungLang}
@@ -51,6 +58,10 @@ export default function MusterAnzeige({ erklaert = false }: { erklaert?: boolean
         <div className={s.chips}>
           {m.chips.map(c => <span key={c} className={s.chip}>{c}</span>)}
           <span className={s.chipGold}>aktiv bis {m.aktivBis}</span>
+        </div>
+        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/szenen/lebensmittel-1.svg" alt="Zeichnung: links eine Räucherei, rechts ein Feinkost-Großhandel" className={s.szene} loading="lazy" />
         </div>
       </header>
 
@@ -64,7 +75,7 @@ export default function MusterAnzeige({ erklaert = false }: { erklaert?: boolean
           <section>
             <Abschnitt className={s.abschnitt}>Wen wir suchen {nr(5)}</Abschnitt>
             <p>{m.wenIntro}</p>
-            <ul className={s.punkte}>{m.wen.map(t => <li key={t}>{t}</li>)}</ul>
+            <ul className={s.kacheln}>{m.wen.map(x => <li key={x.text}><span className={s.iconRund}><Icon name={x.icon} /></span>{x.text}</li>)}</ul>
             <p className={s.zwischen}>{m.mussIntro}</p>
             <ul className={s.liste}>{m.muss.map(t => <li key={t}><Haken />{t}</li>)}</ul>
           </section>
@@ -77,20 +88,21 @@ export default function MusterAnzeige({ erklaert = false }: { erklaert?: boolean
           <section>
             <Abschnitt className={s.abschnitt}>Wer was übernimmt</Abschnitt>
             <div className={s.zwei}>
-              <div><Unter className={s.unter}>Du</Unter><ul className={s.liste}>{m.du.map(t => <li key={t}>{t}</li>)}</ul></div>
-              <div><Unter className={s.unter}>Wir</Unter><ul className={s.liste}>{m.wir.map(t => <li key={t}>{t}</li>)}</ul></div>
+              <div><Unter className={s.unter}>Du</Unter><Aufgaben liste={m.du} /></div>
+              <div><Unter className={s.unter}>Wir</Unter><Aufgaben liste={m.wir} /></div>
+              <div className={s.breit}><Unter className={s.unter}>Das entscheiden wir gemeinsam</Unter><Aufgaben liste={m.gemeinsam} /></div>
             </div>
           </section>
 
           <section>
             <Abschnitt className={s.abschnitt}>Eine Zusammenarbeit mit uns bedeutet {nr(6)}</Abschnitt>
-            <ul className={`${s.liste} ${s.listeZwei}`}>{m.bedeutet.map(t => <li key={t}><Haken />{t}</li>)}</ul>
+            <ul className={`${s.liste} ${s.listeZwei}`}>{m.bedeutet.map(x => <li key={x.text}><span className={s.iconGold}><Icon name={x.icon} /></span>{x.text}</li>)}</ul>
           </section>
 
           <section>
             <Abschnitt className={s.abschnitt}>So lernen wir uns kennen</Abschnitt>
             <ol className={s.schritte}>
-              {m.schritte.map(x => <li key={x.wann}><span>{x.wann}</span><Unter className={s.unter}>{x.titel}</Unter><p>{x.text}</p></li>)}
+              {m.schritte.map(x => <li key={x.wann}><div className={s.iconRund}><Icon name={x.icon} /></div><span>{x.wann}</span><Unter className={s.unter}>{x.titel}</Unter><p>{x.text}</p></li>)}
             </ol>
           </section>
 
@@ -119,14 +131,11 @@ export default function MusterAnzeige({ erklaert = false }: { erklaert?: boolean
             <Abschnitt className={s.abschnitt}>Wo gesucht wird {nr(8)}</Abschnitt>
             <p className={s.stark}>{m.region}</p>
             <div className={s.karteRahmen}>
-              <DeutschlandKarte
-                start={m.karte.start} spaeter={m.karte.spaeter} nadeln={m.karte.nadeln}
-                beschreibung={`Deutschlandkarte. Zum Start: ${m.karte.startText}. Danach: ${m.karte.spaeterText}.`}
-              />
+              <DeutschlandKarte laender={m.karte.laender} staedte={m.karte.staedte} />
             </div>
             <dl className={s.legende}>
-              <div><dt><i className={s.farbeStart} />Zum Start</dt><dd>{m.karte.startText}</dd></div>
-              <div><dt><i className={s.farbeSpaeter} />Danach</dt><dd>{m.karte.spaeterText}</dd></div>
+              <div><dt><i className={s.farbeLand} />Ganzes Bundesland</dt><dd>Schleswig-Holstein, Hamburg</dd></div>
+              <div><dt><i className={s.farbeStadt} />Nur Stadt und Umgebung</dt><dd>Bremen, Hannover</dd></div>
             </dl>
           </div>
 
