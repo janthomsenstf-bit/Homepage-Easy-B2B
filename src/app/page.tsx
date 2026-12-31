@@ -10,7 +10,7 @@ import MarktplatzVorschau from '@/components/home/MarktplatzVorschau'
 import Einblenden from '@/components/home/Einblenden'
 import SchrittKopf from '@/components/home/SchrittKopf'
 import SchrittLeiste from '@/components/home/SchrittLeiste'
-import { HOME_FAQ, LAUFBAND, WAS_GEHT } from '@/lib/content'
+import { HOME_FAQ, KOOPERATION_KURZ, LAUFBAND, WAS_GEHT } from '@/lib/content'
 import { NACH_DEM_MATCH, NACH_DEM_MATCH_WARUM } from '@/lib/ideen'
 import styles from './page.module.css'
 import b from '@/components/home/Bereiche.module.css'
@@ -120,11 +120,22 @@ export default function Home() {
           <div className={styles.inner}>
             <Einblenden>
               <SchrittKopf nr={2} von={4} eyebrow="Ideen finden">
-                Ideen für deine nächste Kooperation. <em>Zum Finden und zum Suchen.</em>
+                Was ist eine Kooperation? <em>Und was bringt sie dir?</em>
               </SchrittKopf>
-              <p className={b.einleitung}>
-                Schau dich um: 60 Beispiele aus zehn Branchen, vom Vertrieb über Logistik und Service bis zum gemeinsamen
-                Projekt. Vielleicht ist deine schon dabei.
+            </Einblenden>
+            <ol className={b.koop}>
+              {KOOPERATION_KURZ.map((k, i) => (
+                <Einblenden as="li" key={k.nr} verzoegerung={i * 90}>
+                  <span className={b.koopNr}>{k.nr}</span>
+                  <h3>{k.titel}</h3>
+                  <p>{k.text}</p>
+                </Einblenden>
+              ))}
+            </ol>
+            <Einblenden>
+              <h3 className={b.zwischen}>Ein paar Ideen und Anregungen</h3>
+              <p className={b.zwischenText}>
+                Vertrieb, Logistik, Service oder ein gemeinsames Projekt. Wähl eine Branche und klapp ein Beispiel auf.
               </p>
               <IdeenFinden />
             </Einblenden>
