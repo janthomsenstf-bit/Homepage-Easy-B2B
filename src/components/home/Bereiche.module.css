@@ -251,10 +251,6 @@
 
 .muster {
   margin-top: 36px;
-  display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr);
-  gap: 28px;
-  align-items: start;
 }
 .anzeige {
   background: #FFFFFF;
@@ -309,14 +305,13 @@
 .barometer .barAn { background: var(--color-primary); }
 .geprueft strong { display: inline-flex; align-items: center; gap: 8px; color: var(--color-success); }
 
-.erklaerungen { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.erklaerungen { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
 .erklaerungen li {
   display: flex;
   gap: 14px;
   padding: 14px 4px;
   border-bottom: 1px solid var(--color-border-light);
 }
-.erklaerungen li:last-child { border-bottom: none; }
 .erklaerungen .punkt { margin-top: 2px; }
 .erklaerungen strong { font-size: 15.5px; color: var(--color-primary); }
 .erklaerungen p { margin-top: 3px; font-size: 14.5px; line-height: 1.6; color: var(--color-text-secondary); }
@@ -465,14 +460,14 @@
 
 /* ── Handy und Tablet ── */
 @media (max-width: 1024px) {
-  .ideenPanel, .muster, .matchUnten { grid-template-columns: minmax(0, 1fr); }
+  .ideenPanel, .matchUnten { grid-template-columns: minmax(0, 1fr); }
   .gedanke { position: static; }
   .zeitleiste { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .zeitleiste::before { left: 11px; right: auto; top: 12px; bottom: 12px; width: 2px; height: auto; background: linear-gradient(180deg, var(--color-accent), #D9D0BC); }
   .zeitleiste li { padding: 0 0 24px 44px; }
 }
 @media (max-width: 720px) {
-  .karten, .vergleich, .anzeigeFuss { grid-template-columns: minmax(0, 1fr); }
+  .karten, .vergleich, .anzeigeFuss, .erklaerungen { grid-template-columns: minmax(0, 1fr); }
   .branchen { flex-wrap: nowrap; overflow-x: auto; margin-right: -32px; padding: 2px 32px 8px 0; scrollbar-width: none; }
   .branchen::-webkit-scrollbar { display: none; }
   .branche { flex-shrink: 0; }

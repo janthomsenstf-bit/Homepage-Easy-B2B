@@ -19,22 +19,32 @@ function Pfeil() {
   )
 }
 
-/** Die vollständig ausgefüllte Musteranzeige: dunkler Kopf, Text links, Fakten rechts. */
-export default function MusterAnzeige() {
+/**
+ * Die vollständig ausgefüllte Musteranzeige: dunkler Kopf, Text links, Fakten rechts.
+ * „erklaert“: für die Startseite, mit Nummern zu den Erklärungen (MUSTER_ERKLAERUNGEN) und tieferen Überschriften.
+ */
+export default function MusterAnzeige({ erklaert = false }: { erklaert?: boolean }) {
+  const Titel = erklaert ? 'h3' : 'h1'
+  const Abschnitt = erklaert ? 'h4' : 'h2'
+  const Unter = erklaert ? 'h5' : 'h3'
+  const nr = (n: number) => (erklaert ? <span className={s.nr} aria-label={`Erklärung ${n}`}>{n}</span> : null)
   return (
     <article className={s.karte} aria-label="Musteranzeige, erfunden">
       <header className={s.kopf}>
         <div className={s.kopfZeile}>
           <span className={s.beispiel}>Beispiel · erfunden</span>
+          <span className={s.rechts}>
+          <span className={s.chip}>✓ Von Easy B2B geprüft {nr(2)}</span>
           <span className={s.chip}>
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" strokeWidth="1.8" />
               <path d="M8 11V8a4 4 0 018 0v3" stroke="currentColor" strokeWidth="1.8" />
             </svg>
-            Anonym
+            Anonym {nr(3)}
+          </span>
           </span>
         </div>
-        <h1>{m.titel}</h1>
+        <Titel className={s.titel}>{m.titel} {nr(1)}</Titel>
         <p className={s.richtung}>
           <Flagge land="dk" hoehe={15} /><Pfeil /><Flagge land="de" hoehe={15} /> {m.richtungLang}
         </p>
@@ -47,12 +57,12 @@ export default function MusterAnzeige() {
       <div className={s.inhalt}>
         <div className={s.haupt}>
           <section>
-            <h2>Wer wir sind</h2>
+            <Abschnitt className={s.abschnitt}>Wer wir sind {nr(4)}</Abschnitt>
             {m.werWirSind.map(t => <p key={t}>{t}</p>)}
           </section>
 
           <section>
-            <h2>Wen wir suchen</h2>
+            <Abschnitt className={s.abschnitt}>Wen wir suchen {nr(5)}</Abschnitt>
             <p>{m.wenIntro}</p>
             <ul className={s.punkte}>{m.wen.map(t => <li key={t}>{t}</li>)}</ul>
             <p className={s.zwischen}>{m.mussIntro}</p>
@@ -60,39 +70,39 @@ export default function MusterAnzeige() {
           </section>
 
           <section>
-            <h2>Was wir gemeinsam erreichen wollen</h2>
+            <Abschnitt className={s.abschnitt}>Was wir gemeinsam erreichen wollen</Abschnitt>
             <p>{m.ziel}</p>
           </section>
 
           <section>
-            <h2>Wer was übernimmt</h2>
+            <Abschnitt className={s.abschnitt}>Wer was übernimmt</Abschnitt>
             <div className={s.zwei}>
-              <div><h3>Du</h3><ul className={s.liste}>{m.du.map(t => <li key={t}>{t}</li>)}</ul></div>
-              <div><h3>Wir</h3><ul className={s.liste}>{m.wir.map(t => <li key={t}>{t}</li>)}</ul></div>
+              <div><Unter className={s.unter}>Du</Unter><ul className={s.liste}>{m.du.map(t => <li key={t}>{t}</li>)}</ul></div>
+              <div><Unter className={s.unter}>Wir</Unter><ul className={s.liste}>{m.wir.map(t => <li key={t}>{t}</li>)}</ul></div>
             </div>
           </section>
 
           <section>
-            <h2>Eine Zusammenarbeit mit uns bedeutet</h2>
+            <Abschnitt className={s.abschnitt}>Eine Zusammenarbeit mit uns bedeutet {nr(6)}</Abschnitt>
             <ul className={`${s.liste} ${s.listeZwei}`}>{m.bedeutet.map(t => <li key={t}><Haken />{t}</li>)}</ul>
           </section>
 
           <section>
-            <h2>So lernen wir uns kennen</h2>
+            <Abschnitt className={s.abschnitt}>So lernen wir uns kennen</Abschnitt>
             <ol className={s.schritte}>
-              {m.schritte.map(x => <li key={x.wann}><span>{x.wann}</span><h3>{x.titel}</h3><p>{x.text}</p></li>)}
+              {m.schritte.map(x => <li key={x.wann}><span>{x.wann}</span><Unter className={s.unter}>{x.titel}</Unter><p>{x.text}</p></li>)}
             </ol>
           </section>
 
           <section className={s.anmerkung}>
-            <h2>Persönliche Anmerkung</h2>
+            <Abschnitt className={s.abschnitt}>Persönliche Anmerkung</Abschnitt>
             <p>{m.anmerkung}</p>
           </section>
         </div>
 
         <aside className={s.seite}>
           <div className={s.fakt}>
-            <h2>Selbsteinschätzung</h2>
+            <Abschnitt className={s.abschnitt}>Selbsteinschätzung {nr(7)}</Abschnitt>
             <p className={s.klein}>Eigene Angabe des Unternehmens, keine Bewertung durch Easy B2B.</p>
             <p className={s.wert}><span>{m.reifeLabel}</span><strong>{m.reife}/10</strong></p>
             <div className={s.balken} aria-hidden="true"><div style={{ width: `${m.reife * 10}%` }} /></div>
@@ -106,7 +116,7 @@ export default function MusterAnzeige() {
           </div>
 
           <div className={s.fakt}>
-            <h2>Wo gesucht wird</h2>
+            <Abschnitt className={s.abschnitt}>Wo gesucht wird {nr(8)}</Abschnitt>
             <p className={s.stark}>{m.region}</p>
             <div className={s.karteRahmen}>
               <DeutschlandKarte
@@ -121,7 +131,7 @@ export default function MusterAnzeige() {
           </div>
 
           <div className={s.fakt}>
-            <h2>Laufzeit der Anzeige</h2>
+            <Abschnitt className={s.abschnitt}>Laufzeit der Anzeige</Abschnitt>
             <div className={s.laufzeit}>
               <div><span>Start</span><strong>{m.aktivAb}</strong></div>
               <Pfeil />

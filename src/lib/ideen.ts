@@ -471,13 +471,13 @@ export const IDEEN_BRANCHEN: IdeenBranche[] = [
 // Startseite, Bereich 3: Erklärpunkte an der Musteranzeige.
 export const MUSTER_ERKLAERUNGEN = [
   { nr: 1, stelle: 'Titel', titel: 'Konkret statt allgemein', text: 'Wer, was, wo in einem Satz. „Wir suchen Partner“ findet niemanden, dieser Titel schon.' },
-  { nr: 2, stelle: 'Eckdaten', titel: 'Klarer Rahmen', text: 'Region und Zeitraum auf einen Blick. So merkt die andere Seite sofort, ob es passt, und niemand führt ein Gespräch umsonst.' },
-  { nr: 3, stelle: 'Wen wir suchen', titel: 'Erwartungen offen sagen', text: 'Welche Erfahrung, welche Kontakte, ab wann. Dann meldet sich jemand, der wirklich helfen kann.' },
-  { nr: 4, stelle: 'Was wir mitbringen', titel: 'Auf Augenhöhe', text: 'Ein gutes Gesuch zeigt, was die andere Seite davon hat. Geschäft entsteht, wenn beide gewinnen.' },
-  { nr: 5, stelle: 'Wer dahintersteht', titel: 'Der Mensch hinter dem Unternehmen', text: 'Ein, zwei persönliche Sätze schaffen mehr Vertrauen als jede Firmenbeschreibung.' },
-  { nr: 6, stelle: 'Selbsteinschätzung', titel: 'Ehrlich, wo du stehst', text: 'Auch was noch offen ist, steht drin. Das schützt beide vor falschen Erwartungen.' },
-  { nr: 7, stelle: 'Geprüft', titel: 'Sprach- und Kulturbrücke', text: 'Ein Mensch hat das Gesuch gelesen und nachgefragt. Wir achten darauf, dass es auf der anderen Seite richtig verstanden wird, nicht nur wörtlich.' },
-  { nr: 8, stelle: 'Kein Firmenname', titel: 'Vertrauen zuerst', text: 'Der Name wird erst weitergegeben, wenn beide Seiten Ja sagen.' },
+  { nr: 2, stelle: 'Geprüft', titel: 'Sprach- und Kulturbrücke', text: 'Ein Mensch hat das Gesuch gelesen und nachgefragt. Wir achten darauf, dass es auf der anderen Seite richtig verstanden wird, nicht nur wörtlich.' },
+  { nr: 3, stelle: 'Anonym', titel: 'Vertrauen zuerst', text: 'Der Name wird erst weitergegeben, wenn beide Seiten Ja sagen.' },
+  { nr: 4, stelle: 'Wer wir sind', titel: 'Der Mensch hinter dem Unternehmen', text: 'Ein, zwei persönliche Sätze schaffen mehr Vertrauen als jede Firmenbeschreibung.' },
+  { nr: 5, stelle: 'Wen wir suchen', titel: 'Erwartungen offen sagen', text: 'Welche Erfahrung, welche Kontakte, ab wann. Dann meldet sich jemand, der wirklich helfen kann.' },
+  { nr: 6, stelle: 'Eine Zusammenarbeit mit uns bedeutet', titel: 'Auf Augenhöhe', text: 'Ein gutes Gesuch zeigt, was die andere Seite davon hat. Geschäft entsteht, wenn beide gewinnen.' },
+  { nr: 7, stelle: 'Selbsteinschätzung', titel: 'Ehrlich, wo du stehst', text: 'Auch was noch offen ist, steht drin. Das schützt beide vor falschen Erwartungen.' },
+  { nr: 8, stelle: 'Wo gesucht wird', titel: 'Klarer Rahmen', text: 'Region und Laufzeit auf einen Blick. So merkt die andere Seite sofort, ob es passt, und niemand führt ein Gespräch umsonst.' },
 ] as const
 
 // Startseite, Bereich 3: Ablauf mit „Warum“.

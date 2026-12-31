@@ -1340,40 +1340,11 @@ export const PITCH_AND_MEET = {
 // Fünf Stufen der Selbsteinschätzung (Leitlinie 02)
 export const REIFE_STUFEN = ['Erste Idee', 'Wir schauen uns um', 'Wir planen', 'Gut vorbereitet', 'Startklar']
 
-// Fiktive Musteranzeige. Keine echten Unternehmensdaten verwenden.
-export const MUSTERANZEIGE = {
-  richtung: '🇩🇰 → 🇩🇪',
-  titel: 'Dänischer Gin sucht eine Handelsvertretung für die Hamburger Gastronomie',
-  eckdaten: [
-    { label: 'Gesucht', wert: 'Handelsvertretung' },
-    { label: 'Region', wert: 'Hamburg' },
-    { label: 'Zeitrahmen', wert: 'Tastings ab Februar, Start März 2027' },
-  ],
-  abschnitte: [
-    {
-      titel: 'Wen wir suchen',
-      text: 'Jemanden mit Kontakten zu Bars und Restaurants in Hamburg und Erfahrung mit Spirituosen. Erste Tastings im Februar, Vertriebsstart im März 2027.',
-    },
-    {
-      titel: 'Was wir mitbringen',
-      text: 'Probeflaschen, deutsche Preislisten, Gebietsschutz und monatliche Besuche.',
-    },
-    {
-      titel: 'Wer dahintersteht',
-      text: 'Wir sind drei Freunde von der dänischen Westküste und brennen seit fünf Jahren Gin.',
-    },
-  ],
-  reife: 'Gut vorbereitet',
-  reifeBegruendung: 'Rezeptur und Lieferweg stehen. Die Lagerung in Deutschland klären wir noch.',
-  pruefung:
-    'Gesuch vor der Veröffentlichung gelesen und nachgefragt. Unternehmen per E-Mail, Telefon und im persönlichen Gespräch erreicht.',
-}
-
 // „Was darf ich? Was geht nicht?“ (Leitlinie 01)
 export const WAS_GEHT = {
-  werbung: 'Wir bieten tolle Getränke an.',
+  werbung: 'Wir bieten tollen Fisch an.',
   konkret:
-    'Wir suchen ab März eine Handelsvertretung mit Kontakten zu Hamburger Bars und bieten Tastings und Gebietsschutz.',
+    'Wir suchen ab April einen Vertriebspartner mit Kontakten zu Hamburger Fischrestaurants. Wir schulen ihn, kommen zu den ersten Terminen mit und vereinbaren ein festes Gebiet.',
   hinweis:
     'Bei „Wir suchen Pilotkunden“ fragen wir nach: Wie viele? Was sollen sie tun? Was haben sie davon?',
   fragen: [
