@@ -62,7 +62,6 @@ export async function POST(request: NextRequest) {
       mailInteresseBestaetigung({
         interessentName: ansprechpartner,
         interessentEmail: email,
-        anfrageFirma: anfrage.firmenname,
         anfrageAnzeigenId: anfrage.anzeigenId,
       }),
     ]).catch(err => console.error("[Email] Fehler:", err));

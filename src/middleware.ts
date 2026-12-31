@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { ZUGANG_COOKIE, zugangsWert } from "@/lib/zugang";
 
 // Seiten, die auch ohne Passwort erreichbar bleiben (Pflichtangaben und Links aus E-Mails).
-const OFFEN = ["/bald", "/impressum", "/datenschutz", "/konto-bestaetigen", "/passwort-neu"];
+const OFFEN = ["/bald", "/impressum", "/datenschutz", "/konto-bestaetigen", "/passwort-neu", "/netzwerk-anfrage"];
 
 export async function middleware(request: NextRequest) {
   const pfad = request.nextUrl.pathname;

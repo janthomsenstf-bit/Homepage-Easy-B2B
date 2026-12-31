@@ -76,6 +76,12 @@ export default function Datenschutz() {
           Kontaktdaten geben wir erst weiter, wenn beide Seiten zugestimmt haben, und nur im geschützten Bereich der
           Beteiligten.
         </li>
+        <li>
+          Als Netzwerkmitglied speichern wir zusätzlich Länder, Region, Branchen, gewünschte Partnerschaften, Sprachen und
+          deine Beschreibung. Damit gleichen wir neue Gesuche nach festen Regeln ab. Ob wir dich zu einem Gesuch
+          anschreiben, entscheidet ein Mensch. Grundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Du kannst sie
+          jederzeit widerrufen, indem du die Mitgliedschaft in deinem Bereich beendest oder uns schreibst.
+        </li>
       </ul>
       <p>
         Rechtsgrundlage ist die Nutzung der Plattform nach Art. 6 Abs. 1 lit. b DSGVO, für die Weitergabe deiner

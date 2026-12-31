@@ -44,6 +44,12 @@ export default async function DashboardLayout({
               👥 Interessenten
             </Link>
             <Link
+              href="/dashboard/netzwerk"
+              className="block px-4 py-2 rounded-lg hover:bg-blue-50 text-gray-700 hover:text-blue-600"
+            >
+              🤝 Netzwerkmitglieder
+            </Link>
+            <Link
               href="/dashboard/fragebögen"
               className="block px-4 py-2 rounded-lg hover:bg-blue-50 text-gray-700 hover:text-blue-600"
             >

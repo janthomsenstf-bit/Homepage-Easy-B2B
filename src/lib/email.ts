@@ -2,6 +2,7 @@
 // Fehlschläge werden geloggt aber nicht weitergegeben — App läuft auch ohne E-Mail.
 
 import { Resend } from 'resend';
+import { basisUrl } from '@/lib/tokens';
 
 const resend = process.env.RESEND_API_KEY
   ? new Resend(process.env.RESEND_API_KEY)
@@ -72,7 +73,7 @@ export async function mailNeueAnfrage(anfrage: {
           <strong>Nächster Schritt:</strong> Anfrage prüfen, ggf. freigeben und im Dashboard veröffentlichen.
         </div>
         <div style="margin-top:16px">
-          <a href="https://easyb2b-dashboard.vercel.app/dashboard/anfragen" style="display:inline-block;padding:10px 20px;background:#003366;color:white;text-decoration:none;border-radius:6px;font-size:13px;font-weight:bold">→ Im Dashboard prüfen</a>
+          <a href="${basisUrl()}/dashboard/anfragen" style="display:inline-block;padding:10px 20px;background:#003366;color:white;text-decoration:none;border-radius:6px;font-size:13px;font-weight:bold">→ Im Dashboard prüfen</a>
         </div>
       </div>
       <div style="padding:12px 24px;font-size:11px;color:#999;text-align:center">Easy-B2B · Deutsch-Dänisches Matchmaking-Netzwerk</div>
@@ -162,7 +163,7 @@ export async function mailNeuesInteresse(data: {
           </div>
         </div>
         <div style="margin-top:20px">
-          <a href="https://easyb2b-dashboard.vercel.app/dashboard/interessenten" style="display:inline-block;padding:10px 20px;background:#003366;color:white;text-decoration:none;border-radius:6px;font-size:13px;font-weight:bold">→ Im Dashboard prüfen</a>
+          <a href="${basisUrl()}/dashboard/interessenten" style="display:inline-block;padding:10px 20px;background:#003366;color:white;text-decoration:none;border-radius:6px;font-size:13px;font-weight:bold">→ Im Dashboard prüfen</a>
         </div>
       </div>
       <div style="padding:12px 24px;font-size:11px;color:#999;text-align:center">Easy-B2B · Deutsch-Dänisches Matchmaking-Netzwerk</div>
@@ -176,9 +177,9 @@ export async function mailNeuesInteresse(data: {
 export async function mailInteresseBestaetigung(data: {
   interessentName: string;
   interessentEmail: string;
-  anfrageFirma: string;
   anfrageAnzeigenId: string;
 }) {
+  // Gesuche sind anonym: Der Name des suchenden Unternehmens gehört nicht in diese Mail.
   const html = `
     <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;color:#333">
       <div style="background:#003366;padding:20px 24px;border-radius:8px 8px 0 0">
@@ -187,7 +188,7 @@ export async function mailInteresseBestaetigung(data: {
       </div>
       <div style="background:white;padding:24px;border:1px solid #e0e0e0;border-top:none">
         <p style="font-size:15px">Hallo ${data.interessentName},</p>
-        <p style="line-height:1.6">vielen Dank für Ihr Interesse an der Anfrage von <strong>${data.anfrageFirma}</strong> (${data.anfrageAnzeigenId}) auf Easy-B2B.</p>
+        <p style="line-height:1.6">vielen Dank für Ihr Interesse an der Anfrage <strong>${data.anfrageAnzeigenId}</strong> auf Easy-B2B.</p>
         <div style="margin:20px 0;padding:16px;background:#e8f5e9;border-radius:8px;font-size:13px;color:#2e7d32">
           <strong>Wie geht es weiter?</strong><br><br>
           1. 🔍 Wir prüfen Ihr Unternehmensprofil (2–3 Werktage)<br>
@@ -378,4 +379,50 @@ export async function mailAnzeigeEingereicht(data: {
     </div>`;
 
   return sende(data.email, `Easy-B2B: Anzeige ${data.anzeigenId} eingereicht`, html, 'anzeige_eingereicht');
+}
+
+// ─── 10. Netzwerkmitglieder ─────────────────────────────────────
+
+function rahmen(titel: string, inhalt: string) {
+  return `
+    <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;color:#13233F">
+      <div style="background:#13233F;padding:20px 24px;border-radius:8px 8px 0 0">
+        <h1 style="color:white;margin:0;font-size:20px">${titel}</h1>
+      </div>
+      <div style="background:white;padding:24px;border:1px solid #E7E2D6;border-top:none;font-size:15px;line-height:1.6">${inhalt}</div>
+      <div style="padding:12px 24px;font-size:12px;color:#5C6677;text-align:center">Easy B2B · Kooperationen zwischen Deutschland und Dänemark</div>
+    </div>`;
+}
+
+const knopf = (link: string, text: string) =>
+  `<p style="text-align:center;margin:28px 0"><a href="${link}" style="display:inline-block;background:#9A6B1E;color:white;text-decoration:none;padding:13px 28px;border-radius:6px;font-weight:bold">${text}</a></p>`;
+
+/** Anonymes Gesuch an ein passendes Netzwerkmitglied. Enthält nie den Namen des suchenden Unternehmens. */
+export async function mailNetzwerkanfrage(data: {
+  email: string;
+  ansprechpartner: string;
+  anzeigenId: string;
+  ziel: string;
+  beschreibung: string;
+  antwortLink: string;
+}) {
+  const html = rahmen('Ein Gesuch, das zu dir passen könnte', `
+    <p>Hallo ${escapeHtml(data.ansprechpartner)},</p>
+    <p>ein Unternehmen sucht über Easy B2B einen Kooperationspartner. Wir haben dabei an dich gedacht.</p>
+    <div style="margin:20px 0;padding:16px;background:#F6F3EC;border-left:3px solid #9A6B1E">
+      <strong>${escapeHtml(data.ziel)}</strong>
+      <p style="margin:8px 0 0;white-space:pre-line">${escapeHtml(data.beschreibung)}</p>
+    </div>
+    ${knopf(data.antwortLink, 'Gesuch ansehen und antworten')}
+    <p>Das Gesuch ist anonym. Kontaktdaten geben wir erst weiter, wenn beide Seiten zustimmen.</p>
+    <p style="font-size:13px;color:#5C6677">Du bekommst diese E-Mail, weil du als Netzwerkmitglied zugestimmt hast. Du möchtest das nicht mehr? Dann beende die Mitgliedschaft in <a href="${basisUrl()}/mein-bereich/netzwerk" style="color:#13233F">deinem Bereich</a> oder schreib an ${OPERATOR}.</p>`);
+  return sende(data.email, `Easy B2B: Passt dieses Gesuch zu dir? (${data.anzeigenId})`, html, 'netzwerkanfrage');
+}
+
+/** Hinweis an den Betreiber: Ein neues Mitglied wartet auf Freigabe. */
+export async function mailNeuesMitglied(data: { firmenname: string; ansprechpartner: string }) {
+  const html = rahmen('Neues Netzwerkmitglied', `
+    <p><strong>${escapeHtml(data.firmenname)}</strong> (${escapeHtml(data.ansprechpartner)}) möchte Netzwerkmitglied werden und wartet auf deine Freigabe.</p>
+    ${knopf(`${basisUrl()}/dashboard/netzwerk`, 'Profil ansehen')}`);
+  return sende(OPERATOR, `Neues Netzwerkmitglied: ${data.firmenname}`, html, 'neues_mitglied');
 }
