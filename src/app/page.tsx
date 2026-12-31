@@ -101,10 +101,14 @@ export default function Home() {
         </section>
 
         {/* Laufband */}
-        <div className={styles.ticker} aria-label={LAUFBAND.join(' · ')}>
+        <div className={styles.ticker} aria-label={'Beispiele: ' + LAUFBAND.map((t) => `${t.art}: ${t.text}`).join(' · ')}>
+          <span className={styles.tickerLabel} aria-hidden="true">Beispiele</span>
           <div className={styles.tickerTrack} aria-hidden="true">
             {[...LAUFBAND, ...LAUFBAND].map((t, i) => (
-              <span key={i}>● {t}</span>
+              <span key={i} className={styles.tickerItem}>
+                <b className={styles.tickerArt}>{t.art}</b>
+                {t.text}
+              </span>
             ))}
           </div>
         </div>

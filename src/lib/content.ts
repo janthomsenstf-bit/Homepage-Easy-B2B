@@ -1448,13 +1448,18 @@ export const BEISPIEL_GESUCHE = [
   { richtung: 'DK→DE', titel: 'Pilotkunden Kita-Möbel', ort: 'Schleswig-Holstein · sofort' },
 ]
 
-export const LAUFBAND = [
-  'Persönlich geprüft',
-  'Anonym veröffentlicht',
-  'Deutsch & Dansk',
-  'Kontakt erst bei beidseitigem Ja',
-  'Erster Anruf in drei Tagen',
-  'Keine Sponsoren',
+// Laufband auf der Startseite: Schlagwörter aus den (fiktiven) Beispielen im Bereich „Ideen finden“.
+export const LAUFBAND: { art: string; text: string }[] = [
+  { art: 'Vertriebspartner', text: 'Gin-Brennerei sucht Partner für Bars und Restaurants' },
+  { art: 'Logistikpartner', text: 'Onlinehändler sucht Lager und Versand' },
+  { art: 'Servicepartner', text: 'Wärmepumpen-Hersteller sucht Fachbetriebe für Einbau' },
+  { art: 'Kooperation', text: 'Käserei und Winzer planen gemeinsame Abende' },
+  { art: 'Vertriebspartner', text: 'IT-Sicherheitsfirma sucht IT-Dienstleister' },
+  { art: 'Logistikpartner', text: 'Lebensmittelhersteller sucht Kühltransporte' },
+  { art: 'Servicepartner', text: 'Schweißtechnik-Hersteller sucht Servicetechniker' },
+  { art: 'Kooperation', text: 'Ingenieurbüros für gemeinsame Ausschreibungen' },
+  { art: 'Pilotpartner', text: 'Robotik-Firma sucht Pilotbetriebe' },
+  { art: 'Handelsvertretung', text: 'Hersteller von Spannsystemen sucht Vertretung' },
 ]
 
 // Startseite, Schritt 1: Für welche Situationen das Netzwerk gedacht ist.
