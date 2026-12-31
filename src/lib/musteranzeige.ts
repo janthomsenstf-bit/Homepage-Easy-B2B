@@ -16,6 +16,11 @@ export const MUSTER = {
     'Wir sind ein Familienbetrieb aus Jütland und verarbeiten seit über 20 Jahren Fisch und Meeresfrüchte. In Dänemark arbeiten wir eng mit Restaurants, Feinkostläden und Großhändlern zusammen.',
     'In Deutschland stehen wir am Anfang. Diesen Markt möchten wir nicht allein erschließen, sondern gemeinsam mit jemandem, der ihn kennt.',
   ],
+  produkte: [
+    { bild: '/produkte/raeucherlachs.svg', alt: 'Zeichnung: geschnittener Räucherlachs auf einem Holzbrett', titel: 'Räucherlachs', text: 'Kalt geräuchert über Buche, von Hand geschnitten.' },
+    { bild: '/produkte/makrele.svg', alt: 'Zeichnung: zwei goldbraun geräucherte Makrelen auf Schiefer', titel: 'Makrele', text: 'Morgens im Ofen, mittags noch lauwarm. Unser Liebling.' },
+    { bild: '/produkte/hering.svg', alt: 'Zeichnung: eingelegter Hering im Glas, daneben Roggenbrot', titel: 'Hering im Glas', text: 'Nach dem Rezept der Großmutter, am besten auf Roggenbrot.' },
+  ],
   wenIntro: 'Wir suchen einen Vertriebspartner oder gut vernetzten Branchenkenner. Diese Kontakte helfen uns am meisten:',
   wen: [
     { icon: 'restaurant', text: 'Fischrestaurants' },

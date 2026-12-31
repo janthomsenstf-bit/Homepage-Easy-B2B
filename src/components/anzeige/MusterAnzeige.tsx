@@ -73,6 +73,19 @@ export default function MusterAnzeige({ erklaert = false }: { erklaert?: boolean
           </section>
 
           <section>
+            <Abschnitt className={s.abschnitt}>Was bei uns aus dem Ofen und ins Glas kommt</Abschnitt>
+            <ul className={s.produkte}>
+              {m.produkte.map(x => (
+                <li key={x.titel}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={x.bild} alt={x.alt} width={400} height={300} loading="lazy" />
+                  <div><Unter className={s.unter}>{x.titel}</Unter><p>{x.text}</p></div>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section>
             <Abschnitt className={s.abschnitt}>Wen wir suchen {nr(5)}</Abschnitt>
             <p>{m.wenIntro}</p>
             <ul className={s.kacheln}>{m.wen.map(x => <li key={x.text}><span className={s.iconRund}><Icon name={x.icon} /></span>{x.text}</li>)}</ul>
