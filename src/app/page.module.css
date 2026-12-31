@@ -478,3 +478,5 @@
 .situationen span { font-size: 15px; color: var(--color-text-secondary); line-height: 1.55; }
 .weiter { margin-top: 32px; font-size: 16px; color: var(--color-text-secondary); }
 .zwischen { margin-top: 64px; font-family: var(--font-serif); font-weight: 500; font-size: 24px; color: var(--color-primary); }
+
+.heroBetont { font-weight: 700; color: var(--color-primary); }

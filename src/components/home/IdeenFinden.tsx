@@ -3,13 +3,17 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { ALLE_BEISPIELE, IDEEN_BRANCHEN } from '@/lib/ideen'
+import { KEINE_KOOPERATION } from '@/lib/content'
 import BeispielKachel from './BeispielKachel'
 import styles from './Bereiche.module.css'
 import k from './BeispielKachel.module.css'
 
 /** Startseite, Bereich 2: Branchen-Menü mit Beispielgesuchen zum Stöbern. */
+const NICHT_KEY = 'nicht'
+
 export default function IdeenFinden() {
   const [aktiv, setAktiv] = useState(IDEEN_BRANCHEN[0].key)
+  const nicht = aktiv === NICHT_KEY
   const branche = IDEEN_BRANCHEN.find(b => b.key === aktiv) ?? IDEEN_BRANCHEN[0]
 
   return (
@@ -30,8 +34,41 @@ export default function IdeenFinden() {
             {b.label}
           </button>
         ))}
+        <button
+          type="button"
+          role="tab"
+          id={`branche-${NICHT_KEY}`}
+          aria-selected={nicht}
+          aria-controls="ideen-karten"
+          className={`${styles.branche} ${styles.brancheNicht} ${nicht ? styles.brancheAktiv : ''}`}
+          onClick={() => setAktiv(NICHT_KEY)}
+        >
+          <span aria-hidden="true">🚫</span>
+          Was wir nicht machen
+        </button>
       </div>
 
+      {nicht ? (
+        <div id="ideen-karten" role="tabpanel" aria-labelledby={`branche-${NICHT_KEY}`} className={styles.ideenPanel}>
+          <div className={styles.nicht}>
+            <div className={styles.nichtKopf}>
+              <span className={styles.nichtLabel}>Kooperation statt Verkauf</span>
+              <p>
+                Hier wird nichts direkt verkauft, weder Produkte noch Leistungen. Gesuche, die eigentlich ein Angebot sind,
+                nehmen wir nicht auf. Ein paar Beispiele, und wie es stattdessen passen würde:
+              </p>
+            </div>
+            <ul>
+              {KEINE_KOOPERATION.map(x => (
+                <li key={x.nein}>
+                  <span className={styles.nichtNein}>✕ {x.nein}</span>
+                  <span className={styles.nichtJa}>✓ Passt: {x.sondern}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ) : (
       <div
         id="ideen-karten"
         role="tabpanel"
@@ -52,6 +89,7 @@ export default function IdeenFinden() {
           <p>{branche.gedanke}</p>
         </aside>
       </div>
+      )}
 
       <div className={styles.ideenFuss}>
         <p>

@@ -1472,10 +1472,10 @@ export const SITUATIONEN = [
   { titel: 'Du willst erst mal verstehen, wie es drüben läuft', text: 'ein offenes Gespräch mit jemandem, der den Markt kennt.' },
 ]
 
-// Startseite, Schritt 2: Was wir unter Kooperation verstehen.
-export const KOOPERATION_KURZ = [
-  { nr: '01', titel: 'Was wir unter Kooperation verstehen', text: 'Zwei Unternehmen arbeiten zusammen, weil beide etwas davon haben. Der eine bringt ein Produkt oder Können mit, der andere Kunden, Kontakte oder Wissen vor Ort. Es geht nicht ums Verkaufen, sondern um gemeinsames Geschäft.' },
-  { nr: '02', titel: 'Was wir hier machen', text: 'Wir bringen Unternehmen aus Deutschland und Dänemark zusammen, die zueinander passen. Wir lesen jedes Gesuch, fragen nach und stellen erst vor, wenn beide Seiten Ja sagen.' },
-  { nr: '03', titel: 'Warum das sinnvoll ist', text: 'Im Nachbarland fehlt selten der Markt, meist fehlt der Kontakt, der die Tür öffnet. Ein Partner vor Ort kennt Kunden, Sprache und Gepflogenheiten. Das erspart dir viele Umwege.' },
-  { nr: '04', titel: 'Was du davon hast', text: 'Neue Kunden ohne eigene Niederlassung. Service und Lieferung vor Ort. Projekte, die einer allein nicht stemmen würde. Und ein Gegenüber, dem dein Erfolg genauso wichtig ist.' },
+// Startseite, Schritt 2: Was wir ausdrücklich nicht machen (Verkauf statt Kooperation).
+export const KEINE_KOOPERATION = [
+  { nein: 'Eine Werbeagentur sucht neue Kunden.', sondern: 'Eine Agentur sucht eine Partneragentur drüben, um gemeinsame Kunden zu betreuen.' },
+  { nein: 'Ein Hersteller bietet seine Ware zum Sonderpreis an.', sondern: 'Ein Hersteller sucht einen Händler, der die Marke drüben mit aufbaut.' },
+  { nein: 'Ein Berater bietet seine Leistungen zum Stundensatz an.', sondern: 'Ein Berater sucht ein Büro drüben für gemeinsame Mandanten.' },
+  { nein: 'Ein Softwareanbieter will Lizenzen an Endkunden verkaufen.', sondern: 'Ein Softwareanbieter sucht ein Systemhaus, das die Einführung vor Ort übernimmt.' },
 ]
