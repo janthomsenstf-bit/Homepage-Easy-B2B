@@ -120,11 +120,11 @@ export default function Home() {
           <div className={styles.inner}>
             <Einblenden>
               <SchrittKopf nr={2} von={4} eyebrow="Ideen finden">
-                Wen brauchst du drüben? <em>60 Beispiele aus zehn Branchen.</em>
+                Ideen für deine nächste Kooperation. <em>Zum Finden und zum Suchen.</em>
               </SchrittKopf>
               <p className={b.einleitung}>
-                Vertriebspartner, Logistik, Service oder ein gemeinsames Projekt. Wähl deine Branche und sieh, wen andere
-                suchen.
+                Schau dich um: 60 Beispiele aus zehn Branchen, vom Vertrieb über Logistik und Service bis zum gemeinsamen
+                Projekt. Vielleicht ist deine schon dabei.
               </p>
               <IdeenFinden />
             </Einblenden>
