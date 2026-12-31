@@ -13,18 +13,22 @@ type Props = {
   zusatz?: string
 }
 
-/** „Mit KI prüfen“ für eine einzelne Antwort. */
+/** KI-Hilfe für eine einzelne Frage: Starthilfe bei leerem Feld, sonst Prüfung mit Vorschlag. */
 export default function KiFrage({ antwort, pruefen, onUebernehmen, zusatz }: Props) {
   const [laeuft, setLaeuft] = useState(false)
   const [fehler, setFehler] = useState('')
   const [ergebnis, setErgebnis] = useState<KiFrageErgebnis | null>(null)
+  /** Bei leerem Feld gab es nichts zu bewerten, dann ist es eine Starthilfe. */
+  const [warLeer, setWarLeer] = useState(false)
   const [vorher, setVorher] = useState<string | null>(null)
 
   async function starten() {
     setLaeuft(true)
     setFehler('')
+    const leer = !antwort.trim()
     try {
       setErgebnis(await pruefen())
+      setWarLeer(leer)
       setVorher(null)
     } catch (e) {
       setFehler(e instanceof Error ? e.message : 'Die KI-Prüfung hat gerade nicht geklappt.')
@@ -35,9 +39,9 @@ export default function KiFrage({ antwort, pruefen, onUebernehmen, zusatz }: Pro
 
   return (
     <div className={styles.frageKi}>
-      <button type="button" className={styles.frageKnopf} onClick={starten} disabled={laeuft || !antwort.trim()}>
+      <button type="button" className={styles.frageKnopf} onClick={starten} disabled={laeuft}>
         <span className={styles.kiMarke}>KI</span>
-        {laeuft ? 'KI prüft …' : ergebnis ? 'Antwort erneut prüfen' : 'Antwort mit KI prüfen'}
+        {laeuft ? 'Denkt nach …' : !antwort.trim() ? 'Hilf mir bei der Antwort' : 'Antwort verbessern'}
       </button>
 
       <div aria-live="polite">
@@ -46,9 +50,11 @@ export default function KiFrage({ antwort, pruefen, onUebernehmen, zusatz }: Pro
           <div className={styles.frageErgebnis}>
             <p className={styles.kennzeichnung}>KI-Vorschlag, bitte selbst prüfen{zusatz ? ` · ${zusatz}` : ''}</p>
             <p className={styles.frageText}>
-              <span className={`${styles.marke} ${styles[ergebnis.bewertung]}`}>
-                {ergebnis.bewertung === 'klar' ? 'Klar' : 'Noch vage'}
-              </span>{' '}
+              {!warLeer && (
+                <><span className={`${styles.marke} ${styles[ergebnis.bewertung]}`}>
+                  {ergebnis.bewertung === 'klar' ? 'Klar' : 'Noch vage'}
+                </span>{' '}</>
+              )}
               {ergebnis.hinweis}
             </p>
             {ergebnis.vorschlag && (
@@ -62,7 +68,7 @@ export default function KiFrage({ antwort, pruefen, onUebernehmen, zusatz }: Pro
                 ) : (
                   <button type="button" className={styles.uebernehmen}
                     onClick={() => { onUebernehmen(vorher); setVorher(null) }}>
-                    Übernommen ✓ Meinen Text zurückholen
+                    Übernommen ✓ Rückgängig machen
                   </button>
                 )}
                 {ergebnis.vorschlag.includes('[') && (

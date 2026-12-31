@@ -7,20 +7,18 @@ type WahlProps = { wert: string; onWahl: (key: string) => void; deaktiviert?: bo
 
 export function KategorieWahl({ wert, onWahl, deaktiviert }: WahlProps) {
   return (
-    <fieldset className={styles.wahl} disabled={deaktiviert}>
-      <legend className={styles.versteckt}>Kategorie wählen</legend>
+    <div className={styles.wahl} role="group" aria-label="Kategorie wählen">
       {KATEGORIEN.map(k => (
-        <label key={k.key} className={`${styles.karte} ${wert === k.key ? styles.karteAn : ''}`}>
-          <input
-            type="radio" name="kategorie" value={k.key} checked={wert === k.key}
-            onChange={() => onWahl(k.key)} className={styles.radio}
-          />
+        <button
+          key={k.key} type="button" disabled={deaktiviert} aria-pressed={wert === k.key} onClick={() => onWahl(k.key)}
+          className={`${styles.karte} ${wert === k.key ? styles.karteAn : ''}`}
+        >
           <strong>{k.titel}</strong>
           <span className={styles.zweck}>{k.zweck}</span>
           <span className={styles.beispiel}>{k.beispiel}</span>
-        </label>
+        </button>
       ))}
-    </fieldset>
+    </div>
   )
 }
 

@@ -4,7 +4,8 @@ import type { ReactNode } from 'react'
 import KiFrage from '@/components/gesuch/KiFrage'
 import type { KiFrageErgebnis } from '@/lib/kiPruefungTypen'
 import { FELD_FRAGEN, GEMEINSAM_SUCHEND, bedingungenAus, findeKategorie, type Frage } from '@/lib/kategorien'
-import FragenListe, { type FragenPunkt } from './FragenListe'
+import type { FragenPunkt } from './FragenListe'
+import type { Schritt } from './FragenSchritte'
 import { Bedingungen, FrageFeld } from './GesuchFragen'
 import styles from './Fragen.module.css'
 
@@ -21,8 +22,6 @@ type Props = {
   werte: Werte
   onFeld: (feld: 'ziel' | 'beschreibung' | 'mustHaves' | 'niceToHaves', wert: string) => void
   onAntwort: (key: string, wert: string) => void
-  offen: string | null | undefined
-  setOffen: (key: string | null) => void
   deaktiviert?: boolean
   /** Zusatz unter „Welche Zusammenarbeit“, nur bei älteren Gesuchen. */
   zusatz?: ReactNode
@@ -31,8 +30,8 @@ type Props = {
   kiZusatz?: string
 }
 
-/** Alle Fragen an den Suchenden. Reihenfolge und Anzahl passen zu gesuchStand() in lib/kategorien. */
-export default function GesuchFragenListe({ werte, onFeld, onAntwort, offen, setOffen, deaktiviert, zusatz, kiPruefen, kiZusatz }: Props) {
+/** Alle Fragen an den Suchenden mit ihren Eingabefeldern. Reihenfolge und Anzahl passen zu gesuchStand() in lib/kategorien. */
+export function gesuchPunkte({ werte, onFeld, onAntwort, deaktiviert, zusatz, kiPruefen, kiZusatz }: Props): FragenPunkt[] {
   const kategorie = findeKategorie(werte.kategorie)
 
   const ki = (key: string, antwort: string, uebernehmen: (text: string) => void) =>
@@ -54,7 +53,7 @@ export default function GesuchFragenListe({ werte, onFeld, onAntwort, offen, set
   }
 
   const bedingungen = bedingungenAus(werte.mustHaves)
-  const punkte: FragenPunkt[] = [
+  return [
     {
       key: 'ziel', titel: FELD_FRAGEN.ziel.label, gruppe: 'Eure Zusammenarbeit',
       beantwortet: Boolean(werte.ziel.trim()), auszug: werte.ziel.trim(),
@@ -97,13 +96,16 @@ export default function GesuchFragenListe({ werte, onFeld, onAntwort, offen, set
         <>
           <Bedingungen wert={werte.mustHaves} onChange={w => onFeld('mustHaves', w)} deaktiviert={deaktiviert} />
           {ki('mustHaves', bedingungen.join('\n'), t => onFeld('mustHaves', t))}
-          <div className={styles.feld} style={{ marginTop: 22 }}>
-            <label htmlFor="niceToHaves">Was wäre außerdem schön? (freiwillig)</label>
-            <textarea
-              id="niceToHaves" rows={2} value={werte.niceToHaves} disabled={deaktiviert}
-              onChange={e => onFeld('niceToHaves', e.target.value)} placeholder="Wünschenswert, aber kein Muss"
-            />
-          </div>
+          <details className={styles.mehr}>
+            <summary>Was wäre außerdem schön? (freiwillig){werte.niceToHaves.trim() && ' ✓'}</summary>
+            <div className={styles.feld}>
+              <textarea
+                id="niceToHaves" rows={2} value={werte.niceToHaves} disabled={deaktiviert}
+                onChange={e => onFeld('niceToHaves', e.target.value)}
+                aria-label="Was wäre außerdem schön?" placeholder="Wünschenswert, aber kein Muss"
+              />
+            </div>
+          </details>
         </>
       ),
     },
@@ -114,6 +116,13 @@ export default function GesuchFragenListe({ werte, onFeld, onAntwort, offen, set
         : undefined)),
     ] : []),
   ]
+}
 
-  return <FragenListe punkte={punkte} offen={offen} setOffen={setOffen} />
+/** Macht aus jeder Frage eine eigene Seite. */
+export function alsSchritte(punkte: FragenPunkt[]): Schritt[] {
+  let gruppe = ''
+  return punkte.map(p => {
+    gruppe = p.gruppe ?? gruppe
+    return { key: p.key, titel: p.titel, frage: { beantwortet: p.beantwortet, gruppe }, inhalt: p.inhalt }
+  })
 }

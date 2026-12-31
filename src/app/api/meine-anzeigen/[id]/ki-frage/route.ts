@@ -10,7 +10,7 @@ export const maxDuration = 60
 const text = (v: unknown) => (typeof v === 'string' ? v : '')
 
 /**
- * POST — prüft eine einzelne Antwort mit KI. Speichert am Gesuch nur den Zähler,
+ * POST — prüft eine einzelne Antwort mit KI oder hilft bei einer leeren mit einem Anfang. Speichert am Gesuch nur den Zähler,
  * übernehmen muss das Unternehmen selbst.
  */
 export async function POST(request: NextRequest, { params }: { params: { id: string } }) {
@@ -31,8 +31,8 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null
   const frage = text(body?.frage)
   const antwort = text(body?.antwort).trim().slice(0, 3000)
-  if (!body || !findeFrageAnSuchende(frage) || !antwort) {
-    return NextResponse.json({ error: 'Schreib zuerst eine Antwort.' }, { status: 400 })
+  if (!body || !findeFrageAnSuchende(frage)) {
+    return NextResponse.json({ error: 'Diese Frage kennen wir nicht. Bitte lade die Seite neu.' }, { status: 400 })
   }
 
   if (!process.env.ANTHROPIC_API_KEY) {

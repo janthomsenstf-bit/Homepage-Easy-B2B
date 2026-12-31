@@ -6,7 +6,8 @@ import Link from 'next/link'
 import styles from './editor.module.css'
 import KiPruefen from '@/components/gesuch/KiPruefen'
 import { KategorieWahl } from '@/components/fragen/GesuchFragen'
-import GesuchFragenListe from '@/components/fragen/GesuchFragenListe'
+import FragenSchritte, { FragenUebersicht, type Schritt } from '@/components/fragen/FragenSchritte'
+import { alsSchritte, gesuchPunkte } from '@/components/fragen/gesuchPunkte'
 import type { KiFrageErgebnis } from '@/lib/kiPruefungTypen'
 import { GEMEINSAM_SUCHEND, findeKategorie, leseFragebogen } from '@/lib/kategorien'
 import {
@@ -49,9 +50,23 @@ const LEER: Formular = {
 /** Zustand der Sicherung, sichtbar in der Leiste unten. */
 type Sicherung = { art: 'ruhe' | 'offen' | 'laeuft' | 'fertig' | 'fehler'; text: string }
 
-/** Diese Angaben stehen in der Liste zum Aufklappen. */
-const istFrage = (key: string) =>
-  ['ziel', 'beschreibung', 'mustHaves'].includes(key) || GEMEINSAM_SUCHEND.some(f => f.key === key)
+/** Auf welcher Seite eine Pflichtangabe steht. Fragen haben ihre eigene. */
+const schrittFuer = (key: string) =>
+  ['firmenname', 'standort', 'brancheId', 'richtung'].includes(key) ? 'firma'
+    : ['ansprechpartner', 'email'].includes(key) ? 'kontakt'
+      : key
+
+/** Wo es beim Öffnen weitergeht: bei der ersten offenen Frage, sonst in der Übersicht. */
+function startSchritt(form: Formular, status: string): string {
+  if (status === 'rueckfragen_offen') return 'antwort'
+  if (status !== 'entwurf') return 'fertig'
+  const kategorie = findeKategorie(form.kategorie)
+  if (!kategorie) return 'kategorie'
+  if (!form.ziel.trim()) return 'ziel'
+  if (!form.beschreibung.trim()) return 'beschreibung'
+  if (!form.mustHaves.trim()) return 'mustHaves'
+  return [...GEMEINSAM_SUCHEND, ...kategorie.suchend].find(f => !form.antworten[f.key]?.trim())?.key ?? 'fertig'
+}
 
 const AUTOMATISCH_NACH_MS = 1500
 const ERNEUT_NACH_MS = 10000
@@ -69,14 +84,13 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
 
   const [form, setForm] = useState<Formular>(LEER)
   const [status, setStatus] = useState('entwurf')
-  const [anzeigenId, setAnzeigenId] = useState('')
   const [rueckfragen, setRueckfragen] = useState<string | null>(null)
   const [kiGestuetzt, setKiGestuetzt] = useState(false)
   const [branchen, setBranchen] = useState<Branche[]>([])
 
   const [laedt, setLaedt] = useState(true)
   const [sicherung, setSicherung] = useState<Sicherung>({ art: 'ruhe', text: 'Deine Eingaben werden automatisch gespeichert.' })
-  const [offeneFrage, setOffeneFrage] = useState<string | null | undefined>(undefined)
+  const [schritt, setSchritt] = useState('kategorie')
   const [reichtEin, setReichtEin] = useState(false)
   const [fehler, setFehler] = useState('')
   const [fehlendeFelder, setFehlendeFelder] = useState<PflichtFeld[]>([])
@@ -104,7 +118,6 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
       .then(([a, b]) => {
         setBranchen(b)
         setStatus(a.status)
-        setAnzeigenId(a.anzeigenId)
         setRueckfragen(a.rueckfragen)
         setKiGestuetzt(Boolean(a.rueckfragenKiGestuetzt))
         setHatteMotivation(Boolean(a.motivation?.trim()))
@@ -132,6 +145,7 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
         }
         aktuell.current = geladen
         setForm(geladen)
+        setSchritt(startSchritt(geladen, a.status))
       })
       .catch(() => setFehler('Dieses Gesuch konnte nicht geladen werden.'))
       .finally(() => setLaedt(false))
@@ -217,8 +231,16 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
   const antworten = (key: string, wert: string) =>
     aendern(f => ({ antworten: { ...f.antworten, [key]: wert } }))
 
-  const kategorieWaehlen = (key: string) =>
+  // Ein Klick auf die Kategorie führt gleich zur ersten offenen Frage.
+  const kategorieWaehlen = (key: string) => {
     aendern(f => ({ kategorie: key, art: findeKategorie(key)?.art ?? f.art }))
+    setSchritt(startSchritt(aktuell.current, 'entwurf'))
+  }
+
+  const wechseln = (key: string) => {
+    setSchritt(key)
+    if (version.current !== gesichert.current) void speichern()
+  }
 
   const setzen = (key: Exclude<keyof Formular, 'antworten'>) => (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -250,12 +272,6 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
     if (version.current === gesichert.current || e.metaKey || e.ctrlKey) return
     e.preventDefault()
     if (await speichern()) router.push('/mein-bereich')
-  }
-
-  /** Öffnet eine Frage aus der Liste der fehlenden Angaben. */
-  function zeigen(key: string) {
-    setOffeneFrage(key)
-    setTimeout(() => document.querySelector(`[data-frage="${key}"]`)?.scrollIntoView({ block: 'start' }))
   }
 
   async function einreichen() {
@@ -316,51 +332,201 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
     return <div className={styles.seite}><div className={styles.laden}>Gesuch wird geladen …</div></div>
   }
 
+  const punkte = gesuchPunkte({
+    werte: form, deaktiviert: !bearbeitbar, onAntwort: antworten,
+    onFeld: (feld, wert) => aendern(() => ({ [feld]: wert })),
+    kiPruefen: antwortPruefen,
+    zusatz: hatteMotivation && (
+      <div className={styles.feld} style={{ marginTop: 16 }}>
+        <label className={styles.label} htmlFor="motivation">
+          Warum jetzt? <span className={styles.optional}>(freiwillig)</span>
+        </label>
+        <textarea
+          id="motivation" className={styles.textarea} value={form.motivation}
+          onChange={setzen('motivation')} disabled={!bearbeitbar} style={{ minHeight: '80px' }}
+        />
+      </div>
+    ),
+  })
+  const offeneFragen = punkte.filter(p => !p.beantwortet).length
+
+  const schritte: Schritt[] = [
+    ...(status === 'rueckfragen_offen' ? [{
+      key: 'antwort', titel: 'Deine Antwort auf unsere Rückfragen', zeile: 'Rückfragen',
+      inhalt: (
+        <>
+          {rueckfragen && (
+            <div className={styles.rueckfragenBox}>
+              <div className={styles.rueckfragenTitel}>Unsere Rückfragen an dich</div>
+              <div className={styles.rueckfragenText}>{rueckfragen}</div>
+              {kiGestuetzt && (
+                <div className={styles.kiHinweis}>
+                  Diese Rückfragen wurden KI-gestützt vorbereitet und von uns persönlich geprüft,
+                  bevor wir sie dir geschickt haben.
+                </div>
+              )}
+            </div>
+          )}
+          <textarea
+            className={styles.textarea} value={form.antwortAufRueckfragen} aria-label="Deine Antwort"
+            onChange={setzen('antwortAufRueckfragen')} placeholder="Deine Antwort …"
+          />
+        </>
+      ),
+    }] : []),
+    {
+      key: 'kategorie', titel: 'Welche Partnerschaft suchst du?',
+      zeile: 'Bei Easy B2B geht es um Zusammenarbeit, nicht um den direkten Verkauf.',
+      ohneWeiter: !zeigeFragen,
+      inhalt: <KategorieWahl wert={form.kategorie} onWahl={kategorieWaehlen} deaktiviert={!bearbeitbar} />,
+    },
+    ...(zeigeFragen ? [
+      ...alsSchritte(punkte),
+      {
+        key: 'firma', titel: 'Dein Unternehmen', zeile: 'Fast geschafft. Das brauchen wir noch von dir.',
+        inhalt: (
+          <>
+            <div className={styles.reihe}>
+              <div className={styles.feld}>
+                <label className={styles.label} htmlFor="firmenname">Firmenname</label>
+                <input id="firmenname" className={styles.input} value={form.firmenname}
+                  onChange={setzen('firmenname')} disabled={!bearbeitbar} />
+              </div>
+              <div className={styles.feld}>
+                <label className={styles.label} htmlFor="standort">Standort</label>
+                <input id="standort" className={styles.input} value={form.standort}
+                  onChange={setzen('standort')} disabled={!bearbeitbar}
+                  placeholder="Flensburg" />
+              </div>
+            </div>
+
+            <div className={styles.reihe}>
+              <div className={styles.feld}>
+                <label className={styles.label} htmlFor="brancheId">Deine Branche</label>
+                <select id="brancheId" className={styles.select} value={form.brancheId}
+                  onChange={setzen('brancheId')} disabled={!bearbeitbar}>
+                  <option value="">Bitte wählen …</option>
+                  {branchen.map(b => <option key={b.id} value={b.id}>{b.name}</option>)}
+                </select>
+              </div>
+              <div className={styles.feld}>
+                <label className={styles.label} htmlFor="website">
+                  Website <span className={styles.optional}>(optional)</span>
+                </label>
+                <input id="website" className={styles.input} value={form.website}
+                  onChange={setzen('website')} disabled={!bearbeitbar}
+                  placeholder="www.ihre-firma.de" />
+              </div>
+            </div>
+
+            <div className={styles.reihe}>
+              <div className={styles.feld}>
+                <label className={styles.label} htmlFor="richtung">Wo suchst du?</label>
+                <select id="richtung" className={styles.select} value={form.richtung}
+                  onChange={setzen('richtung')} disabled={!bearbeitbar}>
+                  <option value="dk_de">Ich bin in Dänemark und suche in Deutschland</option>
+                  <option value="de_dk">Ich bin in Deutschland und suche in Dänemark</option>
+                </select>
+              </div>
+              <div className={styles.feld}>
+                <label className={styles.label} htmlFor="reifegrad">Wie weit seid ihr, ganz ehrlich?</label>
+                <select id="reifegrad" className={styles.select} value={form.reifegrad}
+                  onChange={setzen('reifegrad')} disabled={!bearbeitbar}>
+                  <option value="idee">Idee — ich sondiere gerade</option>
+                  <option value="konzept">Konzept — der Plan steht grob</option>
+                  <option value="bereit">Bereit — ich kann loslegen</option>
+                  <option value="sofort">Sofort — ich warte nur noch auf den Partner</option>
+                </select>
+              </div>
+            </div>
+          </>
+        ),
+      },
+      {
+        key: 'kontakt', titel: 'Dein Kontakt',
+        zeile: 'Diese Daten sehen Interessenten erst, wenn beide Seiten dem Kontakt zugestimmt haben.',
+        inhalt: (
+          <>
+            <div className={styles.reihe}>
+              <div className={styles.feld}>
+                <label className={styles.label} htmlFor="ansprechpartner">Ansprechpartner</label>
+                <input id="ansprechpartner" className={styles.input} value={form.ansprechpartner}
+                  onChange={setzen('ansprechpartner')} disabled={!bearbeitbar} />
+              </div>
+              <div className={styles.feld}>
+                <label className={styles.label} htmlFor="email">E-Mail</label>
+                <input id="email" type="email" className={styles.input} value={form.email}
+                  onChange={setzen('email')} disabled={!bearbeitbar} />
+              </div>
+            </div>
+
+            <div className={styles.feld}>
+              <label className={styles.label} htmlFor="telefon">
+                Telefon <span className={styles.optional}>(optional)</span>
+              </label>
+              <input id="telefon" type="tel" className={styles.input} value={form.telefon}
+                onChange={setzen('telefon')} disabled={!bearbeitbar} />
+            </div>
+          </>
+        ),
+      },
+      {
+        key: 'fertig', titel: 'Dein Gesuch im Überblick',
+        zeile: offeneFragen === 0 ? 'Alle Fragen sind beantwortet.' : offeneFragen === 1 ? 'Eine Frage ist noch offen.' : `${offeneFragen} Fragen sind noch offen.`,
+        inhalt: (
+          <>
+            <FragenUebersicht punkte={punkte} onZeigen={setSchritt} />
+            {bearbeitbar && (
+              <>
+                <KiPruefen
+                  anzeigeId={params.id}
+                  entwurf={fuerKi}
+                  onUebernehmen={(feld, text) => aendern(() => ({ [feld]: text }))}
+                />
+                <div className={styles.abschluss}>
+                  <button type="button" className={styles.einreichen} onClick={einreichen} disabled={reichtEin}>
+                    {reichtEin ? 'Wird eingereicht …' : 'Zur Prüfung einreichen'}
+                  </button>
+                  {status === 'entwurf' && (
+                    <button type="button" className={styles.loeschen} onClick={loeschen} disabled={reichtEin}>
+                      Entwurf löschen
+                    </button>
+                  )}
+                </div>
+              </>
+            )}
+          </>
+        ),
+      },
+    ] : []),
+  ]
+
   return (
     <div className={styles.seite}>
       <div className={styles.inner}>
 
-        <Link href="/mein-bereich" className={styles.zurueck} onClick={zurueck}>← Zurück zu meinen Gesuchen</Link>
-
         <div className={styles.kopf}>
-          <div style={{ minWidth: 0 }}>
-            <div className={styles.anzeigenId}>{anzeigenId}</div>
-            <h1 className={styles.titel}>
-              {form.ziel.trim() || 'Neues Gesuch'}
-            </h1>
-          </div>
+          <Link href="/mein-bereich" className={styles.zurueck} onClick={zurueck}>Meine Gesuche</Link>
+          <h1 className={styles.titel}>{form.ziel.trim() || 'Neues Gesuch'}</h1>
           <span className={styles.statusPille} style={{ background: STATUS_FARBE[status] || '#a0aec0' }}>
             {STATUS_LABEL[status] || status}
           </span>
         </div>
 
-        {rueckfragen && status === 'rueckfragen_offen' && (
-          <div className={styles.rueckfragenBox}>
-            <div className={styles.rueckfragenTitel}>Unsere Rückfragen an dich</div>
-            <div className={styles.rueckfragenText}>{rueckfragen}</div>
-            {kiGestuetzt && (
-              <div className={styles.kiHinweis}>
-                Diese Rückfragen wurden KI-gestützt vorbereitet und von uns persönlich geprüft,
-                bevor wir sie dir geschickt haben.
-              </div>
-            )}
-          </div>
-        )}
-
         {!bearbeitbar && (
           <div className={styles.statusBox}>{STATUS_ERKLAERUNG[status]}</div>
         )}
 
-        {fehler && !alleNachgetragen && (
+        {fehler && !alleNachgetragen && (fehlendeFelder.length === 0 || schritt === 'fertig') && (
           <div className={styles.fehler}>
             {fehler}
             {nochOffen.length > 0 && (
               <ul>
                 {nochOffen.map(f => (
                   <li key={f.key}>
-                    {istFrage(f.key)
-                      ? <button type="button" className={styles.zurFrage} onClick={() => zeigen(f.key)}>{f.hinweis}</button>
-                      : <><strong>{f.label}</strong>: {f.hinweis}</>}
+                    <button type="button" className={styles.zurFrage} onClick={() => setSchritt(schrittFuer(f.key))}>
+                      {f.hinweis}
+                    </button>
                   </li>
                 ))}
               </ul>
@@ -368,186 +534,26 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
           </div>
         )}
 
-        {/* ── Kategorie ── */}
-        <div className={styles.abschnitt}>
-          <h2 className={styles.abschnittTitel}>Welche Partnerschaft suchst du?</h2>
-          <p className={styles.abschnittLead}>
-            Bei Easy B2B geht es um Zusammenarbeit, nicht um den direkten Verkauf. Wähl aus, was am
-            besten passt. Danach siehst du nur die Fragen, die dazugehören.
-          </p>
-          <KategorieWahl wert={form.kategorie} onWahl={kategorieWaehlen} deaktiviert={!bearbeitbar} />
-        </div>
-
-        {/* ── Fragen: einzeln zum Aufklappen, erst nach der Wahl der Kategorie ── */}
-        <div className={styles.abschnitt}>
-          <h2 className={styles.abschnittTitel}>Deine Fragen</h2>
-          <p className={styles.abschnittLead}>
-            {zeigeFragen
-              ? 'Ein bis zwei Sätze je Frage reichen. Ist etwas noch offen, schreib das einfach dazu. Wenn du magst, prüft die KI jede Antwort einzeln. Du kannst jederzeit aufhören und später weitermachen.'
-              : 'Wähl oben zuerst eine Kategorie, dann erscheinen hier die passenden Fragen.'}
-          </p>
-          {zeigeFragen && (
-            <div className={styles.fragen}>
-              <GesuchFragenListe
-                werte={form} deaktiviert={!bearbeitbar} offen={offeneFrage} setOffen={setOffeneFrage}
-                kiPruefen={antwortPruefen}
-                onFeld={(feld, wert) => aendern(() => ({ [feld]: wert }))} onAntwort={antworten}
-                zusatz={hatteMotivation && (
-                  <div className={styles.feld} style={{ marginTop: 16 }}>
-                    <label className={styles.label} htmlFor="motivation">
-                      Warum jetzt? <span className={styles.optional}>(freiwillig)</span>
-                    </label>
-                    <textarea
-                      id="motivation" className={styles.textarea} value={form.motivation}
-                      onChange={setzen('motivation')} disabled={!bearbeitbar} style={{ minHeight: '80px' }}
-                    />
-                  </div>
-                )}
-              />
-            </div>
+        <FragenSchritte
+          schritte={schritte} aktiv={schritt} setAktiv={wechseln}
+          aktionen={schritt !== 'kategorie' && (
+            <>
+              {bearbeitbar && (
+                <button type="button" className={styles.speichern} onClick={() => { void speichern() }} disabled={reichtEin}>
+                  Zwischenspeichern
+                </button>
+              )}
+              {zeigeFragen && schritt !== 'fertig' && (
+                <button type="button" className={styles.zurFrage} onClick={() => wechseln('fertig')}>Zur Übersicht</button>
+              )}
+            </>
           )}
-
-          {bearbeitbar && zeigeFragen && (
-            <KiPruefen
-              anzeigeId={params.id}
-              entwurf={fuerKi}
-              onUebernehmen={(feld, text) => aendern(() => ({ [feld]: text }))}
-            />
-          )}
-        </div>
-
-        {/* ── Dein Unternehmen ── */}
-        <div className={styles.abschnitt}>
-          <h2 className={styles.abschnittTitel}>Dein Unternehmen</h2>
-          <p className={styles.abschnittLead}>
-            Damit Interessenten wissen, mit wem sie es zu tun haben.
-          </p>
-
-          <div className={styles.reihe}>
-            <div className={styles.feld}>
-              <label className={styles.label} htmlFor="firmenname">Firmenname</label>
-              <input id="firmenname" className={styles.input} value={form.firmenname}
-                onChange={setzen('firmenname')} disabled={!bearbeitbar} />
-            </div>
-            <div className={styles.feld}>
-              <label className={styles.label} htmlFor="standort">Standort</label>
-              <input id="standort" className={styles.input} value={form.standort}
-                onChange={setzen('standort')} disabled={!bearbeitbar}
-                placeholder="Flensburg" />
-            </div>
-          </div>
-
-          <div className={styles.reihe}>
-            <div className={styles.feld}>
-              <label className={styles.label} htmlFor="brancheId">Deine Branche</label>
-              <select id="brancheId" className={styles.select} value={form.brancheId}
-                onChange={setzen('brancheId')} disabled={!bearbeitbar}>
-                <option value="">Bitte wählen …</option>
-                {branchen.map(b => <option key={b.id} value={b.id}>{b.name}</option>)}
-              </select>
-            </div>
-            <div className={styles.feld}>
-              <label className={styles.label} htmlFor="website">
-                Website <span className={styles.optional}>(optional)</span>
-              </label>
-              <input id="website" className={styles.input} value={form.website}
-                onChange={setzen('website')} disabled={!bearbeitbar}
-                placeholder="www.ihre-firma.de" />
-            </div>
-          </div>
-
-          <div className={styles.feld}>
-            <label className={styles.label} htmlFor="richtung">Wo suchst du?</label>
-            <select id="richtung" className={styles.select} value={form.richtung}
-              onChange={setzen('richtung')} disabled={!bearbeitbar}>
-              <option value="dk_de">Ich bin in Dänemark und suche in Deutschland</option>
-              <option value="de_dk">Ich bin in Deutschland und suche in Dänemark</option>
-            </select>
-          </div>
-
-          <div className={styles.feld}>
-            <label className={styles.label} htmlFor="reifegrad">Wie weit seid ihr?</label>
-            <select id="reifegrad" className={styles.select} value={form.reifegrad}
-              onChange={setzen('reifegrad')} disabled={!bearbeitbar}>
-              <option value="idee">Idee — ich sondiere gerade</option>
-              <option value="konzept">Konzept — der Plan steht grob</option>
-              <option value="bereit">Bereit — ich kann loslegen</option>
-              <option value="sofort">Sofort — ich warte nur noch auf den Partner</option>
-            </select>
-            <p className={styles.hinweis}>
-              Ehrlich antworten hilft. Interessenten schätzen es, wenn sie wissen, woran sie sind.
-            </p>
-          </div>
-        </div>
-
-        {/* ── Kontakt ── */}
-        <div className={styles.abschnitt}>
-          <h2 className={styles.abschnittTitel}>Dein Kontakt</h2>
-          <p className={styles.abschnittLead}>
-            Diese Daten sehen Interessenten erst, wenn beide Seiten dem Kontakt zugestimmt haben.
-          </p>
-
-          <div className={styles.reihe}>
-            <div className={styles.feld}>
-              <label className={styles.label} htmlFor="ansprechpartner">Ansprechpartner</label>
-              <input id="ansprechpartner" className={styles.input} value={form.ansprechpartner}
-                onChange={setzen('ansprechpartner')} disabled={!bearbeitbar} />
-            </div>
-            <div className={styles.feld}>
-              <label className={styles.label} htmlFor="email">E-Mail</label>
-              <input id="email" type="email" className={styles.input} value={form.email}
-                onChange={setzen('email')} disabled={!bearbeitbar} />
-            </div>
-          </div>
-
-          <div className={styles.feld}>
-            <label className={styles.label} htmlFor="telefon">
-              Telefon <span className={styles.optional}>(optional)</span>
-            </label>
-            <input id="telefon" type="tel" className={styles.input} value={form.telefon}
-              onChange={setzen('telefon')} disabled={!bearbeitbar} />
-          </div>
-        </div>
-
-        {/* ── Antwort auf Rückfragen ── */}
-        {status === 'rueckfragen_offen' && (
-          <div className={styles.abschnitt}>
-            <h2 className={styles.abschnittTitel}>Deine Antwort</h2>
-            <p className={styles.abschnittLead}>
-              Antworte auf unsere Rückfragen. Danach schauen wir uns das Gesuch erneut an.
-            </p>
-            <div className={styles.feld}>
-              <textarea
-                className={styles.textarea} value={form.antwortAufRueckfragen}
-                onChange={setzen('antwortAufRueckfragen')}
-                placeholder="Deine Antwort …"
-              />
-            </div>
-          </div>
-        )}
-
-        {/* ── Aktionen ── */}
-        {bearbeitbar && (
-          <div className={styles.aktionen}>
-            <button className={styles.speichern} onClick={() => { void speichern() }} disabled={reichtEin}>
-              Zwischenspeichern
-            </button>
-            <button className={styles.einreichen} onClick={einreichen} disabled={reichtEin}>
-              {reichtEin ? 'Wird eingereicht …' : 'Zur Prüfung einreichen'}
-            </button>
-            {status === 'entwurf' && (
-              <button className={styles.loeschen} onClick={loeschen} disabled={reichtEin}>
-                Entwurf löschen
-              </button>
-            )}
-            <p
-              className={`${styles.aktionenHinweis} ${sicherung.art === 'fehler' ? styles.sicherungFehler : ''}`}
-              role="status"
-            >
+          status={bearbeitbar && (
+            <p className={`${styles.sicherung} ${sicherung.art === 'fehler' ? styles.sicherungFehler : ''}`} role="status">
               {sicherung.art === 'fertig' && <span aria-hidden="true">✓ </span>}{sicherung.text}
             </p>
-          </div>
-        )}
+          )}
+        />
       </div>
     </div>
   )

@@ -3,47 +3,19 @@
 .seite {
   min-height: calc(100vh - 200px);
   background: var(--color-bg-warm);
-  padding: var(--gap-xl) var(--gap-md) var(--gap-4xl);
+  padding: 24px var(--gap-md) var(--gap-3xl);
 }
 
-.inner { max-width: 780px; margin: 0 auto; }
+.inner { max-width: 860px; margin: 0 auto; }
 
-.zurueck {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 14px;
-  color: var(--color-text-secondary);
-  text-decoration: none;
-  margin-bottom: var(--gap-lg);
-}
+.zurueck { font-size: 14px; font-weight: 600; color: var(--color-primary); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 .zurueck:hover { color: var(--color-primary); }
 
 /* ── Kopf ── */
 
-.kopf {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: var(--gap-md);
-  margin-bottom: var(--gap-lg);
-  flex-wrap: wrap;
-}
+.kopf { display: flex; align-items: center; gap: 8px 16px; margin-bottom: 16px; }
 
-.anzeigenId {
-  font-size: 12px;
-  color: var(--color-text-muted);
-  letter-spacing: 0.03em;
-  margin-bottom: 4px;
-}
-
-.titel {
-  font-size: 25px;
-  font-weight: 700;
-  color: var(--color-primary);
-  line-height: 1.25;
-  margin: 0;
-}
+.titel { flex: 1; min-width: 0; font-size: 18px; font-weight: 700; color: var(--color-primary); line-height: 1.4; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .statusPille {
   font-size: 11.5px;
@@ -116,31 +88,9 @@
 .fehler ul { margin: 8px 0 0 18px; }
 .fehler li { margin-bottom: 3px; }
 
-/* ── Formularabschnitte ── */
+/* ── Felder ── */
 
-.abschnitt {
-  background: white;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: var(--gap-xl);
-  margin-bottom: var(--gap-md);
-}
-
-.abschnittTitel {
-  font-size: 17px;
-  font-weight: 600;
-  color: var(--color-primary);
-  margin: 0 0 4px;
-}
-
-.abschnittLead {
-  font-size: 14px;
-  color: var(--color-text-secondary);
-  line-height: 1.6;
-  margin-bottom: var(--gap-lg);
-}
-
-.feld { margin-bottom: var(--gap-lg); }
+.feld { margin-bottom: 16px; }
 .feld:last-child { margin-bottom: 0; }
 
 .reihe {
@@ -205,27 +155,16 @@
   line-height: 1.5;
 }
 
-/* ── Aktionsleiste ── */
+/* ── Aktionen ── */
 
-.aktionen {
-  display: flex;
-  gap: var(--gap-md);
-  align-items: center;
-  flex-wrap: wrap;
-  background: white;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: var(--gap-lg);
-  position: sticky;
-  bottom: var(--gap-md);
-}
+.abschluss { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 20px; }
 
 .speichern {
   padding: 12px 24px;
   background: white;
   color: var(--color-primary);
   border: 1px solid var(--color-primary);
-  border-radius: var(--radius-sm);
+  border-radius: 10px;
   font-size: 14.5px;
   font-weight: 600;
   font-family: var(--font-sans);
@@ -267,12 +206,7 @@
 }
 .loeschen:hover { color: #991b1b; }
 
-.aktionenHinweis {
-  font-size: 13px;
-  color: var(--color-text-secondary);
-  width: 100%;
-  line-height: 1.5;
-}
+.sicherung { font-size: 13.5px; color: var(--color-text-secondary); margin: 12px 0 0; line-height: 1.5; }
 
 .laden {
   text-align: center;
@@ -281,12 +215,12 @@
   font-size: 15px;
 }
 
-.fragen { margin-bottom: var(--gap-lg); }
 .sicherungFehler { color: #991b1b; font-weight: 600; }
-.zurFrage { font: inherit; padding: 0; background: none; border: 0; color: inherit; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.zurFrage { font: inherit; font-size: 14.5px; padding: 0; background: none; border: 0; color: inherit; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
-@media (max-width: 600px) {
-  .abschnitt { padding: 20px 14px; }
-  .aktionen { padding: 12px 14px; gap: 10px; }
-  .speichern, .einreichen { flex: 1; padding: 11px 10px; font-size: 14px; }
+@media (max-width: 640px) {
+  .seite { padding: 16px 12px 48px; }
+  .kopf { margin-bottom: 12px; gap: 10px; }
+  .titel { font-size: 15px; }
+  .speichern { padding: 12px 10px; font-size: 14px; }
 }

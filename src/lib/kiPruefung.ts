@@ -138,6 +138,11 @@ Du bekommst die Frage, die Antwort und zum Verständnis den übrigen Entwurf. Pr
 - hinweis: ein bis zwei kurze Sätze. Bei "klar" sag, was gut ist. Bei "duenn" sag genau, welche Angabe fehlt.
 - vorschlag: nur bei "duenn" eine bessere Fassung der Antwort, ein bis drei Sätze, sachlich, in der Wir-Form des Unternehmens. Bei "klar" ein leerer Text.
 
+Ist die Antwort leer, möchte das Unternehmen Hilfe beim Anfangen:
+- bewertung: "duenn".
+- hinweis: ein bis zwei kurze Sätze, worauf es bei dieser Frage ankommt. Keine Kritik daran, dass noch nichts dasteht.
+- vorschlag: ein Anfang zum Weiterschreiben, gestützt auf den übrigen Entwurf, mit Platzhaltern für alles, was du nicht weißt.
+
 Regeln:
 - Schreib auf Deutsch und duze das Unternehmen im Hinweis.
 - Erfinde nichts. Nutze nur Angaben aus Antwort und Entwurf. Wo etwas fehlt, setz einen Platzhalter in eckigen Klammern, z. B. [Region ergänzen].
@@ -214,7 +219,7 @@ export async function pruefeAntwortMitKi(frageKey: string, antwort: string, entw
   const roh = await frageKi(FRAGE_SYSTEM, FRAGE_SCHEMA, [
     `<frage>\n${frage.label}${frage.hilfe ? `\nHinweis zur Frage: ${frage.hilfe}` : ''}\n</frage>`,
     FRAGE_FORM[frageKey] ?? '',
-    `<antwort>\n${antwort}\n</antwort>`,
+    `<antwort>\n${antwort || '(leer)'}\n</antwort>`,
     `<entwurf>\n${entwurfAlsText(entwurf)}\n</entwurf>`,
   ].filter(Boolean).join('\n\n')) as Record<string, unknown> | null
 

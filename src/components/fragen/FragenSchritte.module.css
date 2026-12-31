@@ -1,0 +1,55 @@
+.karte {
+  background: #FFFFFF; border: 1px solid var(--color-border); border-radius: 16px;
+  padding: 20px 32px; scroll-margin-top: 92px;
+}
+
+.stand { margin-bottom: 14px; }
+.stand p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--color-text-secondary); }
+.stand strong { color: var(--color-primary); }
+.leiste { display: flex; gap: 4px; margin-top: 2px; }
+.leiste button { flex: 1; min-width: 0; height: 24px; padding: 8px 0; border: 0; background: none; cursor: pointer; }
+.leiste button::before { content: ''; display: block; height: 8px; border-radius: 999px; background: #DAD5C8; }
+.leiste button:hover::before { background: #A9AFBA; }
+.leiste .stueckAn::before { background: #2F7D4F; }
+.leiste button[aria-current]::before { background: var(--color-primary); height: 12px; margin-top: -2px; }
+.leiste button:focus-visible { outline: 3px solid rgba(19, 35, 63, 0.35); border-radius: 6px; }
+
+/* Seitlich abgeschnitten, damit nichts über den Rand der Karte gleitet. */
+.fenster { overflow: clip; overflow-clip-margin: 4px; min-height: 270px; }
+.fenster section[hidden] { display: none; }
+.fenster h2 { font-family: var(--font-serif); font-weight: 500; font-size: clamp(23px, 3.4vw, 30px); line-height: 1.25; color: var(--color-primary); margin: 0 0 14px; }
+.fenster h2:focus { outline: none; }
+.zeile { font-size: 14px; line-height: 1.4; color: var(--color-text-secondary); margin: 0 0 4px; }
+
+.vonRechts { animation: vonRechts 0.32s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.vonLinks { animation: vonLinks 0.32s cubic-bezier(0.2, 0.7, 0.2, 1); }
+@keyframes vonRechts { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes vonLinks { from { transform: translateX(-100%); } to { transform: none; } }
+
+.knoepfe { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 20px; }
+.zurueck, .weiter { font: inherit; font-size: 15px; font-weight: 600; padding: 12px 22px; border-radius: 10px; cursor: pointer; }
+.zurueck { background: #FFFFFF; color: var(--color-primary); border: 1.5px solid var(--color-border); }
+.aktionen { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.zurueck:hover { border-color: var(--color-primary); }
+.weiter { margin-left: auto; background: var(--color-primary); color: #FFFFFF; border: 1.5px solid var(--color-primary); }
+.weiter:hover { background: #0C1830; }
+
+.uebersicht { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 20px; }
+.uebersicht li { min-width: 0; }
+.uebersicht button { display: flex; gap: 12px; align-items: flex-start; width: 100%; padding: 8px 6px; font: inherit; font-size: 14.5px; line-height: 1.4; text-align: left; color: var(--color-primary); background: none; border: 0; border-radius: 8px; cursor: pointer; }
+.uebersicht button:hover { background: var(--color-bg-cream); }
+.uebersicht button > span:last-child { min-width: 0; }
+.uebersicht small { display: block; font-size: 13px; color: var(--color-text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.haken { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid #A9AFBA; font-size: 12px; font-weight: 700; line-height: 1; color: var(--color-text-secondary); }
+.hakenAn { background: #2F7D4F; border-color: #2F7D4F; color: #FFFFFF; }
+
+@media (max-width: 640px) {
+  .karte { padding: 16px; scroll-margin-top: 78px; }
+  .stand { margin-bottom: 14px; }
+  .leiste { gap: 3px; }
+  .fenster { min-height: 210px; }
+  .knoepfe { gap: 8px; margin-top: 14px; }
+  .zurueck, .weiter { padding: 12px 18px; }
+  .aktionen { order: 3; width: 100%; justify-content: space-between; }
+  .uebersicht { grid-template-columns: 1fr; }
+}
