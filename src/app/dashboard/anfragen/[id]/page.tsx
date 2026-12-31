@@ -2,6 +2,9 @@ import { prisma } from "@/lib/prisma";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { antwortenListe, findeKategorie, leseFragebogen } from "@/lib/kategorien";
+import { OEFFENTLICHE_STATUS, brancheGewaehlt } from "@/lib/anzeigen";
+import { ladeVorschlaege } from "@/components/netzwerk/ladeVorschlaege";
+import GesuchVorschlaege from "@/components/netzwerk/GesuchVorschlaege";
 
 interface AnfrageDetailProps {
   params: {
@@ -32,6 +35,10 @@ export default async function AnfrageDetailPage({ params }: AnfrageDetailProps) 
   }
 
   const fragebogen = leseFragebogen(anfrage.vorbereitung);
+  const netzwerk = await ladeVorschlaege(
+    // Im Entwurf kann die Branche noch ein Platzhalter sein.
+    brancheGewaehlt(anfrage) ? anfrage : { ...anfrage, brancheId: "" }
+  );
 
   return (
     <div>
@@ -175,6 +182,16 @@ export default async function AnfrageDetailPage({ params }: AnfrageDetailProps) 
                 </div>
               )}
             </div>
+          </div>
+
+          {/* Vorschläge aus dem Netzwerk */}
+          <div id="netzwerk">
+            <GesuchVorschlaege
+              gesuchId={anfrage.id}
+              vorschlaege={netzwerk.vorschlaege}
+              weitere={netzwerk.weitere}
+              freigegeben={OEFFENTLICHE_STATUS.includes(anfrage.status) && anfrage.gueltigBis >= new Date()}
+            />
           </div>
 
           {/* Interessenten */}

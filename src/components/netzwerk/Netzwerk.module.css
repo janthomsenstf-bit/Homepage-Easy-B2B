@@ -1,0 +1,94 @@
+/* Netzwerkmitglieder: Profil, Vorschläge zum Gesuch, Verwaltung, Antwortseite. */
+
+.box {
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--gap-lg);
+  margin-bottom: var(--gap-lg);
+  color: var(--color-text-primary);
+}
+
+.box h2 { font-family: var(--font-serif); font-size: 22px; font-weight: 500; line-height: 1.3; }
+.box h3 { font-size: 16px; font-weight: 600; line-height: 1.4; }
+.kopfzeile { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--gap-md); flex-wrap: wrap; }
+.leise { font-size: 14px; color: var(--color-text-secondary); line-height: 1.6; margin-top: 4px; }
+.text { font-size: 15px; line-height: 1.6; margin-top: var(--gap-sm); white-space: pre-line; overflow-wrap: anywhere; }
+
+/* ── Liste ── */
+.liste { list-style: none; margin-top: var(--gap-md); }
+.eintrag { padding: var(--gap-md) 0; border-top: 1px solid var(--color-border-light); }
+.eintrag:last-child { padding-bottom: 0; }
+
+.gruende { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin-top: 10px; }
+.grund { font-size: 13px; padding: 4px 10px; border-radius: var(--radius-full); background: var(--color-bg-cream); color: var(--color-text-secondary); }
+.passt { background: #E6F2EC; color: #1F5C42; }
+
+.stufe { font-size: 13px; font-weight: 600; color: var(--color-text-muted); }
+.gut { color: var(--color-success); }
+
+/* ── Knöpfe ── */
+.knoepfe { display: flex; gap: var(--gap-sm); flex-wrap: wrap; align-items: center; }
+.knopf, .zweit {
+  min-height: 42px;
+  padding: 9px 18px;
+  border-radius: var(--radius-sm);
+  font: 600 14.5px var(--font-sans);
+  cursor: pointer;
+  border: 1px solid var(--color-accent);
+  background: var(--color-accent);
+  color: white;
+}
+.knopf:hover:not(:disabled) { background: var(--color-accent-dark); }
+.zweit { background: white; color: var(--color-primary); border-color: var(--color-border); }
+.zweit:hover:not(:disabled) { border-color: var(--color-primary); }
+.knopf:disabled, .zweit:disabled { opacity: 0.55; cursor: not-allowed; }
+.knopf:focus-visible, .zweit:focus-visible, .wahl:focus-within, .feld :is(input, textarea, select):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ── Formular ── */
+.feld { border: 0; margin-top: var(--gap-lg); min-width: 0; }
+.feld legend, .feld > label { display: block; font-size: 15px; font-weight: 600; margin-bottom: 8px; padding: 0; }
+.feld :is(input[type='text'], input[type='email'], input[type='tel'], textarea, select) {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font: 400 16px/1.5 var(--font-sans);
+  color: var(--color-text-primary);
+  background: white;
+}
+.feld textarea { min-height: 110px; resize: vertical; }
+.zweispaltig { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--gap-md); }
+@media (max-width: 560px) { .zweispaltig { grid-template-columns: 1fr; } }
+
+.auswahl { display: flex; flex-wrap: wrap; gap: var(--gap-sm); }
+.wahl {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 14.5px;
+  cursor: pointer;
+  background: white;
+}
+.wahl:has(input:checked) { border-color: var(--color-primary); background: var(--color-primary-muted); }
+.wahl input, .zustimmung input { accent-color: var(--color-primary); width: 17px; height: 17px; flex: none; }
+.zustimmung { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; line-height: 1.55; margin: var(--gap-lg) 0; cursor: pointer; }
+.zustimmung input { margin-top: 3px; }
+
+.fehler { color: #991b1b; font-size: 14.5px; line-height: 1.5; margin: var(--gap-sm) 0; }
+.erfolg { color: #1F5C42; font-size: 14.5px; line-height: 1.5; margin: var(--gap-sm) 0; }
+.hinweis { background: var(--color-bg-cream); border-radius: var(--radius-sm); padding: 12px 16px; font-size: 14.5px; line-height: 1.55; margin-top: var(--gap-md); }
+
+/* ── Seitenrahmen ── */
+.seite { background: var(--color-bg-warm); min-height: calc(100vh - 200px); padding: var(--gap-2xl) var(--gap-md) var(--gap-4xl); }
+.inner { max-width: 760px; margin: 0 auto; }
+.titel { font-family: var(--font-serif); font-size: 32px; font-weight: 500; line-height: 1.2; color: var(--color-primary); }
+.einleitung { font-size: 16px; line-height: 1.6; color: var(--color-text-secondary); margin: 8px 0 var(--gap-lg); max-width: 62ch; }
+.zurueck { display: inline-block; font-size: 14.5px; color: var(--color-primary); margin-bottom: var(--gap-md); }

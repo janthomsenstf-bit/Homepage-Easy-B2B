@@ -29,6 +29,7 @@ model User {
 
   anfragen            Anfrage[]
   interessenten       Interessent[]
+  netzwerkmitglied    Netzwerkmitglied?
 
   createdAt           DateTime  @default(now())
   updatedAt           DateTime  @updatedAt
@@ -55,6 +56,7 @@ model Branche {
   beschreibung String?
   wissensbasis BranchenWissen[]
   anfragen    Anfrage[]
+  netzwerkmitglieder Netzwerkmitglied[]
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 }
@@ -115,6 +117,7 @@ model Anfrage {
   kiFragen        Int           @default(0)   // Anzahl KI-Prüfungen einzelner Antworten (eigene Obergrenze)
   frageFormular   Frageformular?
   interessenten   Interessent[]
+  netzwerkanfragen Netzwerkanfrage[]
   reviewOk        Boolean       @default(false)
   reviewNotiz     String?
 
@@ -282,6 +285,59 @@ enum FeedbackStatus {
   kein_kontakt
   erfolg
   kein_match
+}
+
+// ─── NETZWERKMITGLIEDER ──────────────────────────────────────────
+// Unternehmen, die sich einmal mit Profil eintragen und bei passenden
+// Gesuchen vorgeschlagen werden. Angefragt wird nur durch den Betreiber.
+
+model Netzwerkmitglied {
+  id              String           @id @default(cuid())
+  user            User?            @relation(fields: [userId], references: [id], onDelete: SetNull)
+  userId          String?          @unique
+  firmenname      String
+  ansprechpartner String
+  email           String           @unique
+  telefon         String?
+  laender         Land[]                       // Wo das Mitglied Partner sein kann
+  region          String           @default("")
+  branchen        Branche[]
+  partnerschaften String[]                     // KategorieKey aus src/lib/kategorien.ts
+  sprachen        Sprache[]
+  profil          String           @default("") // Was bringt ihr in eine Kooperation ein?
+  status          MitgliedStatus   @default(angemeldet)
+  einwilligungAm  DateTime                     // Zustimmung, bei passenden Gesuchen angeschrieben zu werden
+  vomBetreiber    Boolean          @default(false)
+  anfragen        Netzwerkanfrage[]
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+}
+
+enum MitgliedStatus {
+  angemeldet
+  aktiv
+  pausiert
+  abgelehnt
+}
+
+model Netzwerkanfrage {
+  id            String                @id @default(cuid())
+  anfrage       Anfrage               @relation(fields: [anfrageId], references: [id], onDelete: Cascade)
+  anfrageId     String
+  mitglied      Netzwerkmitglied      @relation(fields: [mitgliedId], references: [id], onDelete: Cascade)
+  mitgliedId    String
+  token         String                @unique
+  status        NetzwerkanfrageStatus @default(angefragt)
+  beantwortetAm DateTime?
+  createdAt     DateTime              @default(now())
+
+  @@unique([anfrageId, mitgliedId])
+}
+
+enum NetzwerkanfrageStatus {
+  angefragt
+  zugesagt
+  abgesagt
 }
 
 // ─── FORMULAR-ANTWORTEN ──────────────────────────────────────────

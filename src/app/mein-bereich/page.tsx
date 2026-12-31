@@ -88,6 +88,10 @@ export default function MeinBereichPage() {
             <p className={styles.untertitel}>
               Hier verwaltest du deine Gesuche und siehst, wie weit sie sind.
             </p>
+            <p className={styles.untertitel}>
+              Du möchtest selbst als Partner gefunden werden?{' '}
+              <Link href="/mein-bereich/netzwerk" style={{ color: 'var(--color-primary)', fontWeight: 600 }}>Festes Netzwerkmitglied</Link>
+            </p>
           </div>
           <button className={styles.neuButton} onClick={neueAnzeige} disabled={legtAn}>
             {legtAn ? 'Wird angelegt …' : '+ Neues Gesuch'}
