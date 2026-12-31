@@ -5,6 +5,7 @@ import Footer from '@/components/ui/Footer'
 import BeispielCover from '@/components/home/BeispielCover'
 import BeispielKachel from '@/components/home/BeispielKachel'
 import Mitbringen from '@/components/home/Mitbringen'
+import BeispielAnzeige from '@/components/home/BeispielAnzeige'
 import { ALLE_BEISPIELE } from '@/lib/ideen'
 import k from '@/components/home/BeispielKachel.module.css'
 import styles from './page.module.css'
@@ -40,7 +41,6 @@ export default function BeispielSeite({ params }: { params: { slug: string } }) 
               <span className={styles.chip}>
                 {b.branche.emoji} {b.branche.label}
               </span>
-              <span className={styles.chip}>gilt in beide Richtungen</span>
             </div>
             <div className={styles.cover}>
               <BeispielCover titel={b.titel} brancheKey={b.branche.key} gross />
@@ -50,29 +50,15 @@ export default function BeispielSeite({ params }: { params: { slug: string } }) 
 
         <section className={styles.inhalt}>
           <div className={`${styles.inner} ${styles.spalten}`}>
-            <article className={styles.anzeige}>
-              <h1>{b.titel}</h1>
-              <dl>
-                <div>
-                  <dt>Wer wir sind</dt>
-                  <dd>{b.wer}</dd>
-                </div>
-                <div>
-                  <dt>Wen wir suchen</dt>
-                  <dd>{b.wen}</dd>
-                </div>
-                <div>
-                  <dt>Ziel der Zusammenarbeit</dt>
-                  <dd>{b.ziel}</dd>
-                </div>
-              </dl>
+            <div className={styles.anzeigeSpalte}>
+              <BeispielAnzeige b={b} />
               <Mitbringen brancheKey={b.branche.key} index={b.branche.beispiele.findIndex(x => x.titel === b.titel)} />
               <p className={styles.hinweis}>
-                Dieses Gesuch ist ein erfundenes Beispiel. Ein echtes Gesuch auf dem Marktplatz enthält noch mehr: Region,
-                Zeitraum und ein paar Sätze über die Menschen dahinter.{' '}
-                <Link href="/#ablauf">So sieht ein vollständiges Gesuch aus →</Link>
+                Dieses Gesuch ist ein erfundenes Beispiel. So sieht eine gut vorbereitete Suchanzeige auf dem Marktplatz
+                aus.{' '}
+                <Link href="/#ablauf">Was eine gute Anzeige ausmacht →</Link>
               </p>
-            </article>
+            </div>
 
             <aside className={styles.seite}>
               <div className={styles.gedanke}>

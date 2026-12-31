@@ -63,3 +63,5 @@
   .inhalt { padding: 40px 20px 56px; }
   .weitere { padding: 56px 20px 64px; }
 }
+
+.anzeigeSpalte { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
