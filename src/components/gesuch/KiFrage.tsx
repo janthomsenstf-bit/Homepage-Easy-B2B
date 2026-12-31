@@ -43,6 +43,7 @@ export default function KiFrage({ antwort, pruefen, onUebernehmen, zusatz }: Pro
         <span className={styles.kiMarke}>KI</span>
         {laeuft ? 'Denkt nach …' : !antwort.trim() ? 'Hilf mir bei der Antwort' : 'Antwort verbessern'}
       </button>
+      <span className={styles.frageInfo}>Sendet deine Antworten an Anthropic, ohne Kontaktdaten.</span>
 
       <div aria-live="polite">
         {fehler && <div className={styles.fehler}>{fehler}</div>}
