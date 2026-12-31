@@ -34,6 +34,7 @@
 
 @media (max-width: 600px) { .wahl { grid-template-columns: 1fr; gap: 8px; } .karte { padding: 8px 14px; gap: 0; } .zweck { font-size: 13px; line-height: 1.35; } .beispiel { display: none; } }
 
+.luecke { margin: 0 0 12px; padding: 8px 12px; border-radius: 8px; background: #FBF1DE; color: #7A4E0C; font-size: 14px; font-weight: 600; }
 .beispiele { font-size: 14px; line-height: 1.5; color: var(--color-text-secondary); }
 .beispiele p { margin: 0 0 4px; font-size: inherit; line-height: inherit; font-weight: 600; color: var(--color-primary); }
 .beispiele ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }

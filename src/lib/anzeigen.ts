@@ -2,7 +2,7 @@
 // prüfung vor dem Einreichen, Rechte. Wird von API-Routen und UI benutzt.
 
 import type { AnfrageStatus } from "@prisma/client";
-import { GEMEINSAM_SUCHEND, bedingungenAus, findeKategorie, leseFragebogen } from "./kategorien";
+import { FELD_FRAGEN, GEMEINSAM_SUCHEND, bedingungenAus, findeKategorie, fragenAnSuchende, leseFragebogen, lueckenIn } from "./kategorien";
 
 // ─── Status ──────────────────────────────────────────────────────
 
@@ -83,7 +83,7 @@ export const PFLICHTFELDER: PflichtFeld[] = [
   { key: "brancheId", label: "Branche", hinweis: "In welcher Branche seid ihr tätig?" },
   { key: "richtung", label: "Richtung", hinweis: "Suchst du in Dänemark oder in Deutschland?" },
   { key: "ziel", label: "Überschrift", hinweis: "Welche Überschrift soll deine Anzeige bekommen?" },
-  { key: "beschreibung", label: "Zusammenarbeit", hinweis: "Welche Zusammenarbeit wünschst du dir?" },
+  { key: "beschreibung", label: "Zusammenarbeit", hinweis: FELD_FRAGEN.beschreibung.label },
   { key: "ansprechpartner", label: "Ansprechpartner", hinweis: "Wer ist eure Ansprechperson?" },
   { key: "email", label: "E-Mail", hinweis: "Unter welcher Adresse erreichen wir dich?" },
 ];
@@ -94,9 +94,20 @@ export type Vollstaendigkeit = {
   anteil: number; // 0..1
 };
 
+/**
+ * Beim Anlegen braucht die Datenbank schon eine Branche. Bis das Unternehmen selbst eine wählt,
+ * gilt sie im Entwurf als offen, damit niemand unbemerkt in der falschen Branche landet.
+ */
+export function brancheGewaehlt(anzeige: { status?: unknown; vorbereitung?: unknown }): boolean {
+  if (anzeige.status !== "entwurf") return true;
+  const v = anzeige.vorbereitung;
+  return Boolean(v && typeof v === "object" && (v as Record<string, unknown>).brancheGewaehlt === true);
+}
+
 /** Prüft, ob eine Anzeige eingereicht werden kann. */
 export function pruefeVollstaendigkeit(anzeige: Record<string, unknown>): Vollstaendigkeit {
   const fehlend = PFLICHTFELDER.filter((f) => {
+    if (f.key === "brancheId" && !brancheGewaehlt(anzeige)) return true;
     const wert = anzeige[f.key];
     if (wert === null || wert === undefined) return true;
     if (typeof wert === "string") return wert.trim().length === 0;
@@ -119,12 +130,23 @@ export function pruefeVollstaendigkeit(anzeige: Record<string, unknown>): Vollst
     for (const f of GEMEINSAM_SUCHEND) {
       if (!fragebogen?.antworten[f.key]) fehlend.push({ key: f.key, label: "Zusammenarbeit", hinweis: f.label });
     }
+    // Platzhalter aus KI-Vorschlägen dürfen nicht veröffentlicht werden, auch nicht in freiwilligen Antworten.
+    const kategorie = findeKategorie(fragebogen?.kategorie);
+    const fragen = kategorie && fragebogen ? fragenAnSuchende(kategorie, fragebogen.antworten) : null;
+    const texte = [
+      ...Object.values(FELD_FRAGEN).map((f) => ({ ...f, wert: anzeige[f.key] })),
+      ...(fragen ? [...fragen.gemeinsam, ...fragen.speziell].map((f) => ({ ...f, wert: fragebogen?.antworten[f.key] })) : []),
+    ];
+    for (const t of texte) {
+      const luecken = lueckenIn(t.wert as string | null | undefined);
+      if (luecken.length > 0) fehlend.push({ key: t.key, label: "Lücke", hinweis: `${t.label} Bitte noch ergänzen: ${luecken.join(", ")}` });
+    }
   }
 
   return {
     vollstaendig: fehlend.length === 0,
     fehlend,
-    anteil: (gesamt - fehlend.length) / gesamt,
+    anteil: Math.max(0, gesamt - fehlend.length) / gesamt,
   };
 }
 

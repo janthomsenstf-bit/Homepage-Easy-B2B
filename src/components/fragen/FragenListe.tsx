@@ -9,6 +9,8 @@ export type FragenPunkt = {
   /** Überschrift, die vor diesem Punkt steht. */
   gruppe?: string
   beantwortet: boolean
+  /** Offen gebliebene Platzhalter in der Antwort. */
+  luecken?: string[]
   /** Kurzer Auszug der Antwort, sichtbar wenn die Frage zugeklappt ist. */
   auszug?: string
   inhalt: ReactNode
