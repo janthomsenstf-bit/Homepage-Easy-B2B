@@ -82,7 +82,7 @@ export const PFLICHTFELDER: PflichtFeld[] = [
   { key: "standort", label: "Standort", hinweis: "Wo sitzt ihr?" },
   { key: "brancheId", label: "Branche", hinweis: "In welcher Branche seid ihr tätig?" },
   { key: "richtung", label: "Richtung", hinweis: "Suchst du in Dänemark oder in Deutschland?" },
-  { key: "ziel", label: "Dein Gesuch in einem Satz", hinweis: "Das wird die Überschrift." },
+  { key: "ziel", label: "Überschrift", hinweis: "Welche Überschrift soll deine Anzeige bekommen?" },
   { key: "beschreibung", label: "Zusammenarbeit", hinweis: "Welche Zusammenarbeit wünschst du dir?" },
   { key: "ansprechpartner", label: "Ansprechpartner", hinweis: "Wer ist eure Ansprechperson?" },
   { key: "email", label: "E-Mail", hinweis: "Unter welcher Adresse erreichen wir dich?" },

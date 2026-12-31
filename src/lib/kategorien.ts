@@ -5,7 +5,7 @@
 // Die Antworten der Suchenden liegen in Anfrage.vorbereitung (Json) unter „fragebogen“.
 // Beschreibung, Bedingungen und Überschrift bleiben in ihren eigenen Feldern.
 
-export type Frage = { key: string; label: string; hilfe?: string; beispiel?: string }
+export type Frage = { key: string; label: string; hilfe?: string }
 
 export type KategorieKey =
   | 'vertrieb' | 'lieferung' | 'projekt' | 'service' | 'entwicklung' | 'bildung' | 'anderes'
@@ -28,18 +28,18 @@ export const BEDINGUNGEN_MAX = 3
 
 /** Für alle Kategorien gleich. „Welche Zusammenarbeit“ und die Bedingungen haben eigene Felder. */
 export const GEMEINSAM_SUCHEND: Frage[] = [
-  { key: 'wer', label: 'Wer seid ihr, und wen sucht ihr als Partner?', hilfe: 'Bitte ohne Firmennamen, dein Gesuch erscheint anonym.', beispiel: 'Wir sind eine kleine Brennerei und suchen eine Handelsvertretung mit Kontakten zu Bars.' },
-  { key: 'erreichen', label: 'Was wollt ihr gemeinsam erreicht haben?', hilfe: 'Denk ein Jahr voraus. Gern mit einer Zahl.', beispiel: 'Mit 15 Bars arbeiten wir fest zusammen.' },
-  { key: 'aufgaben', label: 'Welche Aufgaben übernimmt dein Partner, welche ihr?', beispiel: 'Der Partner öffnet Türen und besucht die Bars, wir schulen und liefern.' },
-  { key: 'einsatz', label: 'Wie viel Zeit und Budget habt ihr eingeplant?', hilfe: 'Es reicht, ob ein Budget da ist. Den Betrag brauchst du nicht zu nennen.', beispiel: 'Ein Tag pro Woche, Budget für gemeinsame Abende ist eingeplant.' },
-  { key: 'erreichbar', label: 'Wer ist für den Partner da, in welcher Sprache, und wie schnell?', hilfe: 'Nenn keine Namen, die Rolle genügt.', beispiel: 'Unsere Vertriebsleitung auf Deutsch und Englisch, Antwort innerhalb von zwei Tagen.' },
-  { key: 'kennenlernen', label: 'Wie könnt ihr euch erst einmal kennenlernen?', beispiel: 'Ein Besuch bei uns im Betrieb, danach eine kleine Probephase.' },
-  { key: 'beginn', label: 'Wann soll die Zusammenarbeit beginnen?', beispiel: 'Ab März 2027' },
+  { key: 'wer', label: 'Wer seid ihr, und wen sucht ihr als Partner?', hilfe: 'Bitte ohne Firmennamen, dein Gesuch erscheint anonym.' },
+  { key: 'erreichen', label: 'Was wollt ihr gemeinsam erreicht haben?', hilfe: 'Denk ein Jahr voraus. Gern mit einer Zahl.' },
+  { key: 'aufgaben', label: 'Welche Aufgaben übernimmt dein Partner, welche ihr?' },
+  { key: 'einsatz', label: 'Wie viel Zeit und Budget habt ihr eingeplant?', hilfe: 'Es reicht, ob ein Budget da ist. Den Betrag brauchst du nicht zu nennen.' },
+  { key: 'erreichbar', label: 'Wer ist für den Partner da, in welcher Sprache, und wie schnell?', hilfe: 'Nenn keine Namen, die Rolle genügt.' },
+  { key: 'kennenlernen', label: 'Wie könnt ihr euch erst einmal kennenlernen?' },
+  { key: 'beginn', label: 'Wann soll die Zusammenarbeit beginnen?' },
 ]
 
 /** Diese drei Antworten liegen in eigenen Datenbankfeldern. Sie stehen immer am Anfang. */
 export const FELD_FRAGEN = {
-  ziel: { key: 'ziel', label: 'Wie lautet dein Gesuch in einem Satz?', hilfe: 'Das erscheint als Überschrift auf dem Marktplatz.' },
+  ziel: { key: 'ziel', label: 'Welche Überschrift soll deine Anzeige bekommen?', hilfe: 'Sag kurz, wer ihr seid, wen ihr sucht und wofür.' },
   beschreibung: { key: 'beschreibung', label: 'Welche Zusammenarbeit wünschst du dir?' },
   mustHaves: { key: 'mustHaves', label: 'Was muss dein Partner unbedingt mitbringen?', hilfe: 'Höchstens drei Punkte. Jeder Interessent beantwortet sie einzeln.' },
 } satisfies Record<string, Frage>

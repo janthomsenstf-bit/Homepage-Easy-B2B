@@ -54,8 +54,8 @@ export default function FragenSchritte({ schritte, aktiv, setAktiv, aktionen, st
     zuletzt.current = aktiv
     const seite = karte.current?.querySelector<HTMLElement>(`[data-schritt="${aktiv}"]`)
     if (!karte.current || !seite) return
-    const oben = karte.current.getBoundingClientRect().top
-    if (oben < 70 || oben > window.innerHeight / 2) karte.current.scrollIntoView({ block: 'start' })
+    const { top, bottom } = karte.current.getBoundingClientRect()
+    if (top < 70 || bottom > window.innerHeight) karte.current.scrollIntoView({ block: 'start' })
     // Am Computer gleich ins Feld, auf dem Handy nicht: Dort würde die Tastatur die Frage verdecken.
     const feld = window.matchMedia('(pointer: fine)').matches && seite.dataset.art === 'frage'
       ? seite.querySelector<HTMLElement>('textarea:not(:disabled), input:not(:disabled)')
@@ -107,7 +107,7 @@ export default function FragenSchritte({ schritte, aktiv, setAktiv, aktionen, st
             aria-labelledby={`titel-${s.key}`}
             className={richtung === 'ruhe' ? undefined : richtung === 'vor' ? styles.vonRechts : styles.vonLinks}
           >
-            <p className={styles.zeile}>{s.frage?.gruppe ?? s.zeile}</p>
+            <p className={s.frage ? `${styles.zeile} ${styles.gruppe}` : styles.zeile}>{s.frage?.gruppe ?? s.zeile}</p>
             <h2 id={`titel-${s.key}`} tabIndex={-1}>{s.titel}</h2>
             {s.inhalt}
           </section>

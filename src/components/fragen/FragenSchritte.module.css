@@ -48,6 +48,8 @@
   .stand { margin-bottom: 14px; }
   .leiste { gap: 3px; }
   .fenster { min-height: 210px; }
+  .gruppe { display: none; }
+  .fenster h2 { margin-bottom: 10px; }
   .knoepfe { gap: 8px; margin-top: 10px; }
   .zurueck, .weiter { padding: 12px 18px; }
   .aktionen { order: 3; width: 100%; justify-content: space-between; }

@@ -6,7 +6,8 @@ import type { KiFrageErgebnis } from '@/lib/kiPruefungTypen'
 import { FELD_FRAGEN, GEMEINSAM_SUCHEND, bedingungenAus, findeKategorie, type Frage } from '@/lib/kategorien'
 import type { FragenPunkt } from './FragenListe'
 import type { Schritt } from './FragenSchritte'
-import { Bedingungen, FrageFeld } from './GesuchFragen'
+import { BEISPIELE } from '@/lib/beispiele'
+import { Bedingungen, Beispiele, FrageFeld } from './GesuchFragen'
 import styles from './Fragen.module.css'
 
 type Werte = {
@@ -33,6 +34,8 @@ type Props = {
 /** Alle Fragen an den Suchenden mit ihren Eingabefeldern. Reihenfolge und Anzahl passen zu gesuchStand() in lib/kategorien. */
 export function gesuchPunkte({ werte, onFeld, onAntwort, deaktiviert, zusatz, kiPruefen, kiZusatz }: Props): FragenPunkt[] {
   const kategorie = findeKategorie(werte.kategorie)
+  const beispiele = BEISPIELE[kategorie?.key ?? 'anderes']
+  const zeige = (key: string) => !deaktiviert && <Beispiele texte={beispiele[key]} />
 
   const ki = (key: string, antwort: string, uebernehmen: (text: string) => void) =>
     kiPruefen && !deaktiviert && (
@@ -46,6 +49,7 @@ export function gesuchPunkte({ werte, onFeld, onAntwort, deaktiviert, zusatz, ki
       inhalt: (
         <>
           <FrageFeld frage={f} wert={wert} onChange={onAntwort} deaktiviert={deaktiviert} />
+          {zeige(f.key)}
           {ki(f.key, wert, t => onAntwort(f.key, t))}
         </>
       ),
@@ -64,9 +68,9 @@ export function gesuchPunkte({ werte, onFeld, onAntwort, deaktiviert, zusatz, ki
             <input
               id="ziel" value={werte.ziel} disabled={deaktiviert} onChange={e => onFeld('ziel', e.target.value)}
               aria-label={FELD_FRAGEN.ziel.label} aria-describedby="ziel-hilfe"
-              placeholder="Brennerei sucht Vertriebspartner für Bars und Restaurants"
             />
           </div>
+          {zeige('ziel')}
           {ki('ziel', werte.ziel, t => onFeld('ziel', t))}
         </>
       ),
@@ -78,12 +82,13 @@ export function gesuchPunkte({ werte, onFeld, onAntwort, deaktiviert, zusatz, ki
         <>
           <div className={styles.feld}>
             <textarea
-              id="beschreibung" rows={4} value={werte.beschreibung} disabled={deaktiviert}
+              id="beschreibung" rows={3} value={werte.beschreibung} disabled={deaktiviert}
               onChange={e => onFeld('beschreibung', e.target.value)}
               aria-label={FELD_FRAGEN.beschreibung.label}
               placeholder="Was wollt ihr zusammen machen, und was ist dir dabei wichtig?"
             />
           </div>
+          {zeige('beschreibung')}
           {ki('beschreibung', werte.beschreibung, t => onFeld('beschreibung', t))}
           {zusatz}
         </>
@@ -94,7 +99,7 @@ export function gesuchPunkte({ werte, onFeld, onAntwort, deaktiviert, zusatz, ki
       beantwortet: bedingungen.length > 0, auszug: bedingungen.join(', '),
       inhalt: (
         <>
-          <Bedingungen wert={werte.mustHaves} onChange={w => onFeld('mustHaves', w)} deaktiviert={deaktiviert} />
+          <Bedingungen wert={werte.mustHaves} onChange={w => onFeld('mustHaves', w)} deaktiviert={deaktiviert} beispiele={beispiele.mustHaves} />
           {ki('mustHaves', bedingungen.join('\n'), t => onFeld('mustHaves', t))}
           <details className={styles.mehr}>
             <summary>Was wäre außerdem schön? (freiwillig){werte.niceToHaves.trim() && ' ✓'}</summary>

@@ -39,18 +39,32 @@ export function FrageFeld({ frage, wert, onChange, deaktiviert }: FeldProps) {
         id={id} rows={2} maxLength={ANTWORT_MAX} value={wert} disabled={deaktiviert} aria-label={frage.label}
         aria-describedby={frage.hilfe ? `${id}-hilfe` : undefined}
         onChange={e => onChange(frage.key, e.target.value)}
-        placeholder={frage.beispiel ? `Zum Beispiel: ${frage.beispiel}` : undefined}
       />
     </div>
   )
 }
 
-type BedingungenProps = { wert: string; onChange: (wert: string) => void; deaktiviert?: boolean }
+/** Zwei bis drei erfundene Antworten zur Orientierung. */
+export function Beispiele({ texte }: { texte: string[] | undefined }) {
+  if (!texte?.length) return null
+  return (
+    <div className={styles.beispiele}>
+      <p>So könnte deine Antwort aussehen:</p>
+      <ul>{texte.map(t => <li key={t}>„{t}“</li>)}</ul>
+    </div>
+  )
+}
 
-const BEISPIELE = ['z. B. Kontakte in der Branche', 'z. B. Erfahrung mit ähnlichen Projekten', 'z. B. regelmäßig vor Ort']
+type BedingungenProps = {
+  wert: string
+  onChange: (wert: string) => void
+  deaktiviert?: boolean
+  /** Je Feld ein Beispiel, sichtbar solange das Feld leer ist. */
+  beispiele?: string[]
+}
 
 /** Bis zu drei Bedingungen. Der Text bleibt zeilenweise in „mustHaves“. */
-export function Bedingungen({ wert, onChange, deaktiviert }: BedingungenProps) {
+export function Bedingungen({ wert, onChange, deaktiviert, beispiele = [] }: BedingungenProps) {
   const zeilen = wert.split('\n')
   // Ältere Gesuche können mehr als drei Zeilen haben. Davon geht nichts verloren.
   const anzahl = Math.max(BEDINGUNGEN_MAX, zeilen.length)
@@ -61,7 +75,7 @@ export function Bedingungen({ wert, onChange, deaktiviert }: BedingungenProps) {
       <p className={styles.hilfe}>{FELD_FRAGEN.mustHaves.hilfe}</p>
       {felder.map((z, i) => (
         <input
-          key={i} value={z} maxLength={200} aria-label={`Bedingung ${i + 1}`} placeholder={BEISPIELE[i]}
+          key={i} value={z} maxLength={200} aria-label={`Bedingung ${i + 1}`} placeholder={beispiele[i] && `z. B. ${beispiele[i]}`}
           onChange={e => {
             const neu = [...felder]
             neu[i] = e.target.value
