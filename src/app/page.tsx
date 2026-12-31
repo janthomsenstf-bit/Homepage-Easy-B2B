@@ -11,7 +11,7 @@ import Einblenden from '@/components/home/Einblenden'
 import SchrittKopf from '@/components/home/SchrittKopf'
 import SchrittLeiste from '@/components/home/SchrittLeiste'
 import { HOME_FAQ, LAUFBAND, WAS_GEHT } from '@/lib/content'
-import { KENNST_DU_DAS, NACH_DEM_MATCH, NACH_DEM_MATCH_WARUM } from '@/lib/ideen'
+import { NACH_DEM_MATCH, NACH_DEM_MATCH_WARUM } from '@/lib/ideen'
 import styles from './page.module.css'
 import b from '@/components/home/Bereiche.module.css'
 
@@ -120,26 +120,11 @@ export default function Home() {
           <div className={styles.inner}>
             <Einblenden>
               <SchrittKopf nr={2} von={4} eyebrow="Ideen finden">
-                Was suchen andere? <em>Und was könntest du suchen?</em>
+                Wen brauchst du drüben? <em>60 Beispiele aus zehn Branchen.</em>
               </SchrittKopf>
               <p className={b.einleitung}>
-                Es fehlt selten an Kontakten. Meist fehlt der eine richtige, und jemand, der beide Seiten versteht.
-                Kommt dir einer dieser Sätze bekannt vor?
-              </p>
-            </Einblenden>
-            <ul className={b.kennst}>
-              {KENNST_DU_DAS.map((k, i) => (
-                <Einblenden as="li" key={k.text} verzoegerung={(i % 3) * 90}>
-                  <span aria-hidden="true">{k.emoji}</span>
-                  <span>{k.text}</span>
-                </Einblenden>
-              ))}
-            </ul>
-            <Einblenden>
-              <h3 className={b.zwischen}>So sehen Gesuche in deiner Branche aus.</h3>
-              <p className={b.zwischenText}>
-                Wähl eine Branche und klapp ein Beispiel auf. Vielleicht entdeckst du einen Partner, an den du noch gar
-                nicht gedacht hast.
+                Vertriebspartner, Logistik, Service oder ein gemeinsames Projekt. Wähl deine Branche und sieh, wen andere
+                suchen.
               </p>
               <IdeenFinden />
             </Einblenden>
