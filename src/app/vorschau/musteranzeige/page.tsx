@@ -10,7 +10,11 @@ export default function MusterAnzeigeVorschau() {
   return (
     <>
       <Nav />
-      <MusterAnzeige />
+      <main style={{ background: '#FFFFFF', padding: 'clamp(20px, 4vw, 56px) clamp(12px, 3vw, 32px)' }}>
+        <div style={{ maxWidth: 1160, margin: '0 auto' }}>
+          <MusterAnzeige />
+        </div>
+      </main>
       <Footer />
     </>
   )

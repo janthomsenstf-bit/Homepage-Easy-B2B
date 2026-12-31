@@ -1,105 +1,141 @@
-import Link from 'next/link'
-import { RichtungFlaggen } from '@/components/ui/Flagge'
+import { Flagge } from '@/components/ui/Flagge'
+import DeutschlandKarte from './DeutschlandKarte'
 import { MUSTER as m } from '@/lib/musteranzeige'
 import s from './MusterAnzeige.module.css'
 
-/** Die vollständig ausgefüllte Musteranzeige, so wie ein Interessent sie lesen würde. */
+function Haken() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" className={s.haken} aria-hidden="true">
+      <path d="M5 12.5l4 4L19 7" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+function Pfeil() {
+  return (
+    <svg width="22" height="14" viewBox="0 0 24 14" fill="none" className={s.pfeil} aria-hidden="true">
+      <path d="M2 7h18m0 0l-5-5m5 5l-5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+/** Die vollständig ausgefüllte Musteranzeige: dunkler Kopf, Text links, Fakten rechts. */
 export default function MusterAnzeige() {
   return (
-    <main>
-      <section className={s.kopf}>
-        <div className={`${s.inner} ${s.kopfRaster}`}>
-          <div>
-            <div className={s.chips}>
-              <span className={s.fiktiv}>Musteranzeige · erfunden</span>
-              <span className={s.chip}><RichtungFlaggen richtung={m.richtung} /> {m.richtung}</span>
-              {m.chips.map(c => <span key={c} className={s.chip}>{c}</span>)}
+    <article className={s.karte} aria-label="Musteranzeige, erfunden">
+      <header className={s.kopf}>
+        <div className={s.kopfZeile}>
+          <span className={s.beispiel}>Beispiel · erfunden</span>
+          <span className={s.chip}>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" strokeWidth="1.8" />
+              <path d="M8 11V8a4 4 0 018 0v3" stroke="currentColor" strokeWidth="1.8" />
+            </svg>
+            Anonym
+          </span>
+        </div>
+        <h1>{m.titel}</h1>
+        <p className={s.richtung}>
+          <Flagge land="dk" hoehe={15} /><Pfeil /><Flagge land="de" hoehe={15} /> {m.richtungLang}
+        </p>
+        <div className={s.chips}>
+          {m.chips.map(c => <span key={c} className={s.chip}>{c}</span>)}
+          <span className={s.chipGold}>aktiv bis {m.aktivBis}</span>
+        </div>
+      </header>
+
+      <div className={s.inhalt}>
+        <div className={s.haupt}>
+          <section>
+            <h2>Wer wir sind</h2>
+            {m.werWirSind.map(t => <p key={t}>{t}</p>)}
+          </section>
+
+          <section>
+            <h2>Wen wir suchen</h2>
+            <p>{m.wenIntro}</p>
+            <ul className={s.punkte}>{m.wen.map(t => <li key={t}>{t}</li>)}</ul>
+            <p className={s.zwischen}>{m.mussIntro}</p>
+            <ul className={s.liste}>{m.muss.map(t => <li key={t}><Haken />{t}</li>)}</ul>
+          </section>
+
+          <section>
+            <h2>Was wir gemeinsam erreichen wollen</h2>
+            <p>{m.ziel}</p>
+          </section>
+
+          <section>
+            <h2>Wer was übernimmt</h2>
+            <div className={s.zwei}>
+              <div><h3>Du</h3><ul className={s.liste}>{m.du.map(t => <li key={t}>{t}</li>)}</ul></div>
+              <div><h3>Wir</h3><ul className={s.liste}>{m.wir.map(t => <li key={t}>{t}</li>)}</ul></div>
             </div>
-            <h1>{m.titel}</h1>
+          </section>
+
+          <section>
+            <h2>Eine Zusammenarbeit mit uns bedeutet</h2>
+            <ul className={`${s.liste} ${s.listeZwei}`}>{m.bedeutet.map(t => <li key={t}><Haken />{t}</li>)}</ul>
+          </section>
+
+          <section>
+            <h2>So lernen wir uns kennen</h2>
+            <ol className={s.schritte}>
+              {m.schritte.map(x => <li key={x.wann}><span>{x.wann}</span><h3>{x.titel}</h3><p>{x.text}</p></li>)}
+            </ol>
+          </section>
+
+          <section className={s.anmerkung}>
+            <h2>Persönliche Anmerkung</h2>
+            <p>{m.anmerkung}</p>
+          </section>
+        </div>
+
+        <aside className={s.seite}>
+          <div className={s.fakt}>
+            <h2>Selbsteinschätzung</h2>
+            <p className={s.klein}>Eigene Angabe des Unternehmens, keine Bewertung durch Easy B2B.</p>
+            <p className={s.wert}><span>{m.reifeLabel}</span><strong>{m.reife}/10</strong></p>
+            <div className={s.balken} aria-hidden="true"><div style={{ width: `${m.reife * 10}%` }} /></div>
+            <ul className={s.status}>
+              {m.fertig.map(t => <li key={t}><Haken />{t}</li>)}
+              {m.offen.map(t => <li key={t} className={s.offen}><span aria-hidden="true" />{t} (in Arbeit)</li>)}
+            </ul>
+            <dl className={s.skala}>
+              {m.skala.map(x => <div key={x.n}><dt>{x.n}</dt><dd>{x.t}</dd></div>)}
+            </dl>
           </div>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/szenen/lebensmittel-0.svg" alt="Zeichnung: links die Brennerei, rechts eine Bar" className={s.bild} />
-        </div>
-        <dl className={`${s.inner} ${s.eckdaten}`}>
-          {m.eckdaten.map(e => <div key={e.label}><dt>{e.label}</dt><dd>{e.wert}</dd></div>)}
-        </dl>
-      </section>
 
-      <section className={s.koerper}>
-        <div className={`${s.inner} ${s.layout}`}>
-          <article className={s.artikel}>
-            <div>
-              <h2>Wer wir sind und wen wir suchen</h2>
-              {m.wer.map(t => <p key={t} className={s.lead}>{t}</p>)}
+          <div className={s.fakt}>
+            <h2>Wo gesucht wird</h2>
+            <p className={s.stark}>{m.region}</p>
+            <div className={s.karteRahmen}>
+              <DeutschlandKarte
+                start={m.karte.start} spaeter={m.karte.spaeter} nadeln={m.karte.nadeln}
+                beschreibung={`Deutschlandkarte. Zum Start: ${m.karte.startText}. Danach: ${m.karte.spaeterText}.`}
+              />
             </div>
+            <dl className={s.legende}>
+              <div><dt><i className={s.farbeStart} />Zum Start</dt><dd>{m.karte.startText}</dd></div>
+              <div><dt><i className={s.farbeSpaeter} />Danach</dt><dd>{m.karte.spaeterText}</dd></div>
+            </dl>
+          </div>
 
-            <div>
-              <h2>Was du mitbringen solltest</h2>
-              <ul className={s.haken}>{m.bedingungen.map(t => <li key={t}>{t}</li>)}</ul>
+          <div className={s.fakt}>
+            <h2>Laufzeit der Anzeige</h2>
+            <div className={s.laufzeit}>
+              <div><span>Start</span><strong>{m.aktivAb}</strong></div>
+              <Pfeil />
+              <div><span>Ende</span><strong>{m.aktivBis}</strong></div>
             </div>
+          </div>
+        </aside>
+      </div>
 
-            <div>
-              <h2>Was wir gemeinsam erreichen wollen</h2>
-              <div className={s.ziel}><strong>{m.ziel.zahl}</strong><p>{m.ziel.text}</p></div>
-              <h3>Wo wir anfangen</h3>
-              <p>{m.region}</p>
-            </div>
-
-            <div>
-              <h2>Wer was übernimmt</h2>
-              <div className={s.zwei}>
-                <div className={s.kasten}><h3>Du</h3><ul className={s.liste}>{m.aufgabenDu.map(t => <li key={t}>{t}</li>)}</ul></div>
-                <div className={s.kasten}><h3>Wir</h3><ul className={s.liste}>{m.aufgabenWir.map(t => <li key={t}>{t}</li>)}</ul></div>
-              </div>
-            </div>
-
-            <div>
-              <h2>Worauf du dich verlassen kannst</h2>
-              <div className={s.zusagen}>
-                <div><h3>Dein Anteil am Erfolg</h3><p>{m.erfolg}</p></div>
-                <div><h3>Menge und Lieferung</h3><p>{m.planen}</p></div>
-                <div><h3>Wer für dich da ist</h3><p>{m.einsatz}</p></div>
-              </div>
-            </div>
-
-            <div>
-              <h2>Wie weit wir sind</h2>
-              <ol className={s.stufen} aria-label={`Selbsteinschätzung: ${m.stufen[m.stufe]}`}>
-                {m.stufen.map((t, i) => <li key={t} className={i <= m.stufe ? s.an : ''} aria-current={i === m.stufe ? 'step' : undefined}>{t}</li>)}
-              </ol>
-              <p>{m.einschaetzung}</p>
-              <ul className={s.stand}>
-                {m.vorbereitung.map(v => (
-                  <li key={v.text}><span>{v.text}</span><em className={v.stand === 'fertig' ? s.fertig : s.arbeit}>{v.stand}</em></li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <h2>So lernen wir uns kennen</h2>
-              <ol className={s.schritte}>
-                {m.schritte.map(x => <li key={x.wann}><span>{x.wann}</span><h3>{x.titel}</h3><p>{x.text}</p></li>)}
-              </ol>
-            </div>
-          </article>
-
-          <aside className={s.seite}>
-            <div className={s.cta}>
-              <h2>So könnte dein Gesuch aussehen</h2>
-              <p>Du beantwortest ein paar Fragen. Wir lesen alles persönlich und helfen dir beim Formulieren.</p>
-              <Link href="/anfrage-einreichen">Eigenes Gesuch aufgeben →</Link>
-            </div>
-            <div className={s.box}>
-              <h3>Von Easy B2B geprüft</h3>
-              <p>Ein echtes Gesuch liest ein Mensch, bevor es erscheint. Ist etwas unklar, fragen wir nach.</p>
-            </div>
-            <div className={s.box}>
-              <h3>Anonym veröffentlicht</h3>
-              <p>Firmenname und Kontaktdaten gibt es erst, wenn beide Seiten Ja sagen.</p>
-            </div>
-          </aside>
-        </div>
-      </section>
-    </main>
+      <footer className={s.fuss}>
+        <p><strong>Bist du genau die Person, die hier gesucht wird?</strong> Dann schreib uns kurz, warum du gut passt und was du beitragen kannst. Wir bringen euch zusammen, sobald beide Ja sagen.</p>
+        {/* Im Muster ohne Funktion: Auf eine erfundene Anzeige kann sich niemand melden. */}
+        <span className={s.knopf}>Ich interessiere mich</span>
+      </footer>
+    </article>
   )
 }
