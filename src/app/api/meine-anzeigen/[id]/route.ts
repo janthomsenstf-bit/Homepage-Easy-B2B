@@ -70,7 +70,6 @@ export async function PATCH(request: NextRequest, { params }: { params: { id: st
     setze("partnerErwartungen", liste(body.partnerErwartungen));
     setze("zielgruppe", liste(body.zielgruppe));
 
-    if (body.brancheId) setze("brancheId", String(body.brancheId));
     if (body.richtung === "de_dk" || body.richtung === "dk_de") setze("richtung", body.richtung);
     if (["lieferant", "kunden", "kooperation", "vertrieb"].includes(body.art)) setze("art", body.art);
     if (["idee", "konzept", "bereit", "sofort"].includes(body.reifegrad)) setze("reifegrad", body.reifegrad);
@@ -78,13 +77,18 @@ export async function PATCH(request: NextRequest, { params }: { params: { id: st
 
     // Kategorie und Antworten liegen in „vorbereitung“, ältere Angaben dort bleiben erhalten.
     const fragebogen = bereinigeFragebogen(body.fragebogen);
-    if (fragebogen) {
-      const bisher =
-        anzeige.vorbereitung && typeof anzeige.vorbereitung === "object" && !Array.isArray(anzeige.vorbereitung)
-          ? anzeige.vorbereitung
-          : {};
-      setze("vorbereitung", { ...bisher, fragebogen });
-      setze("art", findeKategorie(fragebogen.kategorie)?.art);
+    const bisher =
+      anzeige.vorbereitung && typeof anzeige.vorbereitung === "object" && !Array.isArray(anzeige.vorbereitung)
+        ? anzeige.vorbereitung
+        : {};
+    if (fragebogen) setze("art", findeKategorie(fragebogen.kategorie)?.art);
+    if (body.brancheId) setze("brancheId", String(body.brancheId));
+    if (fragebogen || body.brancheId) {
+      setze("vorbereitung", {
+        ...bisher,
+        ...(fragebogen ? { fragebogen } : {}),
+        ...(body.brancheId ? { brancheGewaehlt: true } : {}),
+      });
     }
 
     if (body.reifegradScore !== undefined && body.reifegradScore !== null && body.reifegradScore !== "") {

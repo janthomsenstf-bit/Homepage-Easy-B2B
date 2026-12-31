@@ -1,6 +1,6 @@
 'use client'
 
-import { ANTWORT_MAX, BEDINGUNGEN_MAX, FELD_FRAGEN, KATEGORIEN, type Frage } from '@/lib/kategorien'
+import { ANTWORT_MAX, BEDINGUNGEN_MAX, FELD_FRAGEN, KATEGORIEN, lueckenIn, type Frage } from '@/lib/kategorien'
 import styles from './Fragen.module.css'
 
 type WahlProps = { wert: string; onWahl: (key: string) => void; deaktiviert?: boolean }
@@ -40,6 +40,16 @@ export function FrageFeld({ frage, wert, onChange, deaktiviert }: FeldProps) {
         aria-describedby={frage.hilfe ? `${id}-hilfe` : undefined}
         onChange={e => onChange(frage.key, e.target.value)}
       />
+    </div>
+  )
+}
+
+/** Erinnert an Platzhalter, die aus einem KI-Vorschlag stehen geblieben sind. */
+export function LueckenHinweis({ text }: { text: string }) {
+  const luecken = lueckenIn(text)
+  return (
+    <div role="status">
+      {luecken.length > 0 && <p className={styles.luecke}>Bitte noch ergänzen: {luecken.join(', ')}</p>}
     </div>
   )
 }

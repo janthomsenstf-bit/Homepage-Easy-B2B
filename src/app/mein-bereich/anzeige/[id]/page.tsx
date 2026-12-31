@@ -9,10 +9,10 @@ import { KategorieWahl } from '@/components/fragen/GesuchFragen'
 import FragenSchritte, { FragenUebersicht, type Schritt } from '@/components/fragen/FragenSchritte'
 import { alsSchritte, gesuchPunkte } from '@/components/fragen/gesuchPunkte'
 import type { KiFrageErgebnis } from '@/lib/kiPruefungTypen'
-import { GEMEINSAM_SUCHEND, findeKategorie, leseFragebogen } from '@/lib/kategorien'
+import { findeKategorie, fragenAnSuchende, istBeantwortet, leseFragebogen } from '@/lib/kategorien'
 import {
   STATUS_LABEL, STATUS_FARBE, STATUS_ERKLAERUNG,
-  istBearbeitbar, type PflichtFeld,
+  brancheGewaehlt, istBearbeitbar, type PflichtFeld,
 } from '@/lib/anzeigen'
 
 type Branche = { id: string; name: string }
@@ -62,10 +62,11 @@ function startSchritt(form: Formular, status: string): string {
   if (status !== 'entwurf') return 'fertig'
   const kategorie = findeKategorie(form.kategorie)
   if (!kategorie) return 'kategorie'
-  if (!form.ziel.trim()) return 'ziel'
-  if (!form.beschreibung.trim()) return 'beschreibung'
-  if (!form.mustHaves.trim()) return 'mustHaves'
-  return [...GEMEINSAM_SUCHEND, ...kategorie.suchend].find(f => !form.antworten[f.key]?.trim())?.key ?? 'fertig'
+  if (!istBeantwortet(form.ziel)) return 'ziel'
+  if (!istBeantwortet(form.beschreibung)) return 'beschreibung'
+  if (!istBeantwortet(form.mustHaves)) return 'mustHaves'
+  const { gemeinsam, speziell } = fragenAnSuchende(kategorie, form.antworten)
+  return [...gemeinsam, ...speziell].find(f => !istBeantwortet(form.antworten[f.key]))?.key ?? 'fertig'
 }
 
 const AUTOMATISCH_NACH_MS = 1500
@@ -126,7 +127,7 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
           firmenname: a.firmenname ?? '',
           standort: a.standort ?? '',
           website: a.website ?? '',
-          brancheId: a.brancheId ?? '',
+          brancheId: brancheGewaehlt(a) ? a.brancheId ?? '' : '',
           gesuchteBranche: a.gesuchteBranche ?? '',
           richtung: a.richtung ?? 'dk_de',
           art: a.art ?? 'vertrieb',
@@ -324,7 +325,7 @@ export default function AnzeigeEditorPage({ params }: { params: { id: string } }
   // Was inzwischen beantwortet ist, verschwindet aus der Liste der fehlenden Angaben.
   const nochOffen = fehlendeFelder.filter(f => {
     const wert = f.key in form ? form[f.key as keyof Formular] : form.antworten[f.key]
-    return typeof wert !== 'string' || !wert.trim()
+    return typeof wert !== 'string' || !istBeantwortet(wert)
   })
   const alleNachgetragen = fehlendeFelder.length > 0 && nochOffen.length === 0
 

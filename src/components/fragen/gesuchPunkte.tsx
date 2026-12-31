@@ -3,11 +3,11 @@
 import type { ReactNode } from 'react'
 import KiFrage from '@/components/gesuch/KiFrage'
 import type { KiFrageErgebnis } from '@/lib/kiPruefungTypen'
-import { FELD_FRAGEN, GEMEINSAM_SUCHEND, bedingungenAus, findeKategorie, type Frage } from '@/lib/kategorien'
+import { FELD_FRAGEN, bedingungenAus, findeKategorie, fragenAnSuchende, istBeantwortet, lueckenIn, type Frage } from '@/lib/kategorien'
 import type { FragenPunkt } from './FragenListe'
 import type { Schritt } from './FragenSchritte'
 import { BEISPIELE } from '@/lib/beispiele'
-import { Bedingungen, Beispiele, FrageFeld } from './GesuchFragen'
+import { Bedingungen, Beispiele, FrageFeld, LueckenHinweis } from './GesuchFragen'
 import styles from './Fragen.module.css'
 
 type Werte = {
@@ -45,10 +45,11 @@ export function gesuchPunkte({ werte, onFeld, onAntwort, deaktiviert, zusatz, ki
   const frage = (f: Frage, gruppe?: string): FragenPunkt => {
     const wert = werte.antworten[f.key] ?? ''
     return {
-      key: f.key, titel: f.label, gruppe, beantwortet: Boolean(wert.trim()), auszug: wert.trim(),
+      key: f.key, titel: f.label, gruppe, beantwortet: istBeantwortet(wert), luecken: lueckenIn(wert), auszug: wert.trim(),
       inhalt: (
         <>
           <FrageFeld frage={f} wert={wert} onChange={onAntwort} deaktiviert={deaktiviert} />
+          <LueckenHinweis text={wert} />
           {zeige(f.key)}
           {ki(f.key, wert, t => onAntwort(f.key, t))}
         </>
@@ -56,11 +57,12 @@ export function gesuchPunkte({ werte, onFeld, onAntwort, deaktiviert, zusatz, ki
     }
   }
 
+  const fragen = kategorie && fragenAnSuchende(kategorie, werte.antworten)
   const bedingungen = bedingungenAus(werte.mustHaves)
   return [
     {
       key: 'ziel', titel: FELD_FRAGEN.ziel.label, gruppe: 'Eure Zusammenarbeit',
-      beantwortet: Boolean(werte.ziel.trim()), auszug: werte.ziel.trim(),
+      beantwortet: istBeantwortet(werte.ziel), luecken: lueckenIn(werte.ziel), auszug: werte.ziel.trim(),
       inhalt: (
         <>
           <div className={styles.feld}>
@@ -70,6 +72,7 @@ export function gesuchPunkte({ werte, onFeld, onAntwort, deaktiviert, zusatz, ki
               aria-label={FELD_FRAGEN.ziel.label} aria-describedby="ziel-hilfe"
             />
           </div>
+          <LueckenHinweis text={werte.ziel} />
           {zeige('ziel')}
           {ki('ziel', werte.ziel, t => onFeld('ziel', t))}
         </>
@@ -77,17 +80,19 @@ export function gesuchPunkte({ werte, onFeld, onAntwort, deaktiviert, zusatz, ki
     },
     {
       key: 'beschreibung', titel: FELD_FRAGEN.beschreibung.label,
-      beantwortet: Boolean(werte.beschreibung.trim()), auszug: werte.beschreibung.trim(),
+      beantwortet: istBeantwortet(werte.beschreibung), luecken: lueckenIn(werte.beschreibung), auszug: werte.beschreibung.trim(),
       inhalt: (
         <>
           <div className={styles.feld}>
+            <p id="beschreibung-hilfe" className={styles.hilfe}>{FELD_FRAGEN.beschreibung.hilfe}</p>
             <textarea
               id="beschreibung" rows={3} value={werte.beschreibung} disabled={deaktiviert}
               onChange={e => onFeld('beschreibung', e.target.value)}
-              aria-label={FELD_FRAGEN.beschreibung.label}
+              aria-label={FELD_FRAGEN.beschreibung.label} aria-describedby="beschreibung-hilfe"
               placeholder="Was wollt ihr zusammen machen, und was ist dir dabei wichtig?"
             />
           </div>
+          <LueckenHinweis text={werte.beschreibung} />
           {zeige('beschreibung')}
           {ki('beschreibung', werte.beschreibung, t => onFeld('beschreibung', t))}
           {zusatz}
@@ -96,10 +101,11 @@ export function gesuchPunkte({ werte, onFeld, onAntwort, deaktiviert, zusatz, ki
     },
     {
       key: 'mustHaves', titel: FELD_FRAGEN.mustHaves.label,
-      beantwortet: bedingungen.length > 0, auszug: bedingungen.join(', '),
+      beantwortet: istBeantwortet(werte.mustHaves), luecken: lueckenIn(werte.mustHaves), auszug: bedingungen.join(', '),
       inhalt: (
         <>
           <Bedingungen wert={werte.mustHaves} onChange={w => onFeld('mustHaves', w)} deaktiviert={deaktiviert} beispiele={beispiele.mustHaves} />
+          <LueckenHinweis text={werte.mustHaves} />
           {ki('mustHaves', bedingungen.join('\n'), t => onFeld('mustHaves', t))}
           <details className={styles.mehr}>
             <summary>Was wäre außerdem schön? (freiwillig){werte.niceToHaves.trim() && ' ✓'}</summary>
@@ -114,9 +120,9 @@ export function gesuchPunkte({ werte, onFeld, onAntwort, deaktiviert, zusatz, ki
         </>
       ),
     },
-    ...(kategorie ? [
-      ...GEMEINSAM_SUCHEND.map(f => frage(f)),
-      ...kategorie.suchend.map((f, i) => frage(f, i === 0
+    ...(kategorie && fragen ? [
+      ...fragen.gemeinsam.map(f => frage(f)),
+      ...fragen.speziell.map((f, i) => frage(f, i === 0
         ? (kategorie.key === 'anderes' ? 'Zu deinem Vorhaben' : `Zur ${kategorie.titel}`)
         : undefined)),
     ] : []),

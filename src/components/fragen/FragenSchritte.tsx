@@ -9,7 +9,7 @@ export type Schritt = {
   titel: string
   /** Zeile über der Überschrift, wenn der Schritt keine Frage ist. */
   zeile?: string
-  /** Nur bei Fragen gesetzt. Sie zählen für „Frage 3 von 16“. */
+  /** Nur bei Fragen gesetzt. Sie zählen für „Frage 3 von 11“. */
   frage?: { beantwortet: boolean; gruppe: string }
   inhalt: ReactNode
   /** Kein „Weiter“, solange hier noch etwas gewählt werden muss. */
@@ -140,7 +140,7 @@ export function FragenUebersicht({ punkte, onZeigen }: { punkte: FragenPunkt[]; 
             </span>
             <span>
               {p.titel}
-              <small>{p.beantwortet ? p.auszug : 'Noch offen'}</small>
+              <small>{p.beantwortet ? p.auszug : p.luecken?.length ? `Bitte ergänzen: ${p.luecken.join(', ')}` : 'Noch offen'}</small>
             </span>
           </button>
         </li>

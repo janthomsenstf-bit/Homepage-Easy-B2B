@@ -2,6 +2,7 @@ import Nav from '@/components/ui/Nav'
 import Footer from '@/components/ui/Footer'
 import GesuchStart from '@/components/gesuch/GesuchStart'
 import { HOME_FAQ, WAS_GEHT } from '@/lib/content'
+import { FRAGEN_HOECHSTENS } from '@/lib/kategorien'
 import styles from './page.module.css'
 
 export const metadata = {
@@ -44,7 +45,11 @@ export default function GesuchAufgeben() {
 
             <aside className={styles.aside}>
               <div className={styles.box}>
-                <span className={styles.boxLabel}>Fünf Fragen</span>
+                <span className={styles.boxLabel}>Darum geht es</span>
+                <p className={styles.umfang}>
+                  Höchstens {FRAGEN_HOECHSTENS} kurze Fragen, eine pro Seite und mit Beispielantworten. Zum Schluss brauchen wir noch dein
+                  Unternehmen und deinen Kontakt.
+                </p>
                 <ol className={styles.five}>
                   {WAS_GEHT.fragen.map(f => (
                     <li key={f}>{f}</li>

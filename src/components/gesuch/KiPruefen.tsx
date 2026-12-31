@@ -85,7 +85,7 @@ export default function KiPruefen({ anzeigeId, entwurf, deaktiviert, onUebernehm
       </div>
 
       {leer && !ergebnis && (
-        <p className={styles.klein}>Schreib zuerst dein Ziel oder eine kurze Beschreibung.</p>
+        <p className={styles.klein}>Beantworte zuerst Frage 1 oder Frage 2.</p>
       )}
 
       {fehler && <div className={styles.fehler}>{fehler}</div>}
@@ -126,22 +126,22 @@ export default function KiPruefen({ anzeigeId, entwurf, deaktiviert, onUebernehm
 
           {ergebnis.vorschlagZiel && (
             <div className={styles.block}>
-              <div className={styles.blockTitel}>Vorschlag für dein Ziel</div>
+              <div className={styles.blockTitel}>Vorschlag für deine Überschrift</div>
               <div className={styles.vorschlag}>{ergebnis.vorschlagZiel}</div>
               <button type="button" className={styles.uebernehmen}
                 onClick={() => uebernehmen('ziel')} disabled={deaktiviert || uebernommen.ziel}>
-                {uebernommen.ziel ? 'Übernommen ✓' : 'In „Ziel“ übernehmen'}
+                {uebernommen.ziel ? 'Übernommen ✓' : 'Als Überschrift übernehmen'}
               </button>
             </div>
           )}
 
           {ergebnis.vorschlagBeschreibung && (
             <div className={styles.block}>
-              <div className={styles.blockTitel}>Vorschlag für deine Beschreibung</div>
+              <div className={styles.blockTitel}>Vorschlag für deine Antwort auf Frage 2</div>
               <div className={styles.vorschlag}>{ergebnis.vorschlagBeschreibung}</div>
               <button type="button" className={styles.uebernehmen}
                 onClick={() => uebernehmen('beschreibung')} disabled={deaktiviert || uebernommen.beschreibung}>
-                {uebernommen.beschreibung ? 'Übernommen ✓' : 'In „Beschreibung“ übernehmen'}
+                {uebernommen.beschreibung ? 'Übernommen ✓' : 'In Frage 2 übernehmen'}
               </button>
             </div>
           )}

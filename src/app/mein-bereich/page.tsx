@@ -7,7 +7,7 @@ import { useSession } from 'next-auth/react'
 import styles from './meinBereich.module.css'
 import {
   STATUS_LABEL, STATUS_FARBE, STATUS_ERKLAERUNG,
-  RICHTUNG_LABEL, pruefeVollstaendigkeit,
+  RICHTUNG_LABEL, brancheGewaehlt, pruefeVollstaendigkeit,
 } from '@/lib/anzeigen'
 import { gesuchStand } from '@/lib/kategorien'
 
@@ -177,7 +177,7 @@ export default function MeinBereichPage() {
                   )}
 
                   <div className={styles.karteFuss}>
-                    {a.branche?.name && <span className={styles.meta}>{a.branche.name}</span>}
+                    {a.branche?.name && brancheGewaehlt(a) && <span className={styles.meta}>{a.branche.name}</span>}
                     <span className={styles.meta}>{RICHTUNG_LABEL[a.richtung] || a.richtung}</span>
                     {anzahl > 0 && (
                       <span className={`${styles.meta} ${styles.interessenten}`}>
