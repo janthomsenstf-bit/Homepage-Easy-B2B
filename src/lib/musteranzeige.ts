@@ -85,7 +85,7 @@ export const MUSTER = {
       { icon: 'gespraech', text: 'Gäste aus Hamburg und Kiel fragen jeden Sommer, wo es unseren Fisch zu Hause gibt.' },
       { icon: 'kalender', text: 'Im Frühjahr schreiben viele Restaurants ihre neue Karte. Da wollen wir mit dir drauf.' },
     ] as { icon: IconName; text: string }[],
-    punkteTitel: 'Was schon steht',
+    punkteTitel: 'So weit sind wir schon',
     punkte: [
       { kurz: 'Erste Schritte in Deutschland', text: 'Ein Feinkostladen in Flensburg verkauft unseren Fisch schon. Acht Restaurants in Kiel und Hamburg haben wir besucht, drei wollen probieren.' },
       { kurz: 'Unterlagen', text: 'Preisliste, Produktblätter und Etiketten sind auf Deutsch fertig. Muster schicken wir dir sofort.' },
