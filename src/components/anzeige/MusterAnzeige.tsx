@@ -1,5 +1,6 @@
 import { Flagge } from '@/components/ui/Flagge'
 import Icon from '@/components/ui/Icon'
+import Tacho from './Tacho'
 import DeutschlandKarte from './DeutschlandKarte'
 import { MUSTER as m } from '@/lib/musteranzeige'
 import s from './MusterAnzeige.module.css'
@@ -132,17 +133,13 @@ export default function MusterAnzeige({ erklaert = false }: { erklaert?: boolean
 
         <aside className={s.seite}>
           <div className={s.fakt}>
-            <Abschnitt className={s.abschnitt}>So ernst ist es uns {nr(7)}</Abschnitt>
-            <div>
-              <div className={s.stufen} aria-hidden="true">
-                {m.ernst.stufen.map((x, i) => <i key={x} className={i <= m.ernst.stufe ? s.an : undefined} />)}
-              </div>
-              <p className={s.ernstWert}><Icon name="flamme" groesse={22} />{m.ernst.stufen[m.ernst.stufe]}</p>
-              <p className={s.klein}>Stufe {m.ernst.stufe + 1} von {m.ernst.stufen.length}. Davor: {m.ernst.stufen.slice(0, m.ernst.stufe).map(x => `„${x}“`).join(' und ')}.</p>
-            </div>
-            <dl className={s.fragen}>
-              {m.ernst.fakten.map(x => <div key={x.frage}><dt>{x.frage}</dt><dd>{x.antwort}</dd></div>)}
-            </dl>
+            <Abschnitt className={s.abschnitt}>Wie heiß ist das Gesuch? {nr(7)}</Abschnitt>
+            <Tacho wert={m.hitze.wert} className={s.tacho} />
+            <p className={s.hitze}><strong>{m.hitze.label}</strong>{m.hitze.satz}</p>
+            <ul className={s.belege}>
+              {m.hitze.belege.map(x => <li key={x.kurz}><Haken /><span><strong>{x.kurz}:</strong> {x.text}</span></li>)}
+              <li><i aria-hidden="true" /><span><strong>{m.hitze.offen.kurz}:</strong> {m.hitze.offen.text}</span></li>
+            </ul>
           </div>
 
           <div className={s.fakt}>

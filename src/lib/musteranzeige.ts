@@ -79,17 +79,17 @@ export const MUSTER = {
   menschenSchluss: 'Und wenn es am Ende nicht passt? Dann sagen wir uns das ehrlich, und du kennst ein paar nette Leute in Jütland.',
   anmerkung:
     'Wir suchen keinen klassischen Verkäufer, sondern einen Partner, der den deutschen Markt mit uns entwickelt. Wenn du Lust auf eine langfristige Zusammenarbeit auf Augenhöhe hast, freuen wir uns auf ein erstes Gespräch.',
-  ernst: {
-    // Stufe zählt ab 0 und zeigt auf „stufen“.
-    stufen: ['Wir hören uns um', 'Wir planen konkret', 'Wir wollen loslegen'],
-    stufe: 2,
-    fakten: [
-      { frage: 'Noch aktuell?', antwort: 'Ja, vor 5 Tagen bestätigt' },
-      { frage: 'Ab wann?', antwort: 'Erstes Gespräch noch diese Woche' },
-      { frage: 'Wer entscheidet?', antwort: 'Der Gründer und seine Tochter, sonst niemand' },
-      { frage: 'Ist Geld eingeplant?', antwort: 'Ja, für Kostproben, Reisen und das erste Jahr' },
-      { frage: 'Was fehlt noch?', antwort: 'Unsere Website auf Deutsch, daran arbeiten wir' },
+  hitze: {
+    // 0 = kalt, 100 = heiß. Dreht die Nadel auf dem Tacho.
+    wert: 86,
+    label: 'Heiß',
+    satz: 'Hier will jemand jetzt loslegen.',
+    belege: [
+      { kurz: 'Aktuell', text: 'vor 5 Tagen bestätigt' },
+      { kurz: 'Startklar', text: 'erstes Gespräch noch diese Woche' },
+      { kurz: 'Entschieden', text: 'Budget steht, beide Chefs sind dabei' },
     ],
+    offen: { kurz: 'Fehlt noch', text: 'Website auf Deutsch' },
   },
   region: 'Norddeutschland',
   karte: {
