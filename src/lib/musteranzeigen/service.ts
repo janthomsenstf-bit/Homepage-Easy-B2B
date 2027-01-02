@@ -7,8 +7,8 @@ export const SERVICE: MusterDaten = {
   nach: 'dk',
   chips: ['Maschinenbau', 'Jütland'],
   szene: { bild: '/szenen/maschinenbau-0.svg', alt: 'Zeichnung: links eine Halle mit Schweißroboter, rechts ein Servicebetrieb mit Wagen' },
-  aktivAb: '15.01.2027',
-  aktivBis: '15.05.2027',
+  suche: { ab: '15.01.2027', bis: '30.04.2027', danach: 'Die Einarbeitung beginnt im Mai.' },
+  aufMarktplatz: 'seit 2 Wochen',
   werWirSind: [
     'Wir bauen in der Nähe von Neumünster Schweißanlagen für Metallbetriebe, mit 40 Leuten und seit fast 25 Jahren. Unsere Anlagen laufen lange, wenn sich jemand gut um sie kümmert.',
     'In Dänemark stehen inzwischen 14 davon. Jedes Mal vier Stunden Anfahrt, wenn ein Sensor spinnt, ist für niemanden schön. Deshalb möchten wir die Kunden dort zusammen mit einem Betrieb vor Ort betreuen.',

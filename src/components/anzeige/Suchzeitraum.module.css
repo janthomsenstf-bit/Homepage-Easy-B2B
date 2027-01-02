@@ -32,3 +32,6 @@
 .aktiv::after { right: -1px; }
 .monate { display: flex; margin-top: 9px; }
 .monate span { text-align: center; font-size: 12.5px; color: var(--color-text-secondary); }
+.danach { display: flex; gap: 10px; margin-top: 16px; padding-top: 16px; border-top: 1px solid #DCD4C2; font-size: 14.5px; line-height: 1.5; color: var(--color-text-secondary); }
+.danach svg { margin-top: 1px; color: var(--color-accent); }
+.danach strong { color: var(--color-primary); }

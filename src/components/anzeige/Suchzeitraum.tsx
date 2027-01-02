@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
-import s from './Laufzeit.module.css'
+import Icon from '@/components/ui/Icon'
+import s from './Suchzeitraum.module.css'
 
 const MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember']
 const TAG = 86400000
@@ -24,8 +25,8 @@ function Blatt({ wann, datum }: { wann: string; datum: string }) {
   )
 }
 
-/** Laufzeit als zwei Kalenderblätter, darunter die Monate mit dem aktiven Zeitraum. */
-export default function Laufzeit({ ab, bis, farbe }: { ab: string; bis: string; farbe: string }) {
+/** Zeitraum, in dem ein Partner gesucht wird: zwei Kalenderblätter, eine Monatsleiste und was danach kommt. */
+export default function Suchzeitraum({ ab, bis, danach, farbe }: { ab: string; bis: string; danach: string; farbe: string }) {
   const a = lies(ab)
   const b = lies(bis)
   const anzahl = (b.jahr - a.jahr) * 12 + b.monat - a.monat + 1
@@ -40,14 +41,15 @@ export default function Laufzeit({ ab, bis, farbe }: { ab: string; bis: string; 
   return (
     <div style={{ '--art': farbe } as CSSProperties}>
       <div className={s.blaetter}>
-        <Blatt wann="Start" datum={ab} />
+        <Blatt wann="Ab" datum={ab} />
         <p className={s.dauer}><strong>{Math.round((b.zeit - a.zeit) / TAG / 7)}</strong> Wochen</p>
-        <Blatt wann="Ende" datum={bis} />
+        <Blatt wann="Bis" datum={bis} />
       </div>
       <div className={s.leiste} aria-hidden="true">
         <div className={s.bahn}><span className={s.aktiv} style={{ left: `${links}%`, right: `${rechts}%` }} /></div>
         <div className={s.monate}>{monate.map(m => <span key={m.name} style={{ width: `${m.breite}%` }}>{m.name}</span>)}</div>
       </div>
+      <p className={s.danach}><Icon name="handschlag" groesse={20} /><span><strong>Danach:</strong> {danach}</span></p>
     </div>
   )
 }

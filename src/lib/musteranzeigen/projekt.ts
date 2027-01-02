@@ -7,8 +7,8 @@ export const PROJEKT: MusterDaten = {
   nach: 'de',
   chips: ['Bau & Handwerk', 'Lübeck', 'Juni bis September 2027'],
   szene: { bild: '/szenen/bau-0.svg', alt: 'Zeichnung: links eine Fensterfabrik, rechts ein Haus, in das zwei Leute ein Fenster einbauen' },
-  aktivAb: '15.01.2027',
-  aktivBis: '31.03.2027',
+  suche: { ab: '15.01.2027', bis: '31.03.2027', danach: 'Der Probelauf auf der Baustelle ist im Mai.' },
+  aufMarktplatz: 'seit 5 Tagen',
   werWirSind: [
     'Wir bauen in Mitteljütland seit über 30 Jahren Fenster aus Holz und Aluminium, mit 28 Leuten und viel Tageslicht in der Halle. In Dänemark haben wir schon viele Schulen und Kindergärten ausgestattet.',
     'In Lübeck ist es unser erstes großes Projekt in Deutschland. Fenster können wir. Wie eine deutsche Baustelle tickt, weißt du besser. Darum möchten wir das zusammen machen.',

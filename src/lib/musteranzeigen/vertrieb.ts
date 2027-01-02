@@ -8,8 +8,8 @@ export const VERTRIEB: MusterDaten = {
   nach: 'de',
   chips: ['Lebensmittel', 'Norddeutschland'],
   szene: { bild: '/szenen/lebensmittel-1.svg', alt: 'Zeichnung: links eine Räucherei, rechts ein Feinkost-Großhandel' },
-  aktivAb: '15.01.2027',
-  aktivBis: '15.04.2027',
+  suche: { ab: '15.01.2027', bis: '15.04.2027', danach: 'Zusammen loslegen möchten wir im April.' },
+  aufMarktplatz: 'seit 3 Tagen',
   werWirSind: [
     'Wir sind ein Familienbetrieb aus Jütland und verarbeiten seit über 20 Jahren Fisch und Meeresfrüchte. In Dänemark arbeiten wir eng mit Restaurants, Feinkostläden und Großhändlern zusammen.',
     'In Deutschland stehen wir am Anfang. Diesen Markt möchten wir nicht allein erschließen, sondern gemeinsam mit jemandem, der ihn kennt.',

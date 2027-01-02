@@ -2,7 +2,7 @@ import { Flagge } from '@/components/ui/Flagge'
 import Icon from '@/components/ui/Icon'
 import Tacho from './Tacho'
 import LandKarte from './LandKarte'
-import Laufzeit from './Laufzeit'
+import Suchzeitraum from './Suchzeitraum'
 import { KATEGORIE_LOOK } from '@/lib/kategorieFarben'
 import { findeKategorie } from '@/lib/kategorien'
 import type { MusterDaten } from '@/lib/musteranzeigen'
@@ -68,7 +68,7 @@ export default function MusterAnzeige({ m, erklaert = false }: { m: MusterDaten;
         </p>
         <div className={s.chips}>
           {m.chips.map(c => <span key={c} className={s.chip}>{c}</span>)}
-          <span className={s.chipGold}>aktiv bis {m.aktivBis}</span>
+          <span className={s.chipGold}>Suche bis {m.suche.bis}</span>
         </div>
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -168,9 +168,11 @@ export default function MusterAnzeige({ m, erklaert = false }: { m: MusterDaten;
           </div>
 
           <div className={s.fakt}>
-            <Abschnitt className={s.abschnitt}>Laufzeit der Anzeige</Abschnitt>
-            <Laufzeit ab={m.aktivAb} bis={m.aktivBis} farbe={KATEGORIE_LOOK[m.kategorie].farbe} />
+            <Abschnitt className={s.abschnitt}>In welchem Zeitraum wir suchen</Abschnitt>
+            <Suchzeitraum {...m.suche} farbe={KATEGORIE_LOOK[m.kategorie].farbe} />
           </div>
+
+          <p className={s.seit}><Icon name="uhr" groesse={17} />Anzeige auf dem Marktplatz {m.aufMarktplatz}</p>
         </aside>
       </div>
 

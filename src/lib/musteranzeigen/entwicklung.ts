@@ -7,8 +7,8 @@ export const ENTWICKLUNG: MusterDaten = {
   nach: 'dk',
   chips: ['Lebensmittel & Genuss', 'Aarhus oder Kopenhagen'],
   szene: { bild: '/szenen/lebensmittel-5.svg', alt: 'Zeichnung: links eine Hofkäserei, rechts eine Weinhandlung' },
-  aktivAb: '15.01.2027',
-  aktivBis: '15.06.2027',
+  suche: { ab: '15.01.2027', bis: '30.04.2027', danach: 'Die ersten Testabende planen wir für den Sommer.' },
+  aufMarktplatz: 'seit 4 Tagen',
   werWirSind: [
     'Wir sind eine kleine Hofkäserei in der Holsteinischen Schweiz. 60 Kühe, sieben Leute, neun Sorten Käse. Was wir machen, machen wir von Hand und ziemlich stur nach Geschmack.',
     'Im Sommer kaufen viele dänische Gäste bei uns im Hofladen ein. Fast alle fragen, welcher Wein dazu passt. Ehrlich gesagt raten wir da oft nur. Aus dieser Frage möchten wir mit jemandem aus Dänemark etwas Neues machen.',

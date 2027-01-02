@@ -62,6 +62,7 @@
 .seite { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
 .fakt { background: var(--color-bg-cream); border: 1px solid var(--color-border); border-radius: 14px; padding: 24px; }
 .fakt .abschnitt { font-size: 16px; margin-bottom: 6px; }
+.seit { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; color: var(--color-text-secondary); }
 .klein { font-size: 13px; line-height: 1.5; color: var(--color-text-muted); }
 .tacho { display: block; width: 100%; max-width: 240px; height: auto; margin: 16px auto 0; }
 .hitze { margin-top: 10px; text-align: center; font-family: var(--font-serif); font-size: 28px; font-weight: 600; line-height: 1.25; color: #B34A24; }

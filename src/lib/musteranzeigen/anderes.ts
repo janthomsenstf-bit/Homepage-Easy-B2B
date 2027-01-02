@@ -7,8 +7,8 @@ export const ANDERES: MusterDaten = {
   nach: 'de',
   chips: ['Fahrrad & Tourismus', 'Ostseeküste'],
   szene: { bild: '/szenen/kurioses-2.svg', alt: 'Zeichnung: links eine Fahrradwerkstatt, rechts ein Hotel mit Radstation' },
-  aktivAb: '15.01.2027',
-  aktivBis: '30.04.2027',
+  suche: { ab: '15.01.2027', bis: '30.04.2027', danach: 'Im Mai sollen die Räder bei dir stehen.' },
+  aufMarktplatz: 'seit 2 Tagen',
   werWirSind: [
     'Wir bauen auf Fünen Fahrräder von Hand, etwa 400 im Jahr. Neun Leute, eine alte Molkerei als Werkstatt und ein Hund, der jede Probefahrt begleitet.',
     'Unsere Räder versteht man erst, wenn man einen Nachmittag damit am Meer entlanggefahren ist. In einem Laden geht das schlecht. In einem Hotel an der Ostsee ginge es ganz wunderbar. Darum diese etwas ungewöhnliche Anfrage.',
