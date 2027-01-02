@@ -1,5 +1,7 @@
 .karte { background: var(--color-bg-warm); border: 1px solid var(--color-border); border-radius: 20px; overflow: hidden; box-shadow: 0 1px 3px rgba(19, 35, 63, 0.08); }
 
+.art { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 13px; margin: 0; padding: 14px 40px; color: #FFFFFF; font-size: 15px; line-height: 1.4; }
+.art strong { font-size: 20px; font-weight: 700; color: #FFFFFF; }
 .kopf { background: var(--color-primary); color: #FFFFFF; padding: 40px; }
 .kopfZeile { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .rechts { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
@@ -95,6 +97,8 @@
 @media (max-width: 640px) {
   .kopfZeile { align-items: flex-start; flex-direction: column; }
   .rechts { justify-content: flex-start; }
+  .art { padding: 12px 22px; }
+  .art span { flex-basis: 100%; }
   .kopf, .fuss { padding: 28px 22px; }
   .inhalt { padding: 30px 22px; gap: 36px; }
   .listeZwei, .zwei, .produkte, .menschen, .kontakt { grid-template-columns: minmax(0, 1fr); }

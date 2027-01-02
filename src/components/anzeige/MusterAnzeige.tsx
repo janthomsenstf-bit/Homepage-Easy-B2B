@@ -2,6 +2,7 @@ import { Flagge } from '@/components/ui/Flagge'
 import Icon from '@/components/ui/Icon'
 import Tacho from './Tacho'
 import DeutschlandKarte from './DeutschlandKarte'
+import { KATEGORIE_LOOK } from '@/lib/kategorieFarben'
 import { MUSTER as m } from '@/lib/musteranzeige'
 import s from './MusterAnzeige.module.css'
 
@@ -36,6 +37,10 @@ export default function MusterAnzeige({ erklaert = false }: { erklaert?: boolean
   const nr = (n: number) => (erklaert ? <span className={s.nr} aria-label={`Erklärung ${n}`}>{n}</span> : null)
   return (
     <article className={s.karte} aria-label="Musteranzeige, erfunden">
+      <p className={s.art} style={{ background: KATEGORIE_LOOK[m.kategorie].farbe }}>
+        <Icon name={KATEGORIE_LOOK[m.kategorie].icon} groesse={28} />
+        <strong>{KATEGORIE_LOOK[m.kategorie].kurz}</strong><span>{m.kategorieZweck}</span>
+      </p>
       <header className={s.kopf}>
         <div className={s.kopfZeile}>
           <span className={s.beispiel}>Beispiel · erfunden</span>

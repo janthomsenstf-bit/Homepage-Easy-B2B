@@ -4,12 +4,15 @@
 // Der Inhalt beantwortet die Fragen der Kategorie „Vertriebspartnerschaft“ (kategorien.ts).
 
 import type { IconName } from './icons'
+import type { KategorieKey } from './kategorien'
 
 export const MUSTER = {
+  kategorie: 'vertrieb' as KategorieKey,
+  kategorieZweck: 'Gemeinsam einen neuen Markt aufbauen',
   titel: 'Dänischer Fischproduzent sucht Vertriebspartner in Norddeutschland',
   richtung: 'DK → DE',
   richtungLang: 'Dänemark sucht in Deutschland',
-  chips: ['Lebensmittel', 'Vertriebspartnerschaft', 'Norddeutschland'],
+  chips: ['Lebensmittel', 'Norddeutschland'],
   aktivAb: '15.01.2027',
   aktivBis: '15.04.2027',
   werWirSind: [

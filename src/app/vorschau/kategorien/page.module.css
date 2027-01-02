@@ -1,0 +1,9 @@
+.seite { max-width: 1240px; margin: 0 auto; padding: 48px 24px 80px; }
+.seite h1 { font-family: var(--font-serif); font-weight: 500; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.2; color: var(--color-primary); }
+.seite > p { margin-top: 10px; color: var(--color-text-secondary); }
+.arten { list-style: none; margin: 26px 0 30px; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 22px; }
+.arten li { display: flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 600; color: var(--color-primary); }
+.arten span { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; color: #FFFFFF; }
+.karten { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+@media (max-width: 1000px) { .karten { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 680px) { .karten { grid-template-columns: minmax(0, 1fr); } }

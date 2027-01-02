@@ -85,3 +85,6 @@
 .karteLink:focus-visible { outline: none; }
 .card:focus-within { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 .actions { position: relative; z-index: 1; }
+
+/* Kooperationsart: farbiger Streifen, damit man sie ohne Lesen erkennt */
+.art { display: flex; align-items: center; gap: 11px; margin: -26px -26px 20px; padding: 13px 26px; border-radius: 19px 19px 0 0; color: #FFFFFF; font-size: 17px; font-weight: 700; line-height: 1.3; }
