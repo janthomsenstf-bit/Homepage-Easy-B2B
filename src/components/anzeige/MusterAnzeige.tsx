@@ -2,6 +2,7 @@ import { Flagge } from '@/components/ui/Flagge'
 import Icon from '@/components/ui/Icon'
 import Tacho from './Tacho'
 import LandKarte from './LandKarte'
+import Laufzeit from './Laufzeit'
 import { KATEGORIE_LOOK } from '@/lib/kategorieFarben'
 import { findeKategorie } from '@/lib/kategorien'
 import type { MusterDaten } from '@/lib/musteranzeigen'
@@ -168,11 +169,7 @@ export default function MusterAnzeige({ m, erklaert = false }: { m: MusterDaten;
 
           <div className={s.fakt}>
             <Abschnitt className={s.abschnitt}>Laufzeit der Anzeige</Abschnitt>
-            <div className={s.laufzeit}>
-              <div><span>Start</span><strong>{m.aktivAb}</strong></div>
-              <Pfeil />
-              <div><span>Ende</span><strong>{m.aktivBis}</strong></div>
-            </div>
+            <Laufzeit ab={m.aktivAb} bis={m.aktivBis} farbe={KATEGORIE_LOOK[m.kategorie].farbe} />
           </div>
         </aside>
       </div>

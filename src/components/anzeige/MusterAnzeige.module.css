@@ -78,9 +78,6 @@
 .legende i { width: 12px; height: 12px; border-radius: 3px; }
 .farbeLand { background: #C99A45; }
 .legende .farbeStadt { border-radius: 50%; border: 1.5px dashed var(--color-primary); background: rgba(19, 35, 63, 0.14); }
-.laufzeit { margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--color-accent); }
-.laufzeit span { display: block; font-size: 13px; color: var(--color-text-muted); }
-.laufzeit strong { font-size: 15px; font-weight: 600; color: var(--color-primary); }
 
 .fuss { background: var(--color-primary); padding: 34px 40px; text-align: center; }
 .fuss p { max-width: 660px; margin: 0 auto 20px; font-size: 16px; line-height: 1.65; color: rgba(255, 255, 255, 0.88); }

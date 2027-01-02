@@ -1,0 +1,34 @@
+.blaetter { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; margin-top: 14px; }
+.spalte { flex: 0 1 92px; min-width: 0; display: grid; gap: 14px; justify-items: center; }
+.wann { font-size: 14px; font-weight: 600; color: var(--color-primary); }
+.blatt {
+  position: relative;
+  width: 100%;
+  padding-bottom: 9px;
+  display: grid;
+  justify-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: #FFFFFF;
+  box-shadow: 0 5px 14px rgba(19, 35, 63, 0.1);
+  color: var(--color-primary);
+  line-height: 1.1;
+}
+/* Die beiden Ringe, an denen das Blatt hängt */
+.blatt::before, .blatt::after { content: ''; position: absolute; top: -7px; width: 5px; height: 14px; border-radius: 3px; background: var(--color-primary); }
+.blatt::before { left: 24%; }
+.blatt::after { right: 24%; }
+.monat { width: 100%; padding: 10px 0 7px; border-radius: 11px 11px 0 0; background: var(--art); color: #FFFFFF; font-size: 13px; font-weight: 600; text-align: center; }
+.tag { margin-top: 9px; font-family: var(--font-serif); font-size: 38px; font-weight: 600; line-height: 1; font-variant-numeric: lining-nums; }
+.jahr { margin-top: 5px; font-size: 12.5px; color: var(--color-text-secondary); }
+.blaetter .dauer { margin: 0 0 26px; text-align: center; font-size: 13px; line-height: 1.3; color: var(--color-text-secondary); }
+.dauer strong { display: block; font-size: 22px; line-height: 1.15; color: var(--color-primary); }
+
+.leiste { margin-top: 22px; }
+.bahn { position: relative; height: 10px; border-radius: 5px; background: #DDD6C6; }
+.aktiv { position: absolute; top: 0; bottom: 0; border-radius: 5px; background: var(--art); }
+.aktiv::before, .aktiv::after { content: ''; position: absolute; top: -3px; width: 16px; height: 16px; border: 3px solid var(--art); border-radius: 50%; background: #FFFFFF; box-sizing: border-box; }
+.aktiv::before { left: -4px; }
+.aktiv::after { right: -1px; }
+.monate { display: flex; margin-top: 9px; }
+.monate span { text-align: center; font-size: 12.5px; color: var(--color-text-secondary); }
