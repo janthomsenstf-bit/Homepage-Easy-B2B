@@ -86,6 +86,20 @@ export default function MusterAnzeige({ erklaert = false }: { erklaert?: boolean
           </section>
 
           <section>
+            <Abschnitt className={s.abschnitt}>Warum Deutschland, und warum jetzt?</Abschnitt>
+            <p>{m.anlass.vorher}</p>
+            <p className={s.zitat}>{m.anlass.zitat}</p>
+            <p>{m.anlass.nachher}</p>
+          </section>
+
+          <section>
+            <Abschnitt className={s.abschnitt}>Was wir schon getan haben</Abschnitt>
+            <p>{m.vorarbeitIntro}</p>
+            <ul className={s.zahlen}>{m.vorarbeit.map(x => <li key={x.text}><strong>{x.zahl}</strong> {x.text}</li>)}</ul>
+            <div className={s.gelernt}><Unter className={s.unter}>{m.gelerntTitel}</Unter><Aufgaben liste={m.gelernt} /></div>
+          </section>
+
+          <section>
             <Abschnitt className={s.abschnitt}>Wen wir suchen {nr(5)}</Abschnitt>
             <p>{m.wenIntro}</p>
             <ul className={s.kacheln}>{m.wen.map(x => <li key={x.text}><span className={s.iconRund}><Icon name={x.icon} /></span>{x.text}</li>)}</ul>

@@ -21,6 +21,23 @@ export const MUSTER = {
     { bild: '/produkte/makrele.svg', alt: 'Zeichnung: zwei goldbraun geräucherte Makrelen auf Schiefer', titel: 'Makrele', text: 'Morgens im Ofen, mittags noch lauwarm. Unser Liebling.' },
     { bild: '/produkte/hering.svg', alt: 'Zeichnung: eingelegter Hering im Glas, daneben Roggenbrot', titel: 'Hering im Glas', text: 'Nach dem Rezept der Großmutter, am besten auf Roggenbrot.' },
   ],
+  anlass: {
+    vorher: 'Jeden Sommer stehen Gäste aus Hamburg und Kiel in unserem kleinen Hofladen. Seit zwei Jahren hören wir immer wieder dieselbe Frage:',
+    zitat: '„Und wo bekommen wir euren Fisch zu Hause?“',
+    nachher: 'Bisher mussten wir mit den Schultern zucken. Im Herbst haben wir eine zweite Räucherkammer gebaut. Jetzt können wir zum ersten Mal zuverlässig mehr liefern, ohne dass unsere Kunden in Dänemark warten müssen. Darum jetzt und nicht schon vor drei Jahren.',
+  },
+  vorarbeitIntro: 'Wir wollten erst selbst wissen, ob unser Fisch in Deutschland ankommt. Also haben wir die Kühltasche gepackt und sind losgefahren.',
+  vorarbeit: [
+    { zahl: '8', text: 'Restaurants in Kiel und Hamburg besucht' },
+    { zahl: '3', text: 'wollen weiterreden, sobald es jemanden vor Ort gibt' },
+    { zahl: '2', text: 'fanden uns zu teuer, und das ehrlich begründet' },
+  ],
+  gelerntTitel: 'Das haben wir daraus gemacht',
+  gelernt: [
+    { kurz: 'Kleinere Packungen', text: 'Viele Küchen brauchen zwei Kilo und nicht zehn. Die gibt es jetzt.' },
+    { kurz: 'Ein Preis, in dem alles drin ist', text: 'Fracht und Kühlung sind eingerechnet, niemand muss nachrechnen.' },
+    { kurz: 'Diese Anzeige', text: 'Fast jeder wollte wissen: „Und wen rufe ich an?“ Genau diesen Menschen suchen wir.' },
+  ],
   wenIntro: 'Wir suchen einen Vertriebspartner oder gut vernetzten Branchenkenner. Diese Kontakte helfen uns am meisten:',
   wen: [
     { icon: 'restaurant', text: 'Fischrestaurants' },
