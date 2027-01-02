@@ -81,12 +81,12 @@ export const MUSTER = {
     wert: 86,
     label: 'Heiß',
     satz: 'Hier will jemand jetzt loslegen.',
-    belege: [
-      { kurz: 'Aktuell', text: 'vor 5 Tagen bestätigt' },
-      { kurz: 'Startklar', text: 'erstes Gespräch noch diese Woche' },
-      { kurz: 'Entschieden', text: 'Budget steht, beide Chefs sind dabei' },
-    ],
-    offen: { kurz: 'Fehlt noch', text: 'Website auf Deutsch' },
+    bestaetigt: 'Zuletzt bestätigt vor 5 Tagen',
+    fragen: [
+      { frage: 'Warum jetzt?', punkte: ['Unsere zweite Räucherkammer läuft, wir können mehr liefern', 'Drei Restaurants in Kiel wollen probieren'] },
+      { frage: 'Was ist schon fertig?', punkte: ['Preisliste und Etiketten auf Deutsch', 'Kühltransport bis in die Küche', 'Das Geld für das erste Jahr'] },
+      { frage: 'Wo hakt es noch?', offen: true, punkte: ['Unsere deutsche Website fehlt noch'] },
+    ] as { frage: string; offen?: boolean; punkte: string[] }[],
   },
   region: 'Norddeutschland',
   karte: {

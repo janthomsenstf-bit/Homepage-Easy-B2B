@@ -138,10 +138,15 @@ export default function MusterAnzeige({ erklaert = false }: { erklaert?: boolean
             <Abschnitt className={s.abschnitt}>Wie heiß ist das Gesuch? {nr(7)}</Abschnitt>
             <Tacho wert={m.hitze.wert} className={s.tacho} />
             <p className={s.hitze}><strong>{m.hitze.label}</strong>{m.hitze.satz}</p>
-            <ul className={s.belege}>
-              {m.hitze.belege.map(x => <li key={x.kurz}><Haken /><span><strong>{x.kurz}:</strong> {x.text}</span></li>)}
-              <li><i aria-hidden="true" /><span><strong>{m.hitze.offen.kurz}:</strong> {m.hitze.offen.text}</span></li>
-            </ul>
+            <p className={s.bestaetigt}>{m.hitze.bestaetigt}</p>
+            <div className={s.belege}>
+              {m.hitze.fragen.map(x => (
+                <div key={x.frage}>
+                  <Unter className={s.unter}>{x.frage}</Unter>
+                  <ul>{x.punkte.map(t => <li key={t}>{x.offen ? <i aria-hidden="true" /> : <Haken />}{t}</li>)}</ul>
+                </div>
+              ))}
+            </div>
           </div>
 
           <div className={s.fakt}>
