@@ -34,6 +34,7 @@ export default function MusterAnzeige({ erklaert = false }: { erklaert?: boolean
   const Titel = erklaert ? 'h3' : 'h1'
   const Abschnitt = erklaert ? 'h4' : 'h2'
   const Unter = erklaert ? 'h5' : 'h3'
+  const geklaert = m.hitze.fragen.filter(x => !x.offen).length
   const nr = (n: number) => (erklaert ? <span className={s.nr} aria-label={`Erklärung ${n}`}>{n}</span> : null)
   return (
     <article className={s.karte} aria-label="Musteranzeige, erfunden">
@@ -136,16 +137,15 @@ export default function MusterAnzeige({ erklaert = false }: { erklaert?: boolean
         <aside className={s.seite}>
           <div className={s.fakt}>
             <Abschnitt className={s.abschnitt}>Wie heiß ist das Gesuch? {nr(7)}</Abschnitt>
-            <Tacho wert={m.hitze.wert} className={s.tacho} />
-            <p className={s.hitze}><strong>{m.hitze.label}</strong>{m.hitze.satz}</p>
-            <p className={s.bestaetigt}>{m.hitze.bestaetigt}</p>
+            <Tacho wert={(geklaert / m.hitze.fragen.length) * 100} className={s.tacho} />
+            <p className={s.hitze}><strong>{m.hitze.label}</strong>{geklaert} von {m.hitze.fragen.length} Punkten sind geklärt.</p>
             <div className={s.belege}>
-              {m.hitze.fragen.map(x => (
-                <div key={x.frage}>
-                  <Unter className={s.unter}>{x.frage}</Unter>
-                  <ul>{x.punkte.map(t => <li key={t}>{x.offen ? <i aria-hidden="true" /> : <Haken />}{t}</li>)}</ul>
-                </div>
-              ))}
+              <Unter className={s.unter}>{m.hitze.intro}</Unter>
+              <ul>
+                {m.hitze.fragen.map(x => (
+                  <li key={x.frage}>{x.offen ? <i aria-hidden="true" /> : <Haken />}<span><strong>{x.frage}</strong>{x.antwort}</span></li>
+                ))}
+              </ul>
             </div>
           </div>
 
