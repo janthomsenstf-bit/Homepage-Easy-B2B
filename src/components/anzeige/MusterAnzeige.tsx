@@ -93,6 +93,13 @@ export default function MusterAnzeige({ erklaert = false }: { erklaert?: boolean
           </section>
 
           <section>
+            <Abschnitt className={s.abschnitt}>Warum gerade jetzt?</Abschnitt>
+            <ul className={s.jetzt}>
+              {m.jetzt.map(x => <li key={x.titel}><span className={s.iconRund}><Icon name={x.icon} /></span><div><Unter className={s.unter}>{x.titel}</Unter><p>{x.text}</p></div></li>)}
+            </ul>
+          </section>
+
+          <section>
             <Abschnitt className={s.abschnitt}>Wen wir suchen {nr(5)}</Abschnitt>
             <p>{m.wenIntro}</p>
             <ul className={s.kacheln}>{m.wen.map(x => <li key={x.text}><span className={s.iconRund}><Icon name={x.icon} /></span>{x.text}</li>)}</ul>
