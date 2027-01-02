@@ -63,8 +63,7 @@
 .fakt .abschnitt { font-size: 16px; margin-bottom: 6px; }
 .klein { font-size: 13px; line-height: 1.5; color: var(--color-text-muted); }
 .tacho { display: block; width: 100%; max-width: 240px; height: auto; margin: 16px auto 0; }
-.hitze { margin-top: 10px; text-align: center; font-size: 14.5px; line-height: 1.45; color: var(--color-text-secondary); }
-.hitze strong { display: block; font-family: var(--font-serif); font-size: 28px; font-weight: 600; line-height: 1.25; color: #B34A24; }
+.hitze { margin-top: 10px; text-align: center; font-family: var(--font-serif); font-size: 28px; font-weight: 600; line-height: 1.25; color: #B34A24; }
 .belege { list-style: none; margin: 18px 0 0; padding: 18px 0 0; border-top: 1px solid #DCD4C2; display: grid; gap: 10px; }
 .belege li { display: flex; align-items: flex-start; gap: 9px; font-size: 14.5px; line-height: 1.5; color: var(--color-text-secondary); }
 .belege strong { color: var(--color-primary); }

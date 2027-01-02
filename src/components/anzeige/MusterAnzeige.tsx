@@ -138,7 +138,7 @@ export default function MusterAnzeige({ erklaert = false }: { erklaert?: boolean
           <div className={s.fakt}>
             <Abschnitt className={s.abschnitt}>Wie heiß ist das Gesuch? {nr(7)}</Abschnitt>
             <Tacho wert={(geklaert / m.hitze.punkte.length) * 100} className={s.tacho} />
-            <p className={s.hitze}><strong>{m.hitze.label}</strong>{geklaert} von {m.hitze.punkte.length} Punkten sind geklärt.</p>
+            <p className={s.hitze}>{m.hitze.label}</p>
             <ul className={s.belege}>
               {m.hitze.punkte.map(x => (
                 <li key={x.kurz}>{x.offen ? <i aria-hidden="true" /> : <Haken />}<span><strong>{x.kurz}:</strong> {x.text}</span></li>
