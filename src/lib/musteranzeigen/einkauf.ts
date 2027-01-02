@@ -1,0 +1,97 @@
+import type { MusterDaten } from './typ'
+
+// Beispiel nach Jans Vorgabe: 25 mobile Toiletten mit je 2 Kabinen, Kopenhagen, Kalenderwoche 20 bis 22.
+export const EINKAUF: MusterDaten = {
+  kategorie: 'einkauf',
+  titel: 'Dänisches Bauunternehmen sucht Einkaufsquelle für 25 mobile Toiletten mit je zwei Kabinen',
+  von: 'dk',
+  nach: 'de',
+  chips: ['Baustellenbedarf', 'Lieferung nach Kopenhagen'],
+  szene: { bild: '/szenen/muster-einkauf.svg', alt: 'Zeichnung: links ein Hersteller mit mobilen Toiletten, rechts eine Baustelle mit Kran' },
+  zeitrahmen: { ab: '18.05.2027', bis: '04.06.2027', hinweis: 'Das sind die Kalenderwochen 20 bis 22. Am Pfingstmontag, dem 17. Mai, ruht die Baustelle.' },
+  aufMarktplatz: 'seit 2 Tagen',
+  werWirSind: [
+    'Wir sind ein Bauunternehmen aus Kopenhagen mit 120 Leuten und bauen vor allem Wohnhäuser und Schulen. Im Sommer startet unsere bisher größte Baustelle, ein Wohnquartier am Hafen.',
+    'Dafür brauchen wir ordentliche Toiletten für rund 400 Menschen. Bisher haben wir immer nur gemietet. Jetzt möchten wir kaufen und suchen jemanden in Deutschland, der sich damit auskennt und uns ehrlich berät.',
+  ],
+  bilderTitel: 'Was wir brauchen',
+  bilder: [
+    { bild: '/produkte/toiletten.svg', alt: 'Zeichnung: mobile Toiletteneinheit mit zwei Kabinen', titel: '25 Einheiten', text: 'Jede mit zwei getrennten Kabinen, zusammen also 50.' },
+    { bild: '/produkte/lieferplan.svg', alt: 'Zeichnung: Lieferplan mit den Kalenderwochen 20, 21 und 22', titel: 'Drei Lieferungen', text: 'Woche 20: 9 Stück, Woche 21: 8 Stück, Woche 22: 8 Stück.' },
+    { bild: '/produkte/anlieferung.svg', alt: 'Zeichnung: Lkw mit mobilen Toiletten vor einer Baustelle mit Kran', titel: 'Direkt zur Baustelle', text: 'Feste Zufahrt, Stapler und Leute zum Abladen sind da.' },
+  ],
+  wenIntro: 'Wir suchen eine verlässliche Quelle, gern auch zwei Betriebe, die sich zusammentun:',
+  wen: [
+    { icon: 'lieferung', text: 'Hersteller mobiler Toiletten' },
+    { icon: 'vertrieb', text: 'Händler für Baustellenbedarf' },
+    { icon: 'paket', text: 'Vermieter, die Bestand abgeben' },
+    { icon: 'handschlag', text: 'Kenner mit guten Kontakten' },
+  ],
+  mussIntro: 'Das solltest du unbedingt mitbringen:',
+  muss: [
+    '25 gleiche Einheiten, neu oder sehr gut erhalten',
+    'Lieferung nach Kopenhagen in den Kalenderwochen 20 bis 22',
+    'Ersatzteile für mindestens fünf Jahre',
+  ],
+  ziel: 'Am 4. Juni stehen alle 25 Einheiten an ihrem Platz, sauber, angeschlossen und abgenommen. Läuft es gut, bist du bei den nächsten Baustellen unsere erste Adresse. Zwei weitere sind für 2028 schon geplant.',
+  du: [
+    { kurz: 'Beraten', text: 'Du sagst uns, welche Ausführung für eine lange Baustelle wirklich taugt.' },
+    { kurz: 'Beschaffen', text: 'Du stellst die 25 Einheiten bereit, aus eigener Fertigung oder über dein Netzwerk.' },
+    { kurz: 'Liefern', text: 'Du organisierst den Transport nach Kopenhagen in drei Etappen.' },
+    { kurz: 'Einweisen', text: 'Du zeigst unseren Leuten einmal, wie man aufstellt, reinigt und wartet.' },
+    { kurz: 'Früh Bescheid sagen', text: 'Wackelt ein Termin, hören wir es sofort und nicht erst am Liefertag.' },
+  ],
+  wir: [
+    { kurz: 'Klar sagen, was wir brauchen', text: 'Maße, Anschlüsse und Standplätze bekommst du als fertige Liste.' },
+    { kurz: 'Abladen', text: 'Stapler und vier Leute stehen bei jeder Lieferung bereit.' },
+    { kurz: 'Anschließen', text: 'Wasser, Abwasser und Strom übernehmen unsere eigenen Handwerker.' },
+    { kurz: 'Zügig bezahlen', text: 'Ein Teil bei Bestellung, der Rest je Lieferung innerhalb von 14 Tagen.' },
+    { kurz: 'Erfahrungen teilen', text: 'Wir sagen dir, was sich im Alltag bewährt und was nicht.' },
+  ],
+  gemeinsam: [
+    { kurz: 'Ausführung', text: 'Bevor wir bestellen, schauen wir uns eine Einheit zusammen an.' },
+    { kurz: 'Reihenfolge', text: 'Welche Plätze zuerst dran sind, legen wir vier Wochen vorher fest.' },
+    { kurz: 'Plan B', text: 'Was passiert, wenn eine Lieferung hängt, klären wir vorab.' },
+  ],
+  bedeutet: [
+    { icon: 'kalender', text: 'Ein fester Bedarf mit festem Termin, nichts Unverbindliches' },
+    { icon: 'provision', text: 'Vermittelst du nur den Kontakt, beteiligen wir dich fair' },
+    { icon: 'gespraech', text: 'Eine Ansprechpartnerin im Einkauf, die selbst entscheiden darf' },
+    { icon: 'uhr', text: 'Rückmeldung zu deinem Vorschlag innerhalb von drei Werktagen' },
+    { icon: 'wagen', text: 'Breite Zufahrt, Lkw können direkt am Platz wenden' },
+    { icon: 'handschlag', text: 'Aussicht auf weitere Projekte, wenn beide zufrieden sind' },
+  ],
+  menschenIntro: 'Unkompliziert. Wir telefonieren, du stellst uns die Fragen, die man bei dem Thema eben stellen muss, und keiner wird rot. Danach kommen wir gern bei dir vorbei und schauen uns eine Einheit an.',
+  kontakt: [
+    { icon: 'sprachen', titel: 'Mit uns kannst du sprechen', text: 'Dänisch und Englisch, im Einkauf auch Deutsch. Technische Begriffe klären wir mit einem Foto.' },
+    { icon: 'uhr', titel: 'Wann wir da sind', text: 'Montag bis Donnerstag 7 bis 16 Uhr, freitags bis 14 Uhr.' },
+    { icon: 'telefon', titel: 'Ruf einfach an', text: 'Sobald Easy B2B uns verbunden hat. Ein fertiges Angebot brauchst du dafür noch nicht.' },
+    { icon: 'helm', titel: 'Wenn du uns besuchst', text: 'Helm und Weste haben wir da. Danach gibt es Hotdogs am Hafen, das gehört dazu.' },
+  ],
+  menschenSchluss: 'Kannst du nur einen Teil liefern oder kennst jemanden, der es kann? Dann melde dich trotzdem, vielleicht bringen wir zwei Betriebe zusammen.',
+  anmerkung: 'Über Toiletten spricht keiner gern, aber auf einer Baustelle merkt jeder sofort, ob sich jemand gekümmert hat. Unsere Leute sollen es ordentlich haben. Wenn du das genauso siehst, bist du bei uns richtig.',
+  hitze: {
+    label: 'Heiß',
+    jetzt: [
+      { icon: 'gebaeude', text: 'Die Baustelle ist genehmigt, im Juni fangen dort die ersten 150 Leute an.' },
+      { icon: 'waage', text: 'Wir haben gerechnet: Ab zwei Jahren Nutzung ist Kaufen für uns besser als Mieten.' },
+      { icon: 'kalender', text: 'Wer 25 gleiche Einheiten will, muss rechtzeitig fragen. Darum suchen wir schon jetzt.' },
+    ],
+    punkte: [
+      { kurz: 'Erste Schritte in Deutschland', text: 'Zwei Hersteller haben wir auf einer Messe getroffen und wissen jetzt, worauf es ankommt.' },
+      { kurz: 'Menge', text: '25 Einheiten mit je zwei Kabinen. Daran ändert sich nichts mehr.' },
+      { kurz: 'Zeit', text: 'Unser Einkauf hat bis Ende März jede Woche einen Tag dafür frei.' },
+      { kurz: 'Budget', text: 'Freigegeben für Einheiten, Transport und Ersatzteile.' },
+      { kurz: 'Unterlagen', text: 'Maße, Anschlüsse und Anforderungen stehen auf zwei Seiten, auch auf Deutsch.' },
+      { kurz: 'Anlieferung', text: 'Zufahrt, Stapler und Lagerplatz sind für alle drei Wochen reserviert.' },
+      { kurz: 'Anschlüsse', text: 'Wasser, Abwasser und Strom sind geplant, unsere Handwerker eingeteilt.' },
+      { kurz: 'Standplätze', text: 'Für 22 Einheiten stehen sie fest, die letzten drei klären wir noch.', offen: true },
+    ],
+  },
+  region: 'In ganz Deutschland. Geliefert wird nach Kopenhagen.',
+  karte: {
+    land: 'dk',
+    laender: [],
+    staedte: [{ name: 'Kopenhagen', x: 189, y: 160, breite: 111 }],
+  },
+}

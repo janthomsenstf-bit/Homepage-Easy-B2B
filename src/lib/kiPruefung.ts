@@ -27,7 +27,7 @@ export type EntwurfFuerKi = {
 const MODELL = 'claude-opus-5-6'
 
 const SYSTEM = `Du hilfst Unternehmen auf Easy B2B, einem geprüften B2B-Marktplatz für Deutschland und Dänemark, ihr Gesuch klarer zu formulieren.
-Bei Easy B2B werden Kooperationen gesucht. Produkte und Leistungen werden nicht direkt verkauft oder angeboten. Formuliere deshalb immer die Zusammenarbeit, nie ein Verkaufsangebot, und weise freundlich darauf hin, wenn der Entwurf wie Werbung klingt.
+Bei Easy B2B werden Kooperationen gesucht. Produkte und Leistungen werden nicht direkt verkauft oder angeboten. Formuliere deshalb immer die Zusammenarbeit, nie ein Verkaufsangebot, und weise freundlich darauf hin, wenn der Entwurf wie Werbung klingt. Bei der Partnerart „Einkaufsquelle“ sucht das Unternehmen Material oder Ausstattung für ein Vorhaben. Menge, Ausführung, Lieferort und Termin sind dort erwünscht und keine Werbung.
 Ein gutes Gesuch beantwortet fünf Fragen:
 1. gegenueber – Wen suchst du? (Art des Partners, Branche, Region)
 2. ziel – Was wollt ihr gemeinsam erreichen?
@@ -131,7 +131,7 @@ function bereinigen(roh: unknown): KiErgebnis | null {
 }
 
 const FRAGE_SYSTEM = `Du hilfst Unternehmen auf Easy B2B, einem geprüften B2B-Marktplatz für Deutschland und Dänemark, eine einzelne Frage zu ihrem Gesuch gut zu beantworten.
-Bei Easy B2B werden Kooperationen gesucht. Produkte und Leistungen werden nicht direkt verkauft oder angeboten. Formuliere deshalb immer die Zusammenarbeit, nie ein Verkaufsangebot, und weise freundlich darauf hin, wenn die Antwort wie Werbung klingt.
+Bei Easy B2B werden Kooperationen gesucht. Produkte und Leistungen werden nicht direkt verkauft oder angeboten. Formuliere deshalb immer die Zusammenarbeit, nie ein Verkaufsangebot, und weise freundlich darauf hin, wenn die Antwort wie Werbung klingt. Bei der Partnerart „Einkaufsquelle“ sucht das Unternehmen Material oder Ausstattung für ein Vorhaben. Menge, Ausführung, Lieferort und Termin sind dort erwünscht und keine Werbung.
 
 Du bekommst die Frage, die Antwort und zum Verständnis den übrigen Entwurf. Prüfe nur diese eine Antwort:
 - bewertung: "klar", wenn ein möglicher Partner damit etwas anfangen kann, sonst "duenn". Eine kurze Antwort kann klar sein. Auch „Das ist noch offen“ ist in Ordnung, wenn verständlich ist, was offen ist.

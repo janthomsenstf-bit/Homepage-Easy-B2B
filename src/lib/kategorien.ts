@@ -1,6 +1,7 @@
 // Fragen je Kategorie für Suchende und Interessenten.
 // Grundsatz (Jan, 30.12.2026): Bei Easy B2B werden Kooperationen gesucht. Produkte und
 // Leistungen werden nicht direkt verkauft oder angeboten. Neue Fragen bitte daran messen.
+// Ergänzt am 02.01.2027: In der Kategorie „Einkaufsquelle“ wird ein konkreter Bedarf gesucht. Auch dort gilt: suchen ja, anbieten nein.
 //
 // Die Antworten der Suchenden liegen in Anfrage.vorbereitung (Json) unter „fragebogen“.
 // Beschreibung, Bedingungen und Überschrift bleiben in ihren eigenen Feldern.
@@ -8,7 +9,7 @@
 export type Frage = { key: string; label: string; hilfe?: string }
 
 export type KategorieKey =
-  | 'vertrieb' | 'lieferung' | 'projekt' | 'service' | 'entwicklung' | 'bildung' | 'anderes'
+  | 'vertrieb' | 'lieferung' | 'einkauf' | 'projekt' | 'service' | 'entwicklung' | 'bildung' | 'anderes'
 
 export type Kategorie = {
   key: KategorieKey
@@ -101,6 +102,22 @@ export const KATEGORIEN: Kategorie[] = [
       { key: 'lieferung_kapazitaet', label: 'Welche Fähigkeiten und freien Kapazitäten bringst du ein?' },
       { key: 'lieferung_habe', label: 'Welche Nachweise hast du schon?' },
       { key: 'lieferung_brauche', label: 'Was brauchst du, um verlässlich planen zu können?' },
+    ],
+  },
+  {
+    key: 'einkauf', titel: 'Einkaufsquelle', zweck: 'Material oder Ausstattung für ein Vorhaben finden',
+    beispiel: 'Ein Bauunternehmen und ein Hersteller mobiler Toiletten', art: 'lieferant',
+    suchend: [
+      { key: 'einkauf_was', label: 'Was braucht ihr genau, und wie viel davon?', hilfe: 'Zum Beispiel Menge, Größe und Ausführung, und ob es auch gebraucht sein darf.' },
+      { key: 'einkauf_lieferung', label: 'Wohin und bis wann soll geliefert werden?', hilfe: 'Ort und Kalenderwoche genügen. Schreib dazu, ob auch Teillieferungen passen.' },
+      { key: 'einkauf_anforderungen', label: 'Was muss die Ware können, und welche Nachweise braucht ihr?' },
+      { key: 'einkauf_danach', label: 'Ist es ein einmaliger Bedarf, oder kommt später mehr dazu?', hilfe: 'So sieht dein Partner, ob daraus eine längere Zusammenarbeit werden kann.' },
+    ],
+    frueher: [],
+    interessent: [
+      { key: 'einkauf_decken', label: 'Wie kannst du den Bedarf decken, ganz oder zum Teil?', hilfe: 'Zum Beispiel aus eigener Fertigung, aus Bestand oder über deine Kontakte. Preise gehören ins Gespräch.' },
+      { key: 'einkauf_termin', label: 'Schaffst du Ort und Termin, und was brauchst du dafür?' },
+      { key: 'einkauf_hilfe', label: 'Wie hilfst du weiter, wenn etwas fehlt oder kaputtgeht?' },
     ],
   },
   {
@@ -224,6 +241,10 @@ const ANZEIGE_TITEL: Record<string, string> = {
   lieferung_bereit: 'Was wir bereitstellen',
   lieferung_planung: 'Verlässlichkeit',
   lieferung_regeln: 'Preisänderungen und Reklamationen',
+  einkauf_was: 'Was wir brauchen und wie viel',
+  einkauf_lieferung: 'Lieferort und Termin',
+  einkauf_anforderungen: 'Anforderungen und Nachweise',
+  einkauf_danach: 'Wie es danach weitergehen kann',
   projekt_was: 'Projekt und Ort',
   projekt_zeitraum: 'Zeitraum',
   projekt_leute: 'Qualifikation und Anzahl der Leute',

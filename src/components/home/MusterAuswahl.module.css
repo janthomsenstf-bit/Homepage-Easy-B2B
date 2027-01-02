@@ -1,5 +1,5 @@
 .frage { margin: 0 0 12px; font-weight: 600; font-size: 16px; color: var(--color-primary); }
-.menue { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+.menue { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 20px; }
 .knopf {
   display: inline-flex;
   align-items: center;
@@ -24,7 +24,7 @@
 .knopf[aria-pressed='true'] { background: var(--art); border-color: var(--art); color: #FFFFFF; }
 .knopf[aria-pressed='true'] svg { color: #FFFFFF; }
 
-@media (max-width: 640px) {
-  .menue { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 860px) {
+  .menue { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .knopf { padding: 8px 12px; font-size: 14.5px; }
 }

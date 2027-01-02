@@ -80,6 +80,36 @@ export const BEISPIELE: Record<KategorieKey, Record<string, string[]>> = {
     lieferung_nachweise: ['Sauber geölte Oberflächen und ein Nachweis über die Herkunft des Holzes.', 'Maße nach Zeichnung, Prüfprotokoll je Lieferung und Materialzeugnis.'],
     lieferung_regeln: ['Preise prüfen wir einmal im Jahr gemeinsam. Fehler klären wir innerhalb einer Woche.', 'Steigt der Materialpreis stark, sprechen wir sofort darüber. Fehlerhafte Teile werden ersetzt.'],
   },
+  // Bauunternehmen aus Dänemark, Campingplatz aus Deutschland
+  einkauf: {
+    ziel: [
+      'Bauunternehmen sucht Einkaufsquelle für 25 mobile Toiletten in Kopenhagen',
+      'Campingplatz an der Ostsee sucht Quelle für zwölf kleine Holzhütten',
+      'Hotel sucht 80 gebrauchte Stühle aus dänischer Fertigung',
+    ],
+    beschreibung: [
+      'Wir sind ein Bauunternehmen mit 120 Leuten. Für eine große Baustelle in Kopenhagen suchen wir jemanden, der uns berät und 25 mobile Toiletten mit je zwei Kabinen beschaffen kann.',
+      'Wir betreiben einen Campingplatz an der Ostsee. Für die neue Saison suchen wir einen Betrieb in Dänemark, der mit uns zwölf einfache Holzhütten plant und liefert.',
+    ],
+    mustHaves: ['25 gleiche Einheiten verfügbar', 'Lieferung in den Kalenderwochen 20 bis 22', 'Ersatzteile für mindestens fünf Jahre'],
+    erreichen: ['Anfang Juni stehen alle 25 Einheiten, und wir haben eine feste Quelle für die nächsten Baustellen.', 'Zum Saisonstart sind alle zwölf Hütten bezugsfertig.'],
+    aufgaben: [
+      'Der Partner berät, beschafft und liefert. Wir laden ab, schließen an und stellen Stapler und Leute.',
+      'Der Partner baut die Hütten vor und zeigt uns den Aufbau. Wir bereiten die Stellplätze vor und packen mit an.',
+    ],
+    einsatz: [
+      'Unsere Einkaufsleitung, auf Dänisch, Englisch und Deutsch, einen Tag pro Woche. Das Budget ist freigegeben.',
+      'Die Platzleitung, auf Deutsch und Englisch. Ein Budget für das erste Jahr ist da.',
+    ],
+    kennenlernen: [
+      'Erst ein Telefonat, dann schauen wir uns eine Einheit bei dir an. Bestellen möchten wir bis Ende März.',
+      'Wir besuchen deine Werkstatt im Januar und bauen im Februar eine Musterhütte auf.',
+    ],
+    einkauf_was: ['25 mobile Toiletten mit je zwei getrennten Kabinen, neu oder sehr gut erhalten.', 'Zwölf Holzhütten für je vier Personen, ungefähr 15 Quadratmeter, ohne Bad.'],
+    einkauf_lieferung: ['Nach Kopenhagen in den Kalenderwochen 20 bis 22, gern in drei Teillieferungen.', 'Nach Fehmarn bis Mitte März, alle zusammen oder in zwei Etappen.'],
+    einkauf_anforderungen: ['Robust genug für zwei Jahre Baustelle, mit Anschluss für Wasser und Abwasser. Dazu eine Anleitung auf Dänisch oder Englisch.', 'Winterfestes Holz aus nachhaltiger Forstwirtschaft und ein Nachweis zum Brandschutz.'],
+    einkauf_danach: ['Zwei weitere Baustellen sind geplant. Passt es, fragen wir dich zuerst.', 'Erst einmal einmalig. Läuft die Saison gut, kommen acht Hütten dazu.'],
+  },
   // Bauunternehmen aus Deutschland, Messebauer aus Dänemark
   projekt: {
     ziel: [

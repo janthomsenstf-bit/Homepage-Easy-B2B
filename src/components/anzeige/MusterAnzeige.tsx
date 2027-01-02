@@ -159,16 +159,16 @@ export default function MusterAnzeige({ m, erklaert = false }: { m: MusterDaten;
             <Abschnitt className={s.abschnitt}>Wo gesucht wird {nr(8)}</Abschnitt>
             <p className={s.stark}>{m.region}</p>
             <div className={s.karteRahmen}>
-              <LandKarte land={m.nach} laender={m.karte.laender} staedte={m.karte.staedte} />
+              <LandKarte land={m.karte.land ?? m.nach} laender={m.karte.laender} staedte={m.karte.staedte} />
             </div>
             <dl className={s.legende}>
               {m.karte.laender.length > 0 && <div><dt><i className={s.farbeLand} />{m.nach === 'de' ? 'Ganzes Bundesland' : 'Ganze Region'}</dt><dd>{m.karte.laender.map(x => x.name).join(', ')}</dd></div>}
-              {m.karte.staedte.length > 0 && <div><dt><i className={s.farbeStadt} />Nur Stadt und Umgebung</dt><dd>{m.karte.staedte.map(x => x.name).join(', ')}</dd></div>}
+              {m.karte.staedte.length > 0 && <div><dt><i className={s.farbeStadt} />{m.karte.land ? 'Lieferort' : 'Nur Stadt und Umgebung'}</dt><dd>{m.karte.staedte.map(x => x.name).join(', ')}</dd></div>}
             </dl>
           </div>
 
           <div className={s.fakt}>
-            <Abschnitt className={s.abschnitt}>{m.zeitrahmen.bis ? 'Wann wir zusammenarbeiten' : 'Ab wann wir starten wollen'}</Abschnitt>
+            <Abschnitt className={s.abschnitt}>{m.kategorie === 'einkauf' ? 'Wann geliefert werden soll' : m.zeitrahmen.bis ? 'Wann wir zusammenarbeiten' : 'Ab wann wir starten wollen'}</Abschnitt>
             <Zeitrahmen {...m.zeitrahmen} farbe={KATEGORIE_LOOK[m.kategorie].farbe} />
           </div>
 

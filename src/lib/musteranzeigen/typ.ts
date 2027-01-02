@@ -42,6 +42,6 @@ export type MusterDaten = {
     punkte: (Punkt & { offen?: boolean })[]
   }
   region: string
-  /** Karte des Landes, in dem gesucht wird. Kürzel siehe deutschlandkarte.ts und daenemarkkarte.ts. */
-  karte: { laender: (Fahne & { kuerzel: string })[]; staedte: Fahne[] }
+  /** Karte des Landes, in dem gesucht wird, oder mit „land“ die des Lieferorts. Kürzel siehe deutschlandkarte.ts und daenemarkkarte.ts. */
+  karte: { land?: 'dk' | 'de'; laender: (Fahne & { kuerzel: string })[]; staedte: Fahne[] }
 }
