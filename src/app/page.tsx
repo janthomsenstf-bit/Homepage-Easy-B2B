@@ -3,6 +3,7 @@ import { RichtungFlaggen } from '@/components/ui/Flagge'
 import Nav from '@/components/ui/Nav'
 import Footer from '@/components/ui/Footer'
 import Netzwerk from '@/components/home/Netzwerk'
+import SoVerbinden from '@/components/home/SoVerbinden'
 import IdeenFinden from '@/components/home/IdeenFinden'
 import MusterErklaert from '@/components/home/MusterErklaert'
 import AblaufWarum from '@/components/home/AblaufWarum'
@@ -19,32 +20,6 @@ export const metadata = {
   title: 'Easy B2B – das deutsch-dänische Unternehmernetzwerk',
   description:
     'Easy B2B ist ein grenzüberschreitendes Unternehmernetzwerk für Deutschland und Dänemark. Wir stellen dir den richtigen Partner vor und bringen Unternehmen und die Menschen dahinter zusammen.',
-}
-
-const VERTRAUEN = [
-  { titel: 'Persönlich geprüft', text: 'jedes Gesuch, jede Antwort', icon: 'lupe' },
-  { titel: 'Anonym veröffentlicht', text: 'ohne Namen und Kontaktdaten', icon: 'schloss' },
-  { titel: 'Kontakt bei Ja + Ja', text: 'erst wenn beide zustimmen', icon: 'haken' },
-] as const
-
-function Icon({ name }: { name: 'lupe' | 'schloss' | 'haken' }) {
-  return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-      {name === 'lupe' && (
-        <>
-          <circle cx="11" cy="11" r="7" />
-          <path d="M21 21l-5-5" />
-        </>
-      )}
-      {name === 'schloss' && (
-        <>
-          <rect x="4" y="10" width="16" height="11" rx="2" />
-          <path d="M8 10V7a4 4 0 018 0v3" />
-        </>
-      )}
-      {name === 'haken' && <path d="M5 12l4 4 10-10" />}
-    </svg>
-  )
 }
 
 export default function Home() {
@@ -81,17 +56,7 @@ export default function Home() {
               <p className={styles.heroNote}>
                 Deine Anzeige ist kostenlos. Bevor du einen Kontakt annimmst, siehst du, ob und was er kostet.
               </p>
-              <ul className={styles.trust}>
-                {VERTRAUEN.map(v => (
-                  <li key={v.titel}>
-                    <Icon name={v.icon} />
-                    <div>
-                      <strong>{v.titel}</strong>
-                      <span>{v.text}</span>
-                    </div>
-                  </li>
-                ))}
-              </ul>
+              <SoVerbinden />
               <a href="#ideen" className={styles.scrollHinweis}>
                 <span>So funktioniert es, in vier Schritten</span>
                 <span className={styles.scrollPfeil} aria-hidden="true">↓</span>
