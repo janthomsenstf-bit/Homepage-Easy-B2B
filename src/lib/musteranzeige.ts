@@ -24,11 +24,6 @@ export const MUSTER = {
     { bild: '/produkte/makrele.svg', alt: 'Zeichnung: zwei goldbraun geräucherte Makrelen auf Schiefer', titel: 'Makrele', text: 'Morgens im Ofen, mittags noch lauwarm. Unser Liebling.' },
     { bild: '/produkte/hering.svg', alt: 'Zeichnung: eingelegter Hering im Glas, daneben Roggenbrot', titel: 'Hering im Glas', text: 'Nach dem Rezept der Großmutter, am besten auf Roggenbrot.' },
   ],
-  jetzt: [
-    { icon: 'flamme', titel: 'Wir können mehr liefern', text: 'Seit Herbst läuft unsere zweite Räucherkammer. Vorher hätten neue Kunden warten müssen.' },
-    { icon: 'gespraech', titel: 'Die Leute fragen danach', text: 'Jeden Sommer wollen Gäste aus Hamburg und Kiel wissen, wo es unseren Fisch zu Hause gibt.' },
-    { icon: 'kalender', titel: 'Das Frühjahr kommt', text: 'Dann schreiben viele Restaurants ihre neue Karte. Da wollen wir mit dir drauf.' },
-  ] as { icon: IconName; titel: string; text: string }[],
   wenIntro: 'Wir suchen einen Vertriebspartner oder gut vernetzten Branchenkenner. Diese Kontakte helfen uns am meisten:',
   wen: [
     { icon: 'restaurant', text: 'Fischrestaurants' },
@@ -84,6 +79,13 @@ export const MUSTER = {
   // Reifegrad nach dem, was für einen Vertriebspartner zählt. Aus geklärt und offen ergibt sich die Nadel.
   hitze: {
     label: 'Heiß',
+    jetztTitel: 'Warum gerade jetzt?',
+    jetzt: [
+      { icon: 'flamme', text: 'Seit Herbst läuft unsere zweite Räucherkammer, wir können mehr liefern.' },
+      { icon: 'gespraech', text: 'Gäste aus Hamburg und Kiel fragen jeden Sommer, wo es unseren Fisch zu Hause gibt.' },
+      { icon: 'kalender', text: 'Im Frühjahr schreiben viele Restaurants ihre neue Karte. Da wollen wir mit dir drauf.' },
+    ] as { icon: IconName; text: string }[],
+    punkteTitel: 'Was schon steht',
     punkte: [
       { kurz: 'Erste Schritte in Deutschland', text: 'Ein Feinkostladen in Flensburg verkauft unseren Fisch schon. Acht Restaurants in Kiel und Hamburg haben wir besucht, drei wollen probieren.' },
       { kurz: 'Unterlagen', text: 'Preisliste, Produktblätter und Etiketten sind auf Deutsch fertig. Muster schicken wir dir sofort.' },

@@ -93,13 +93,6 @@ export default function MusterAnzeige({ erklaert = false }: { erklaert?: boolean
           </section>
 
           <section>
-            <Abschnitt className={s.abschnitt}>Warum gerade jetzt?</Abschnitt>
-            <ul className={s.jetzt}>
-              {m.jetzt.map(x => <li key={x.titel}><span className={s.iconRund}><Icon name={x.icon} /></span><div><Unter className={s.unter}>{x.titel}</Unter><p>{x.text}</p></div></li>)}
-            </ul>
-          </section>
-
-          <section>
             <Abschnitt className={s.abschnitt}>Wen wir suchen {nr(5)}</Abschnitt>
             <p>{m.wenIntro}</p>
             <ul className={s.kacheln}>{m.wen.map(x => <li key={x.text}><span className={s.iconRund}><Icon name={x.icon} /></span>{x.text}</li>)}</ul>
@@ -146,6 +139,11 @@ export default function MusterAnzeige({ erklaert = false }: { erklaert?: boolean
             <Abschnitt className={s.abschnitt}>Wie heiß ist das Gesuch? {nr(7)}</Abschnitt>
             <Tacho wert={(geklaert / m.hitze.punkte.length) * 100} className={s.tacho} />
             <p className={s.hitze}>{m.hitze.label}</p>
+            <Unter className={`${s.unter} ${s.teil}`}>{m.hitze.jetztTitel}</Unter>
+            <ul className={s.belege}>
+              {m.hitze.jetzt.map(x => <li key={x.text}><span className={s.iconGold}><Icon name={x.icon} groesse={19} /></span>{x.text}</li>)}
+            </ul>
+            <Unter className={`${s.unter} ${s.teil}`}>{m.hitze.punkteTitel}</Unter>
             <ul className={s.belege}>
               {m.hitze.punkte.map(x => (
                 <li key={x.kurz}>{x.offen ? <i aria-hidden="true" /> : <Haken />}<span><strong>{x.kurz}</strong>{x.text}</span></li>

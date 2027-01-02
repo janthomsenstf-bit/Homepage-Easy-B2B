@@ -30,9 +30,6 @@
 .produkte img { display: block; width: 100%; height: auto; }
 .produkte li > div { padding: 14px 16px 16px; }
 .haupt .produkte p { margin-top: 2px; font-size: 14.5px; line-height: 1.5; }
-.jetzt { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.jetzt li { display: grid; gap: 12px; align-content: start; }
-.haupt .jetzt p { margin-top: 3px; font-size: 15px; line-height: 1.55; }
 .kacheln { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .kacheln li { flex: 1 1 30%; min-width: 190px; display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: #FFFFFF; border: 1px solid var(--color-border); border-radius: 14px; font-size: 15.5px; font-weight: 600; line-height: 1.35; color: var(--color-primary); }
 .iconRund { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; background: #F3E6CB; color: var(--color-primary); }
@@ -67,7 +64,8 @@
 .klein { font-size: 13px; line-height: 1.5; color: var(--color-text-muted); }
 .tacho { display: block; width: 100%; max-width: 240px; height: auto; margin: 16px auto 0; }
 .hitze { margin-top: 10px; text-align: center; font-family: var(--font-serif); font-size: 28px; font-weight: 600; line-height: 1.25; color: #B34A24; }
-.belege { list-style: none; margin: 18px 0 0; padding: 18px 0 0; border-top: 1px solid #DCD4C2; display: grid; gap: 14px; }
+.fakt .teil { margin-top: 18px; padding-top: 18px; border-top: 1px solid #DCD4C2; }
+.belege { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 12px; }
 .belege li { display: flex; align-items: flex-start; gap: 9px; font-size: 14.5px; line-height: 1.5; color: var(--color-text-secondary); }
 .belege strong { display: block; font-size: 15.5px; color: var(--color-primary); }
 .belege i { flex-shrink: 0; width: 10px; height: 10px; margin: 0.4em 3px 0; border: 2px solid #C99A45; border-radius: 50%; }
@@ -93,8 +91,6 @@
   .inhalt { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
-  .jetzt { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .jetzt li { grid-template-columns: auto minmax(0, 1fr); gap: 14px; }
   .kopfZeile { align-items: flex-start; flex-direction: column; }
   .rechts { justify-content: flex-start; }
   .art { padding: 12px 22px; }
