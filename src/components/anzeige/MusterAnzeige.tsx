@@ -141,7 +141,7 @@ export default function MusterAnzeige({ erklaert = false }: { erklaert?: boolean
             <p className={s.hitze}>{m.hitze.label}</p>
             <ul className={s.belege}>
               {m.hitze.punkte.map(x => (
-                <li key={x.kurz}>{x.offen ? <i aria-hidden="true" /> : <Haken />}<span><strong>{x.kurz}:</strong> {x.text}</span></li>
+                <li key={x.kurz}>{x.offen ? <i aria-hidden="true" /> : <Haken />}<span><strong>{x.kurz}</strong>{x.text}</span></li>
               ))}
             </ul>
           </div>
