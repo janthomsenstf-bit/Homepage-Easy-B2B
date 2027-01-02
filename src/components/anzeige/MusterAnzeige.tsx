@@ -132,16 +132,16 @@ export default function MusterAnzeige({ erklaert = false }: { erklaert?: boolean
 
         <aside className={s.seite}>
           <div className={s.fakt}>
-            <Abschnitt className={s.abschnitt}>Selbsteinschätzung {nr(7)}</Abschnitt>
-            <p className={s.klein}>Eigene Angabe des Unternehmens, keine Bewertung durch Easy B2B.</p>
-            <p className={s.wert}><span>{m.reifeLabel}</span><strong>{m.reife}/10</strong></p>
-            <div className={s.balken} aria-hidden="true"><div style={{ width: `${m.reife * 10}%` }} /></div>
-            <ul className={s.status}>
-              {m.fertig.map(t => <li key={t}><Haken />{t}</li>)}
-              {m.offen.map(t => <li key={t} className={s.offen}><span aria-hidden="true" />{t} (in Arbeit)</li>)}
-            </ul>
-            <dl className={s.skala}>
-              {m.skala.map(x => <div key={x.n}><dt>{x.n}</dt><dd>{x.t}</dd></div>)}
+            <Abschnitt className={s.abschnitt}>So ernst ist es uns {nr(7)}</Abschnitt>
+            <div>
+              <div className={s.stufen} aria-hidden="true">
+                {m.ernst.stufen.map((x, i) => <i key={x} className={i <= m.ernst.stufe ? s.an : undefined} />)}
+              </div>
+              <p className={s.ernstWert}><Icon name="flamme" groesse={22} />{m.ernst.stufen[m.ernst.stufe]}</p>
+              <p className={s.klein}>Stufe {m.ernst.stufe + 1} von {m.ernst.stufen.length}. Davor: {m.ernst.stufen.slice(0, m.ernst.stufe).map(x => `„${x}“`).join(' und ')}.</p>
+            </div>
+            <dl className={s.fragen}>
+              {m.ernst.fakten.map(x => <div key={x.frage}><dt>{x.frage}</dt><dd>{x.antwort}</dd></div>)}
             </dl>
           </div>
 

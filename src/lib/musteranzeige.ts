@@ -79,16 +79,18 @@ export const MUSTER = {
   menschenSchluss: 'Und wenn es am Ende nicht passt? Dann sagen wir uns das ehrlich, und du kennst ein paar nette Leute in Jütland.',
   anmerkung:
     'Wir suchen keinen klassischen Verkäufer, sondern einen Partner, der den deutschen Markt mit uns entwickelt. Wenn du Lust auf eine langfristige Zusammenarbeit auf Augenhöhe hast, freuen wir uns auf ein erstes Gespräch.',
-  reife: 8,
-  reifeLabel: 'Gut vorbereitet',
-  fertig: ['Lieferweg mit Kühlung geklärt', 'Etiketten und Preisliste auf Deutsch', 'Budget für Kostproben und Reisen', 'Erste Gespräche sofort möglich'],
-  offen: ['Website auf Deutsch'],
-  skala: [
-    { n: '1–3', t: 'Erste Idee' },
-    { n: '4–6', t: 'Konkrete Richtung' },
-    { n: '7–8', t: 'Gut vorbereitet' },
-    { n: '9–10', t: 'Startklar' },
-  ],
+  ernst: {
+    // Stufe zählt ab 0 und zeigt auf „stufen“.
+    stufen: ['Wir hören uns um', 'Wir planen konkret', 'Wir wollen loslegen'],
+    stufe: 2,
+    fakten: [
+      { frage: 'Noch aktuell?', antwort: 'Ja, vor 5 Tagen bestätigt' },
+      { frage: 'Ab wann?', antwort: 'Erstes Gespräch noch diese Woche' },
+      { frage: 'Wer entscheidet?', antwort: 'Der Gründer und seine Tochter, sonst niemand' },
+      { frage: 'Ist Geld eingeplant?', antwort: 'Ja, für Kostproben, Reisen und das erste Jahr' },
+      { frage: 'Was fehlt noch?', antwort: 'Unsere Website auf Deutsch, daran arbeiten wir' },
+    ],
+  },
   region: 'Norddeutschland',
   karte: {
     // Lage auf der Karte in src/lib/deutschlandkarte.ts

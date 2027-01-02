@@ -22,7 +22,7 @@
 .haupt p { font-size: 16.5px; line-height: 1.7; color: var(--color-text-secondary); }
 .haupt p + p { margin-top: 12px; }
 
-.liste, .menschen, .kontakt, .status { list-style: none; margin: 0; padding: 0; }
+.liste, .menschen, .kontakt { list-style: none; margin: 0; padding: 0; }
 .produkte { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .produkte li { background: #FFFFFF; border: 1px solid var(--color-border); border-radius: 14px; overflow: hidden; }
 .produkte img { display: block; width: 100%; height: auto; }
@@ -64,17 +64,16 @@
 .fakt { background: var(--color-bg-cream); border: 1px solid var(--color-border); border-radius: 14px; padding: 24px; }
 .fakt .abschnitt { font-size: 16px; margin-bottom: 6px; }
 .klein { font-size: 13px; line-height: 1.5; color: var(--color-text-muted); }
-.wert { margin: 16px 0 8px; display: flex; justify-content: space-between; align-items: baseline; font-size: 16px; font-weight: 600; color: var(--color-primary); }
-.wert strong { color: var(--color-success); }
-.balken { height: 10px; border-radius: 999px; background: #DCD4C2; overflow: hidden; }
-.balken div { height: 100%; border-radius: 999px; background: var(--color-success); }
-.status { margin-top: 18px; display: grid; gap: 8px; }
-.status li { display: flex; align-items: flex-start; gap: 9px; font-size: 14.5px; line-height: 1.5; color: var(--color-text-secondary); }
-.offen span { flex-shrink: 0; width: 10px; height: 10px; margin: 0.4em 3px 0; border: 2px solid #C99A45; border-radius: 50%; }
-.skala { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid #DCD4C2; display: grid; gap: 4px; font-size: 13px; color: var(--color-text-muted); }
-.skala div { display: flex; gap: 10px; }
-.skala dt { width: 34px; font-weight: 700; color: var(--color-primary); }
-.skala dd { margin: 0; }
+.stufen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 14px; }
+.stufen i { height: 10px; border-radius: 999px; background: #DCD4C2; }
+.stufen .an:nth-child(1) { background: #E8CF9C; }
+.stufen .an:nth-child(2) { background: #D9A04A; }
+.stufen .an:nth-child(3) { background: #C4572E; }
+.ernstWert { display: flex; align-items: center; gap: 8px; margin: 12px 0 2px; font-size: 18px; font-weight: 600; color: var(--color-primary); }
+.ernstWert svg { color: #C4572E; }
+.fragen { margin: 16px 0 0; padding-top: 16px; border-top: 1px solid #DCD4C2; display: grid; gap: 12px; font-size: 14.5px; line-height: 1.45; }
+.fragen dt { font-size: 13px; color: var(--color-text-muted); }
+.fragen dd { margin: 0; font-weight: 600; color: var(--color-primary); }
 .stark { font-size: 16px; font-weight: 600; color: var(--color-primary); }
 .karteRahmen { margin: 14px 0 18px; }
 .legende { margin: 0; display: grid; gap: 10px; font-size: 14.5px; line-height: 1.45; }
