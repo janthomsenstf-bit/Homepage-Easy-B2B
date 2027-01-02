@@ -3,7 +3,7 @@ import { RichtungFlaggen } from '@/components/ui/Flagge'
 import Nav from '@/components/ui/Nav'
 import Footer from '@/components/ui/Footer'
 import Netzwerk from '@/components/home/Netzwerk'
-import SoVerbinden from '@/components/home/SoVerbinden'
+import Kartennetz from '@/components/home/Kartennetz'
 import IdeenFinden from '@/components/home/IdeenFinden'
 import MusterErklaert from '@/components/home/MusterErklaert'
 import AblaufWarum from '@/components/home/AblaufWarum'
@@ -56,7 +56,7 @@ export default function Home() {
               <p className={styles.heroNote}>
                 Deine Anzeige ist kostenlos. Bevor du einen Kontakt annimmst, siehst du, ob und was er kostet.
               </p>
-              <SoVerbinden />
+              <Kartennetz />
               <a href="#ideen" className={styles.scrollHinweis}>
                 <span>So funktioniert es, in vier Schritten</span>
                 <span className={styles.scrollPfeil} aria-hidden="true">↓</span>

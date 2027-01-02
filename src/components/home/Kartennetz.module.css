@@ -1,0 +1,33 @@
+.feld {
+  position: relative;
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  align-items: center;
+  overflow: hidden;
+  border-radius: 24px;
+  background: radial-gradient(circle at 66% 42%, #223A63 0%, #13233F 55%, #0D1A30 100%);
+  color: #FFFFFF;
+}
+.texte { list-style: none; margin: 0; padding: 36px 0 36px 36px; display: grid; gap: 10px; }
+.texte li { display: flex; gap: 14px; padding: 14px 16px; border-radius: 16px; transition: background-color 0.5s; }
+.texte strong { display: block; font-size: 17px; color: #FFFFFF; }
+.texte p { margin-top: 3px; font-size: 14.5px; line-height: 1.5; color: #C5CEDB; text-wrap: balance; }
+.texte .aktiv { background: rgba(255, 255, 255, 0.09); }
+.nr { flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 1.5px solid #6D7C95; border-radius: 50%; font-size: 15px; font-weight: 700; transition: background-color 0.5s, color 0.5s, border-color 0.5s; }
+.aktiv .nr { background: #F0C877; border-color: #F0C877; color: #13233F; }
+.karte { position: relative; height: 560px; }
+.karte canvas { display: block; width: 100%; height: 100%; cursor: pointer; -webkit-mask-image: linear-gradient(#000 95%, transparent); mask-image: linear-gradient(#000 95%, transparent); }
+.hinweis { position: absolute; left: 52px; bottom: 16px; font-size: 13.5px; color: #C5CEDB; }
+.pause { position: absolute; right: 12px; bottom: 12px; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.12); color: #FFFFFF; cursor: pointer; }
+.pause:hover { background: rgba(255, 255, 255, 0.24); }
+.pause:focus-visible { outline: 2px solid #F0C877; outline-offset: 2px; }
+
+@media (max-width: 860px) {
+  .feld { grid-template-columns: minmax(0, 1fr); border-radius: 20px; }
+  .karte { order: -1; height: 400px; }
+  .hinweis { order: -1; position: static; padding: 0 56px 0 20px; }
+  .texte { padding: 12px 8px 14px; gap: 2px; }
+  .texte li { padding: 10px 12px; }
+  .pause { bottom: auto; top: 400px; }
+}
