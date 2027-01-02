@@ -66,13 +66,7 @@ export const MUSTER = {
     { icon: 'provision', text: 'Provision auf jeden Auftrag, auch auf Nachbestellungen' },
     { icon: 'gebiet', text: 'Ein festes Gebiet, das wir gemeinsam vereinbaren' },
   ] as { icon: IconName; text: string }[],
-  // Die Anzeige ist anonym: Menschen nur mit ihrer Rolle, nie mit Namen.
   menschenIntro: 'Am liebsten bei einem Kaffee. Wir sind zwölf Leute, bei uns duzen sich alle, und wer zu Besuch kommt, kriegt erst mal was zu essen. Melde dich ruhig, auch wenn du noch gar nicht weißt, ob das mit uns was wird. Ein gutes Gespräch unter Unternehmern hat noch keinem geschadet.',
-  menschen: [
-    { icon: 'haus', titel: 'Der Gründer', text: '„Angefangen habe ich mit einem Räucherofen und viel zu wenig Ahnung. Fehler habe ich genug gemacht, davon erzähle ich dir gern. Und wenn ich falsch liege, sag es mir.“' },
-    { icon: 'gespraech', titel: 'Seine Tochter', text: '„Ich habe in Flensburg studiert und mag beide Seiten der Grenze. Wenn du anrufst, landest du bei mir. Weiß ich etwas nicht, sage ich das und kümmere mich.“' },
-    { icon: 'fisch', titel: 'Der Räuchermeister', text: '„Ich rede nicht viel, außer über Fisch. Komm vorbei, dann probierst du direkt aus dem Ofen. Danach reden wir weiter.“' },
-  ] as { icon: IconName; titel: string; text: string }[],
   kontakt: [
     { icon: 'sprachen', titel: 'Mit uns kannst du sprechen', text: 'Deutsch, Dänisch und Englisch. Fehler stören hier keinen, wir machen selbst genug.' },
     { icon: 'uhr', titel: 'Wann wir da sind', text: 'Montag bis Freitag, 7 bis 16 Uhr. Freitags nach dem Mittag haben wir am meisten Ruhe.' },

@@ -121,9 +121,6 @@ export default function MusterAnzeige({ erklaert = false }: { erklaert?: boolean
           <section>
             <Abschnitt className={s.abschnitt}>Wie lernen wir uns kennen?</Abschnitt>
             <p>{m.menschenIntro}</p>
-            <ul className={s.menschen}>
-              {m.menschen.map(x => <li key={x.titel}><div className={s.iconRund}><Icon name={x.icon} /></div><Unter className={s.unter}>{x.titel}</Unter><p>{x.text}</p></li>)}
-            </ul>
             <ul className={s.kontakt}>
               {m.kontakt.map(x => <li key={x.titel}><span className={s.iconGold}><Icon name={x.icon} /></span><div><strong>{x.titel}</strong>{x.text}</div></li>)}
             </ul>
