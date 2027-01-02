@@ -80,7 +80,7 @@ export const MUSTER = {
   hitze: {
     label: 'Heiß',
     punkte: [
-      { kurz: 'Nachfrage', text: 'Wir waren in acht Restaurants in Kiel und Hamburg. Drei wollen unseren Fisch probieren, sobald jemand vor Ort ist.' },
+      { kurz: 'Erste Schritte in Deutschland', text: 'Ein Feinkostladen in Flensburg verkauft unseren Fisch schon. Acht Restaurants in Kiel und Hamburg haben wir besucht, drei wollen probieren.' },
       { kurz: 'Unterlagen', text: 'Preisliste, Produktblätter und Etiketten sind auf Deutsch fertig. Muster schicken wir dir sofort.' },
       { kurz: 'Lieferung', text: 'Gekühlt und innerhalb von 48 Stunden. Seit unsere zweite Räucherkammer läuft, schaffen wir auch größere Mengen.' },
       { kurz: 'Verdienst', text: 'Du bekommst Provision auf jeden Auftrag, auch auf Nachbestellungen, und ein festes Gebiet.' },
