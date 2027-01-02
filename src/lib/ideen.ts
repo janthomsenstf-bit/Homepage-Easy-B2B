@@ -476,7 +476,7 @@ export const MUSTER_ERKLAERUNGEN = [
   { nr: 4, stelle: 'Wer wir sind', titel: 'Der Mensch hinter dem Unternehmen', text: 'Ein, zwei persönliche Sätze schaffen mehr Vertrauen als jede Firmenbeschreibung.' },
   { nr: 5, stelle: 'Wen wir suchen', titel: 'Erwartungen offen sagen', text: 'Welche Erfahrung, welche Kontakte, ab wann. Dann meldet sich jemand, der wirklich helfen kann.' },
   { nr: 6, stelle: 'Eine Zusammenarbeit mit uns bedeutet', titel: 'Auf Augenhöhe', text: 'Ein gutes Gesuch zeigt, was die andere Seite davon hat. Geschäft entsteht, wenn beide gewinnen.' },
-  { nr: 7, stelle: 'Wie heiß ist das Gesuch?', titel: 'Kein Gesuch ins Blaue', text: 'Die Anzeige beantwortet, was sich ein Interessent wirklich fragt: Will das jemand kaufen, was habe ich davon, lasst ihr mich allein? Auch was noch fehlt, steht drin.' },
+  { nr: 7, stelle: 'Wie heiß ist das Gesuch?', titel: 'Kein Gesuch ins Blaue', text: 'Nachfrage, Unterlagen, Lieferung, Verdienst: Ein Interessent sieht sofort, was schon steht. Auch was noch fehlt, steht drin.' },
   { nr: 8, stelle: 'Wo gesucht wird', titel: 'Klarer Rahmen', text: 'Region und Laufzeit auf einen Blick. So merkt die andere Seite sofort, ob es passt, und niemand führt ein Gespräch umsonst.' },
 ] as const
 

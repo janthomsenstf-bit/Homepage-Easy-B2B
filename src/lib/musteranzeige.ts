@@ -76,19 +76,18 @@ export const MUSTER = {
   menschenSchluss: 'Und wenn es am Ende nicht passt? Dann sagen wir uns das ehrlich, und du kennst ein paar nette Leute in Jütland.',
   anmerkung:
     'Wir suchen keinen klassischen Verkäufer, sondern einen Partner, der den deutschen Markt mit uns entwickelt. Wenn du Lust auf eine langfristige Zusammenarbeit auf Augenhöhe hast, freuen wir uns auf ein erstes Gespräch.',
-  // Reifegrad aus Sicht des Interessenten: Jede Frage ist beantwortet oder offen, daraus ergibt sich die Nadel.
+  // Reifegrad nach dem, was für einen Vertriebspartner zählt. Aus geklärt und offen ergibt sich die Nadel.
   hitze: {
     label: 'Heiß',
-    intro: 'Das fragst du dich bestimmt:',
-    fragen: [
-      { frage: 'Will das jemand kaufen?', antwort: 'Ja. Drei Restaurants in Kiel wollen schon probieren.' },
-      { frage: 'Kannst du gleich loslegen?', antwort: 'Ja. Preisliste, Muster und Etiketten liegen auf Deutsch bereit.' },
-      { frage: 'Können wir zuverlässig liefern?', antwort: 'Ja, gekühlt in 48 Stunden. Unsere zweite Räucherkammer läuft.' },
-      { frage: 'Was hast du davon?', antwort: 'Provision auf jeden Auftrag und ein festes Gebiet.' },
-      { frage: 'Lassen wir dich allein?', antwort: 'Nein. Zu den ersten fünf Terminen kommen wir mit.' },
-      { frage: 'Meint der Chef es ernst?', antwort: 'Ja. Er spricht selbst mit dir, und das Geld für das erste Jahr ist eingeplant.' },
-      { frage: 'Gibt es eine deutsche Website?', antwort: 'Noch nicht, daran arbeiten wir.', offen: true },
-    ] as { frage: string; antwort: string; offen?: boolean }[],
+    punkte: [
+      { kurz: 'Nachfrage', text: 'Drei Restaurants in Kiel wollen schon probieren' },
+      { kurz: 'Unterlagen', text: 'Preisliste, Muster und Etiketten auf Deutsch fertig' },
+      { kurz: 'Lieferung', text: 'gekühlt innerhalb von 48 Stunden' },
+      { kurz: 'Verdienst', text: 'Provision auf jeden Auftrag und ein festes Gebiet' },
+      { kurz: 'Begleitung', text: 'wir kommen zu den ersten fünf Terminen mit' },
+      { kurz: 'Rückhalt', text: 'der Chef ist selbst dabei, das Geld für das erste Jahr eingeplant' },
+      { kurz: 'Website', text: 'auf Deutsch noch in Arbeit', offen: true },
+    ] as { kurz: string; text: string; offen?: boolean }[],
   },
   region: 'Norddeutschland',
   karte: {

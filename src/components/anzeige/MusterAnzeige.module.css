@@ -65,11 +65,9 @@
 .tacho { display: block; width: 100%; max-width: 240px; height: auto; margin: 16px auto 0; }
 .hitze { margin-top: 10px; text-align: center; font-size: 14.5px; line-height: 1.45; color: var(--color-text-secondary); }
 .hitze strong { display: block; font-family: var(--font-serif); font-size: 28px; font-weight: 600; line-height: 1.25; color: #B34A24; }
-.belege { margin-top: 18px; padding-top: 18px; border-top: 1px solid #DCD4C2; }
-.belege .unter { margin-bottom: 12px; font-size: 15.5px; }
-.belege ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.belege { list-style: none; margin: 18px 0 0; padding: 18px 0 0; border-top: 1px solid #DCD4C2; display: grid; gap: 10px; }
 .belege li { display: flex; align-items: flex-start; gap: 9px; font-size: 14.5px; line-height: 1.5; color: var(--color-text-secondary); }
-.belege strong { display: block; color: var(--color-primary); }
+.belege strong { color: var(--color-primary); }
 .belege i { flex-shrink: 0; width: 10px; height: 10px; margin: 0.4em 3px 0; border: 2px solid #C99A45; border-radius: 50%; }
 .stark { font-size: 16px; font-weight: 600; color: var(--color-primary); }
 .karteRahmen { margin: 14px 0 18px; }
