@@ -4,6 +4,7 @@ import Link from 'next/link'
 import Nav from '@/components/ui/Nav'
 import Footer from '@/components/ui/Footer'
 import AnzeigeCard from '@/components/AnzeigeCard'
+import type { KategorieKey } from '@/lib/kategorien'
 import AbgelaufeneBeispiele from '@/components/AbgelaufeneBeispiele'
 import styles from './page.module.css'
 
@@ -16,6 +17,7 @@ interface Anfrage {
   beschreibung: string
   reifegrad: string
   gueltigBis: string
+  kategorie?: KategorieKey | null
 }
 
 // Werte aus der Datenbank und ihre Anzeige
@@ -181,6 +183,7 @@ export default function Marktplatz() {
                         reifegrad={REIFE_LABEL[a.reifegrad] ?? a.reifegrad}
                         reifeStufe={Object.keys(REIFE_LABEL).indexOf(a.reifegrad)}
                         gueltigBis={a.gueltigBis}
+                        kategorie={a.kategorie}
                       />
                     ))}
                   </div>

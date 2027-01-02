@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { mailNeueAnfrage, mailAnfrageBestaetigung } from "@/lib/email";
 import { OEFFENTLICHE_STATUS } from "@/lib/anzeigen";
 import { aktuellerBenutzer } from "@/lib/session";
+import { leseFragebogen } from "@/lib/kategorien";
 
 function generateAnzeigenId(): string {
   const year = new Date().getFullYear();
@@ -132,6 +133,7 @@ export async function GET() {
         ziele: true,
         partnerErwartungen: true,
         zielgruppe: true,
+        vorbereitung: true,
         reifegrad: true,
         reifegradScore: true,
         reifegradBeschreibung: true,
@@ -146,7 +148,12 @@ export async function GET() {
 
     // Gesuche sind grundsätzlich anonym (Entscheidung 02 vom 21.12.2026).
     // Auch ältere Anzeigen mit sichtbarkeit "oeffentlich" geben den Firmennamen nicht aus.
-    const oeffentlich = anfragen.map((a) => ({ ...a, firmenname: "Anonymes Unternehmen" }));
+    const oeffentlich = anfragen.map(({ vorbereitung, ...a }) => ({
+      ...a,
+      firmenname: "Anonymes Unternehmen",
+      // Aus dem Fragebogen geht nur die Kooperationsart hinaus, für Farbe und Icon der Karte.
+      kategorie: leseFragebogen(vorbereitung)?.kategorie ?? null,
+    }));
 
     return NextResponse.json(oeffentlich);
   } catch (error) {

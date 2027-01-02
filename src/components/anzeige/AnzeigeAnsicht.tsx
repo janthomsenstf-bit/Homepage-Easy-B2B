@@ -1,6 +1,8 @@
 import Link from 'next/link'
+import Icon from '@/components/ui/Icon'
 import { RichtungFlaggen } from '@/components/ui/Flagge'
 import { antwortenListe, bedingungenAus, findeKategorie, type Fragebogen } from '@/lib/kategorien'
+import { KATEGORIE_LOOK } from '@/lib/kategorieFarben'
 import styles from './AnzeigeAnsicht.module.css'
 
 export type Vorbereitung = {
@@ -67,6 +69,7 @@ export default function AnzeigeAnsicht({ a }: { a: AnzeigeDaten }) {
   const richtungLang = a.richtung === 'de_dk' ? 'Deutschland sucht in Dänemark' : 'Dänemark sucht in Deutschland'
   const partner = [...a.partnerErwartungen, ...bedingungenAus(a.mustHaves)]
   const kategorie = findeKategorie(a.fragebogen?.kategorie)
+  const look = kategorie && KATEGORIE_LOOK[kategorie.key]
   const antworten = a.fragebogen ? antwortenListe(a.fragebogen, true) : []
   const vorschau = kategorie ? ['Was reizt dich daran?', 'Erfüllst du die Bedingungen?', ...kategorie.interessent.map(f => f.label)] : VORHER_UEBERLEGEN
   const vorhanden = a.vorbereitung
@@ -77,6 +80,11 @@ export default function AnzeigeAnsicht({ a }: { a: AnzeigeDaten }) {
 
   return (
     <main>
+      {kategorie && look && (
+        <div className={styles.art} style={{ background: look.farbe }}>
+          <p className={styles.inner}><Icon name={look.icon} groesse={28} /><strong>{look.kurz}</strong><span>{kategorie.zweck}</span></p>
+        </div>
+      )}
       <section className={styles.head}>
         <div className={styles.inner}>
           <Link href="/marktplatz" className={styles.back}>← Alle Gesuche</Link>
@@ -85,7 +93,7 @@ export default function AnzeigeAnsicht({ a }: { a: AnzeigeDaten }) {
               <RichtungFlaggen richtung={richtungText} /> {richtungText}
             </span>
             {a.branche && <span className={styles.chip}>{a.branche}</span>}
-            {a.artLabel && <span className={styles.chip}>{a.artLabel}</span>}
+            {a.artLabel && !look && <span className={styles.chip}>{a.artLabel}</span>}
             {a.standort && <span className={styles.chip}>{a.standort}</span>}
           </div>
           <h1 className={styles.title}>{a.ziel || `Gesuch aus der Branche ${a.branche}`}</h1>

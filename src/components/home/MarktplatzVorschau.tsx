@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import AnzeigeCard from '@/components/AnzeigeCard'
+import type { KategorieKey } from '@/lib/kategorien'
 import AbgelaufeneBeispiele from '@/components/AbgelaufeneBeispiele'
 import styles from './Bereiche.module.css'
 
@@ -15,6 +16,7 @@ interface Anfrage {
   beschreibung: string
   reifegrad: string
   gueltigBis: string
+  kategorie?: KategorieKey | null
 }
 
 const RICHTUNG: Record<string, string> = { dk_de: 'DK → DE', de_dk: 'DE → DK' }
@@ -48,6 +50,7 @@ export default function MarktplatzVorschau() {
                 reifegrad={REIFE[a.reifegrad] ?? a.reifegrad}
                 reifeStufe={Object.keys(REIFE).indexOf(a.reifegrad)}
                 gueltigBis={a.gueltigBis}
+                kategorie={a.kategorie}
               />
             ))}
           </div>
