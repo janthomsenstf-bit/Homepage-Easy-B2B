@@ -7,7 +7,7 @@ export const ENTWICKLUNG: MusterDaten = {
   nach: 'dk',
   chips: ['Lebensmittel & Genuss', 'Aarhus oder Kopenhagen'],
   szene: { bild: '/szenen/lebensmittel-5.svg', alt: 'Zeichnung: links eine Hofkäserei, rechts eine Weinhandlung' },
-  suche: { ab: '15.01.2027', bis: '30.04.2027', danach: 'Die ersten Testabende planen wir für den Sommer.' },
+  zeitrahmen: { ab: '03.05.2027', bis: '30.11.2027', hinweis: 'Nach den ersten 300 Boxen entscheiden beide, ob es weitergeht.' },
   aufMarktplatz: 'seit 4 Tagen',
   werWirSind: [
     'Wir sind eine kleine Hofkäserei in der Holsteinischen Schweiz. 60 Kühe, sieben Leute, neun Sorten Käse. Was wir machen, machen wir von Hand und ziemlich stur nach Geschmack.',

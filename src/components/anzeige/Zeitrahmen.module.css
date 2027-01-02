@@ -32,6 +32,12 @@
 .aktiv::after { right: -1px; }
 .monate { display: flex; margin-top: 9px; }
 .monate span { text-align: center; font-size: 12.5px; color: var(--color-text-secondary); }
-.danach { display: flex; gap: 10px; margin-top: 16px; padding-top: 16px; border-top: 1px solid #DCD4C2; font-size: 14.5px; line-height: 1.5; color: var(--color-text-secondary); }
-.danach svg { margin-top: 1px; color: var(--color-accent); }
-.danach strong { color: var(--color-primary); }
+.hinweis { text-wrap: pretty; display: flex; gap: 10px; margin-top: 16px; padding-top: 16px; border-top: 1px solid #DCD4C2; font-size: 14.5px; line-height: 1.5; color: var(--color-text-secondary); }
+.hinweis svg { margin-top: 1px; color: var(--color-accent); }
+
+/* Offenes Ende: kein zweites Blatt, die Leiste läuft nach rechts aus */
+.blaetter .offen { flex: 1; align-self: flex-end; margin: 0 0 30px 14px; font-size: 14.5px; line-height: 1.45; color: var(--color-text-secondary); }
+.offen strong { display: block; font-family: var(--font-serif); font-size: 23px; font-weight: 600; line-height: 1.3; color: var(--color-primary); }
+.bahnOffen { background: linear-gradient(90deg, #DDD6C6, transparent); }
+.aktivOffen { background: linear-gradient(90deg, var(--art) 45%, transparent); }
+.aktivOffen::after { display: none; }

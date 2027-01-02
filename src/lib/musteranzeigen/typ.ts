@@ -15,8 +15,8 @@ export type MusterDaten = {
   nach: 'dk' | 'de'
   chips: string[]
   szene: { bild: string; alt: string }
-  /** In welchem Zeitraum ein Partner gesucht wird und was danach ansteht. Nicht die Laufzeit der Anzeige. */
-  suche: { ab: string; bis: string; danach: string }
+  /** Wann die Zusammenarbeit beginnt. „bis“ nur, wenn sie wirklich befristet ist, etwa bei einer Baustelle. */
+  zeitrahmen: { ab: string; bis?: string; hinweis: string }
   /** Wie lange die Anzeige schon auf dem Marktplatz steht, z. B. „seit 3 Tagen“. */
   aufMarktplatz: string
   werWirSind: string[]

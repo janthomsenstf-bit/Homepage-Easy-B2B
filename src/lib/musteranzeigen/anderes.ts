@@ -7,7 +7,7 @@ export const ANDERES: MusterDaten = {
   nach: 'de',
   chips: ['Fahrrad & Tourismus', 'Ostseeküste'],
   szene: { bild: '/szenen/kurioses-2.svg', alt: 'Zeichnung: links eine Fahrradwerkstatt, rechts ein Hotel mit Radstation' },
-  suche: { ab: '15.01.2027', bis: '30.04.2027', danach: 'Im Mai sollen die Räder bei dir stehen.' },
+  zeitrahmen: { ab: '03.05.2027', bis: '30.09.2027', hinweis: 'Gefällt es beiden, planen wir den nächsten Sommer zusammen.' },
   aufMarktplatz: 'seit 2 Tagen',
   werWirSind: [
     'Wir bauen auf Fünen Fahrräder von Hand, etwa 400 im Jahr. Neun Leute, eine alte Molkerei als Werkstatt und ein Hund, der jede Probefahrt begleitet.',

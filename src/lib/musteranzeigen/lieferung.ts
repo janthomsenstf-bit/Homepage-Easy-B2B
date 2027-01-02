@@ -7,7 +7,7 @@ export const LIEFERUNG: MusterDaten = {
   nach: 'de',
   chips: ['Möbel & Holz', 'Schleswig-Holstein'],
   szene: { bild: '/szenen/muster-lieferung.svg', alt: 'Zeichnung: links ein Möbelhaus, rechts eine Tischlerei' },
-  suche: { ab: '15.01.2027', bis: '30.04.2027', danach: 'Die Probeserie soll im Mai starten.' },
+  zeitrahmen: { ab: '03.05.2027', hinweis: 'Los geht es mit einer Probeserie von 20 Stühlen.' },
   aufMarktplatz: 'seit 1 Woche',
   werWirSind: [
     'Wir sind ein Möbelhaus aus Kolding mit zwei Läden und einem kleinen Onlineshop. Seit 15 Jahren stehen bei uns schlichte Möbel, die man auch nach zehn Jahren noch gern ansieht.',

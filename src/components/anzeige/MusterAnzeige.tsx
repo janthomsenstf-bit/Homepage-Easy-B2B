@@ -2,7 +2,7 @@ import { Flagge } from '@/components/ui/Flagge'
 import Icon from '@/components/ui/Icon'
 import Tacho from './Tacho'
 import LandKarte from './LandKarte'
-import Suchzeitraum from './Suchzeitraum'
+import Zeitrahmen from './Zeitrahmen'
 import { KATEGORIE_LOOK } from '@/lib/kategorieFarben'
 import { findeKategorie } from '@/lib/kategorien'
 import type { MusterDaten } from '@/lib/musteranzeigen'
@@ -68,7 +68,7 @@ export default function MusterAnzeige({ m, erklaert = false }: { m: MusterDaten;
         </p>
         <div className={s.chips}>
           {m.chips.map(c => <span key={c} className={s.chip}>{c}</span>)}
-          <span className={s.chipGold}>Suche bis {m.suche.bis}</span>
+          <span className={s.chipGold}>{m.zeitrahmen.bis ? `${m.zeitrahmen.ab.slice(0, 6)} bis ${m.zeitrahmen.bis}` : `Start ab ${m.zeitrahmen.ab}`}</span>
         </div>
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -168,8 +168,8 @@ export default function MusterAnzeige({ m, erklaert = false }: { m: MusterDaten;
           </div>
 
           <div className={s.fakt}>
-            <Abschnitt className={s.abschnitt}>In welchem Zeitraum wir suchen</Abschnitt>
-            <Suchzeitraum {...m.suche} farbe={KATEGORIE_LOOK[m.kategorie].farbe} />
+            <Abschnitt className={s.abschnitt}>{m.zeitrahmen.bis ? 'Wann wir zusammenarbeiten' : 'Ab wann wir starten wollen'}</Abschnitt>
+            <Zeitrahmen {...m.zeitrahmen} farbe={KATEGORIE_LOOK[m.kategorie].farbe} />
           </div>
 
           <p className={s.seit}><Icon name="uhr" groesse={17} />Anzeige auf dem Marktplatz {m.aufMarktplatz}</p>

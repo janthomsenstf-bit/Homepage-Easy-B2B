@@ -7,7 +7,7 @@ export const BILDUNG: MusterDaten = {
   nach: 'dk',
   chips: ['Handwerk & Ausbildung', 'Süddänemark'],
   szene: { bild: '/szenen/bau-2.svg', alt: 'Zeichnung: links eine Halle mit Holzbalken, rechts ein Dachstuhl, an dem gearbeitet wird' },
-  suche: { ab: '15.01.2027', bis: '31.05.2027', danach: 'Der erste Tausch ist für den Herbst geplant.' },
+  zeitrahmen: { ab: '04.10.2027', bis: '22.10.2027', hinweis: 'Das ist unser Vorschlag. Wir stimmen ihn mit dir und beiden Berufsschulen ab.' },
   aufMarktplatz: 'seit 1 Woche',
   werWirSind: [
     'Wir sind eine Zimmerei in Nordfriesland, 16 Leute, davon vier Azubis. Wir bauen Dachstühle, Carports und ab und zu ein Reetdachhaus.',

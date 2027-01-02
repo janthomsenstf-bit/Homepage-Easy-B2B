@@ -5,9 +5,9 @@ export const PROJEKT: MusterDaten = {
   titel: 'Dänischer Fensterbauer sucht Montagebetrieb für die Sanierung einer Schule in Lübeck',
   von: 'dk',
   nach: 'de',
-  chips: ['Bau & Handwerk', 'Lübeck', 'Juni bis September 2027'],
+  chips: ['Bau & Handwerk', 'Lübeck'],
   szene: { bild: '/szenen/bau-0.svg', alt: 'Zeichnung: links eine Fensterfabrik, rechts ein Haus, in das zwei Leute ein Fenster einbauen' },
-  suche: { ab: '15.01.2027', bis: '31.03.2027', danach: 'Der Probelauf auf der Baustelle ist im Mai.' },
+  zeitrahmen: { ab: '07.06.2027', bis: '17.09.2027', hinweis: 'Im Mai machen wir eine Woche Probelauf mit den ersten sechs Fenstern.' },
   aufMarktplatz: 'seit 5 Tagen',
   werWirSind: [
     'Wir bauen in Mitteljütland seit über 30 Jahren Fenster aus Holz und Aluminium, mit 28 Leuten und viel Tageslicht in der Halle. In Dänemark haben wir schon viele Schulen und Kindergärten ausgestattet.',
