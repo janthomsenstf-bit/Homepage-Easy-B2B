@@ -88,11 +88,12 @@ export const MUSTER = {
     punkteTitel: 'So weit sind wir schon',
     punkte: [
       { kurz: 'Erste Schritte in Deutschland', text: 'Ein Feinkostladen in Flensburg verkauft unseren Fisch schon. Acht Restaurants in Kiel und Hamburg haben wir besucht, drei wollen probieren.' },
+      { kurz: 'Zeit', text: 'Der Chef hält jeden Freitag für dich frei. Eine Kollegin kümmert sich die ganze Woche um Muster, Fragen und Bestellungen.' },
+      { kurz: 'Budget', text: 'Für das erste Jahr fest eingeplant: Kostproben, Reisen, Schulung und Werbung auf Deutsch.' },
       { kurz: 'Unterlagen', text: 'Preisliste, Produktblätter und Etiketten sind auf Deutsch fertig. Muster schicken wir dir sofort.' },
       { kurz: 'Lieferung', text: 'Gekühlt und innerhalb von 48 Stunden, auch bei größeren Mengen.' },
       { kurz: 'Verdienst', text: 'Du bekommst Provision auf jeden Auftrag, auch auf Nachbestellungen, und ein festes Gebiet.' },
       { kurz: 'Begleitung', text: 'Wir schulen dich zwei Tage im Betrieb und kommen zu den ersten fünf Terminen mit.' },
-      { kurz: 'Rückhalt', text: 'Der Chef ist selbst dabei. Das Geld für Kostproben, Reisen und das erste Jahr ist eingeplant.' },
       { kurz: 'Website', text: 'Die deutsche Seite fehlt noch. Bis zum Sommer soll sie stehen.', offen: true },
     ] as { kurz: string; text: string; offen?: boolean }[],
   },
