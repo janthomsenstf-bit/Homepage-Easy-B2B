@@ -79,6 +79,11 @@ export const MUSTER = {
   menschenSchluss: 'Und wenn es am Ende nicht passt? Dann sagen wir uns das ehrlich, und du kennst ein paar nette Leute in Jütland.',
   anmerkung:
     'Wir suchen keinen klassischen Verkäufer, sondern einen Partner, der den deutschen Markt mit uns entwickelt. Wenn du Lust auf eine langfristige Zusammenarbeit auf Augenhöhe hast, freuen wir uns auf ein erstes Gespräch.',
+  // Kooperationsstatus: Stufen der Reihe nach, „stelle“ zählt ab 0.
+  status: {
+    stufen: ['Noch zu haben', 'Im Gespräch', 'Kennenlern\u00ADphase', 'In festen Händen'],
+    stelle: 0,
+  },
   hitze: {
     // 0 = kalt, 100 = heiß. Dreht die Nadel auf dem Tacho.
     wert: 86,

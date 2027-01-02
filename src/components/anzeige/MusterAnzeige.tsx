@@ -56,6 +56,12 @@ export default function MusterAnzeige({ erklaert = false }: { erklaert?: boolean
         <p className={s.richtung}>
           <Flagge land="dk" hoehe={15} /><Pfeil /><Flagge land="de" hoehe={15} /> {m.richtungLang}
         </p>
+        <div className={s.beziehung}>
+          <p><span>Status</span><strong><i aria-hidden="true" />{m.status.stufen[m.status.stelle]}</strong></p>
+          <ol aria-hidden="true">
+            {m.status.stufen.map((x, i) => <li key={x} className={i === m.status.stelle ? s.jetzt : undefined}>{x}</li>)}
+          </ol>
+        </div>
         <div className={s.chips}>
           {m.chips.map(c => <span key={c} className={s.chip}>{c}</span>)}
           <span className={s.chipGold}>aktiv bis {m.aktivBis}</span>

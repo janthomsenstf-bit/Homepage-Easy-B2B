@@ -11,6 +11,14 @@
 .titel { margin-top: 0; max-width: 24ch; font-family: var(--font-serif); font-weight: 500; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.18; color: #FFFFFF; text-wrap: balance; }
 .richtung { margin-top: 22px; display: inline-flex; align-items: center; gap: 10px; background: rgba(255, 255, 255, 0.1); border-radius: 999px; padding: 9px 18px; font-size: 15px; font-weight: 600; color: #FFFFFF; }
 .pfeil { flex-shrink: 0; }
+.beziehung { margin-top: 18px; max-width: 480px; padding: 14px 18px 16px; border: 1px solid rgba(227, 200, 142, 0.45); border-radius: 14px; }
+.beziehung p { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; margin: 0; }
+.beziehung p > span { font-size: 14px; color: #C9D1DE; }
+.beziehung strong { display: inline-flex; align-items: center; gap: 9px; font-size: 19px; font-weight: 600; color: #FFFFFF; }
+.beziehung strong i { width: 11px; height: 11px; border-radius: 50%; background: #5FCB8F; box-shadow: 0 0 0 4px rgba(95, 203, 143, 0.22); }
+.beziehung ol { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.beziehung li { padding-top: 7px; border-top: 4px solid rgba(255, 255, 255, 0.2); font-size: 12px; line-height: 1.35; color: #B4BECE; }
+.beziehung .jetzt { border-top-color: #5FCB8F; color: #FFFFFF; font-weight: 600; }
 .chips { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
 .chip, .chipGold { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 6px 13px; font-size: 13px; font-weight: 600; background: rgba(255, 255, 255, 0.1); color: rgba(255, 255, 255, 0.92); }
 .chipGold { background: rgba(227, 200, 142, 0.2); color: #EED7A6; }
@@ -99,4 +107,6 @@
   .inhalt { padding: 30px 22px; gap: 36px; }
   .listeZwei, .zwei, .produkte, .menschen, .kontakt { grid-template-columns: minmax(0, 1fr); }
   .richtung { font-size: 14px; padding: 9px 14px; }
+  .beziehung { padding: 14px 14px 16px; }
+  .beziehung li { font-size: 11.5px; }
 }
