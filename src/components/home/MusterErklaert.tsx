@@ -1,13 +1,13 @@
-import MusterAnzeige from '@/components/anzeige/MusterAnzeige'
+import MusterAuswahl from './MusterAuswahl'
 import { MUSTER_ERKLAERUNGEN } from '@/lib/ideen'
 import styles from './Bereiche.module.css'
 
-/** Startseite, Bereich 3: die Musteranzeige, darunter die nummerierten Erklärungen. */
+/** Startseite, Bereich 3: je Kooperationsart eine Musteranzeige, darunter die nummerierten Erklärungen. */
 export default function MusterErklaert() {
   return (
     <div className={styles.muster}>
-      <MusterAnzeige erklaert />
-      <h3 className={styles.zwischen}>Was diese Anzeige gut macht</h3>
+      <MusterAuswahl erklaert />
+      <h3 className={styles.zwischen}>Was diese Anzeigen gut macht</h3>
       <ol className={styles.erklaerungen}>
         {MUSTER_ERKLAERUNGEN.map(e => (
           <li key={e.nr}>

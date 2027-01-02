@@ -32,6 +32,7 @@
 .haupt .produkte p { margin-top: 2px; font-size: 14.5px; line-height: 1.5; }
 .kacheln { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .kacheln li { flex: 1 1 30%; min-width: 190px; display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: #FFFFFF; border: 1px solid var(--color-border); border-radius: 14px; font-size: 15.5px; font-weight: 600; line-height: 1.35; color: var(--color-primary); }
+.kacheln:has(> li:nth-child(4):last-child) li { flex-basis: 45%; }
 .iconRund { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; background: #F3E6CB; color: var(--color-primary); }
 .iconGold { display: inline-flex; margin-top: 1px; color: var(--color-accent); }
 .haupt .zwischen { margin: 22px 0 12px; }

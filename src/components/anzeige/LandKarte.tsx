@@ -1,8 +1,14 @@
 import { BUNDESLAENDER } from '@/lib/deutschlandkarte'
-import s from './DeutschlandKarte.module.css'
+import { DK_REGIONEN } from '@/lib/daenemarkkarte'
+import type { Fahne } from '@/lib/musteranzeigen/typ'
+import s from './LandKarte.module.css'
 
-type Fahne = { name: string; x: number; y: number; breite: number; hoehe?: number; links?: boolean }
-/** Ganzes Bundesland: Fläche eingefärbt, Fähnchen mit dem Namen des Landes. Kürzel z. B. „SH“. */
+const KARTEN = {
+  de: { name: 'Deutschlandkarte', gebiete: 'Ganze Bundesländer', formen: BUNDESLAENDER, viewBox: '0 -16 300 415' },
+  dk: { name: 'Dänemarkkarte', gebiete: 'Ganze Regionen', formen: DK_REGIONEN, viewBox: '0 -8 300 248' },
+}
+
+/** Ganzes Bundesland oder ganze Region: Fläche eingefärbt, Fähnchen mit dem Namen. Kürzel z. B. „SH“. */
 export type KartenLand = Fahne & { kuerzel: string }
 /** Nur eine Stadt mit Umgebung: gestrichelter Kreis, Fähnchen mit dem Namen der Stadt. Das Land bleibt grau. */
 export type KartenStadt = Fahne
@@ -22,16 +28,17 @@ function Nadel({ n, stadt }: { n: Fahne; stadt?: boolean }) {
   )
 }
 
-/** Deutschlandkarte, die ganze Bundesländer und einzelne Städte sichtbar unterscheidet. */
-export default function DeutschlandKarte({ laender, staedte }: { laender: KartenLand[]; staedte: KartenStadt[] }) {
+/** Karte von Deutschland oder Dänemark, die ganze Gebiete und einzelne Städte sichtbar unterscheidet. */
+export default function LandKarte({ land, laender, staedte }: { land: 'de' | 'dk'; laender: KartenLand[]; staedte: KartenStadt[] }) {
+  const k = KARTEN[land]
   const beschreibung = [
-    laender.length && `Ganze Bundesländer: ${laender.map(l => l.name).join(', ')}.`,
+    laender.length && `${k.gebiete}: ${laender.map(l => l.name).join(', ')}.`,
     staedte.length && `Nur Stadt und Umgebung: ${staedte.map(l => l.name).join(', ')}.`,
   ].filter(Boolean).join(' ')
   return (
-    <svg viewBox="0 -16 300 415" className={s.karte} role="img" aria-label={`Deutschlandkarte. ${beschreibung}`}>
-      {Object.entries(BUNDESLAENDER).map(([k, d]) => (
-        <path key={k} d={d} fillRule="evenodd" className={laender.some(l => l.kuerzel === k) ? s.gesucht : s.land} />
+    <svg viewBox={k.viewBox} className={s.karte} role="img" aria-label={`${k.name}. ${beschreibung}`}>
+      {Object.entries(k.formen).map(([id, d]) => (
+        <path key={id} d={d} fillRule="evenodd" className={laender.some(l => l.kuerzel === id) ? s.gesucht : s.land} />
       ))}
       {staedte.map(n => <circle key={n.name} cx={n.x} cy={n.y} r="17" className={s.umkreis} />)}
       {staedte.map(n => <Nadel key={n.name} n={n} stadt />)}

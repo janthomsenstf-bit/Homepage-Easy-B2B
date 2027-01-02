@@ -1,10 +1,13 @@
 import { Flagge } from '@/components/ui/Flagge'
 import Icon from '@/components/ui/Icon'
 import Tacho from './Tacho'
-import DeutschlandKarte from './DeutschlandKarte'
+import LandKarte from './LandKarte'
 import { KATEGORIE_LOOK } from '@/lib/kategorieFarben'
-import { MUSTER as m } from '@/lib/musteranzeige'
+import { findeKategorie } from '@/lib/kategorien'
+import type { MusterDaten } from '@/lib/musteranzeigen'
 import s from './MusterAnzeige.module.css'
+
+const LAND = { dk: 'Dänemark', de: 'Deutschland' }
 
 function Haken() {
   return (
@@ -30,7 +33,7 @@ function Aufgaben({ liste }: { liste: { kurz: string; text: string }[] }) {
  * Die vollständig ausgefüllte Musteranzeige: dunkler Kopf, Text links, Fakten rechts.
  * „erklaert“: für die Startseite, mit Nummern zu den Erklärungen (MUSTER_ERKLAERUNGEN) und tieferen Überschriften.
  */
-export default function MusterAnzeige({ erklaert = false }: { erklaert?: boolean }) {
+export default function MusterAnzeige({ m, erklaert = false }: { m: MusterDaten; erklaert?: boolean }) {
   const Titel = erklaert ? 'h3' : 'h1'
   const Abschnitt = erklaert ? 'h4' : 'h2'
   const Unter = erklaert ? 'h5' : 'h3'
@@ -40,7 +43,7 @@ export default function MusterAnzeige({ erklaert = false }: { erklaert?: boolean
     <article className={s.karte} aria-label="Musteranzeige, erfunden">
       <p className={s.art} style={{ background: KATEGORIE_LOOK[m.kategorie].farbe }}>
         <Icon name={KATEGORIE_LOOK[m.kategorie].icon} groesse={28} />
-        <strong>{KATEGORIE_LOOK[m.kategorie].kurz}</strong><span>{m.kategorieZweck}</span>
+        <strong>{KATEGORIE_LOOK[m.kategorie].kurz}</strong><span>{findeKategorie(m.kategorie)?.zweck}</span>
       </p>
       <header className={s.kopf}>
         <div className={s.kopfZeile}>
@@ -60,7 +63,7 @@ export default function MusterAnzeige({ erklaert = false }: { erklaert?: boolean
         <div>
         <Titel className={s.titel}>{m.titel} {nr(1)}</Titel>
         <p className={s.richtung}>
-          <Flagge land="dk" hoehe={15} /><Pfeil /><Flagge land="de" hoehe={15} /> {m.richtungLang}
+          <Flagge land={m.von} hoehe={15} /><Pfeil /><Flagge land={m.nach} hoehe={15} /> {LAND[m.von]} sucht in {LAND[m.nach]}
         </p>
         <div className={s.chips}>
           {m.chips.map(c => <span key={c} className={s.chip}>{c}</span>)}
@@ -68,7 +71,7 @@ export default function MusterAnzeige({ erklaert = false }: { erklaert?: boolean
         </div>
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/szenen/lebensmittel-1.svg" alt="Zeichnung: links eine Räucherei, rechts ein Feinkost-Großhandel" className={s.szene} loading="lazy" />
+        <img src={m.szene.bild} alt={m.szene.alt} className={s.szene} loading="lazy" />
         </div>
       </header>
 
@@ -80,9 +83,9 @@ export default function MusterAnzeige({ erklaert = false }: { erklaert?: boolean
           </section>
 
           <section>
-            <Abschnitt className={s.abschnitt}>Was bei uns aus dem Ofen und ins Glas kommt</Abschnitt>
+            <Abschnitt className={s.abschnitt}>{m.bilderTitel}</Abschnitt>
             <ul className={s.produkte}>
-              {m.produkte.map(x => (
+              {m.bilder.map(x => (
                 <li key={x.titel}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={x.bild} alt={x.alt} width={400} height={300} loading="lazy" />
@@ -139,11 +142,11 @@ export default function MusterAnzeige({ erklaert = false }: { erklaert?: boolean
             <Abschnitt className={s.abschnitt}>Wie heiß ist das Gesuch? {nr(7)}</Abschnitt>
             <Tacho wert={(geklaert / m.hitze.punkte.length) * 100} className={s.tacho} />
             <p className={s.hitze}>{m.hitze.label}</p>
-            <Unter className={`${s.unter} ${s.teil}`}>{m.hitze.jetztTitel}</Unter>
+            <Unter className={`${s.unter} ${s.teil}`}>Warum gerade jetzt?</Unter>
             <ul className={s.belege}>
               {m.hitze.jetzt.map(x => <li key={x.text}><span className={s.iconGold}><Icon name={x.icon} groesse={19} /></span>{x.text}</li>)}
             </ul>
-            <Unter className={`${s.unter} ${s.teil}`}>{m.hitze.punkteTitel}</Unter>
+            <Unter className={`${s.unter} ${s.teil}`}>So weit sind wir schon</Unter>
             <ul className={s.belege}>
               {m.hitze.punkte.map(x => (
                 <li key={x.kurz}>{x.offen ? <i aria-hidden="true" /> : <Haken />}<span><strong>{x.kurz}</strong>{x.text}</span></li>
@@ -155,11 +158,11 @@ export default function MusterAnzeige({ erklaert = false }: { erklaert?: boolean
             <Abschnitt className={s.abschnitt}>Wo gesucht wird {nr(8)}</Abschnitt>
             <p className={s.stark}>{m.region}</p>
             <div className={s.karteRahmen}>
-              <DeutschlandKarte laender={m.karte.laender} staedte={m.karte.staedte} />
+              <LandKarte land={m.nach} laender={m.karte.laender} staedte={m.karte.staedte} />
             </div>
             <dl className={s.legende}>
-              <div><dt><i className={s.farbeLand} />Ganzes Bundesland</dt><dd>Schleswig-Holstein, Hamburg</dd></div>
-              <div><dt><i className={s.farbeStadt} />Nur Stadt und Umgebung</dt><dd>Bremen, Hannover</dd></div>
+              {m.karte.laender.length > 0 && <div><dt><i className={s.farbeLand} />{m.nach === 'de' ? 'Ganzes Bundesland' : 'Ganze Region'}</dt><dd>{m.karte.laender.map(x => x.name).join(', ')}</dd></div>}
+              {m.karte.staedte.length > 0 && <div><dt><i className={s.farbeStadt} />Nur Stadt und Umgebung</dt><dd>{m.karte.staedte.map(x => x.name).join(', ')}</dd></div>}
             </dl>
           </div>
 

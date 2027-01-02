@@ -1,0 +1,100 @@
+import type { MusterDaten } from './typ'
+
+export const SERVICE: MusterDaten = {
+  kategorie: 'service',
+  titel: 'Deutscher Maschinenbauer sucht Wartungsbetrieb in Jütland, der unsere Kunden mit uns betreut',
+  von: 'de',
+  nach: 'dk',
+  chips: ['Maschinenbau', 'Jütland'],
+  szene: { bild: '/szenen/maschinenbau-0.svg', alt: 'Zeichnung: links eine Halle mit Schweißroboter, rechts ein Servicebetrieb mit Wagen' },
+  aktivAb: '15.01.2027',
+  aktivBis: '15.05.2027',
+  werWirSind: [
+    'Wir bauen in der Nähe von Neumünster Schweißanlagen für Metallbetriebe, mit 40 Leuten und seit fast 25 Jahren. Unsere Anlagen laufen lange, wenn sich jemand gut um sie kümmert.',
+    'In Dänemark stehen inzwischen 14 davon. Jedes Mal vier Stunden Anfahrt, wenn ein Sensor spinnt, ist für niemanden schön. Deshalb möchten wir die Kunden dort zusammen mit einem Betrieb vor Ort betreuen.',
+  ],
+  bilderTitel: 'Worum wir uns gemeinsam kümmern',
+  bilder: [
+    { bild: '/produkte/schweissanlage.svg', alt: 'Zeichnung: Schweißroboter, der an einem Werkstück arbeitet', titel: '14 Schweißanlagen', text: 'Alle aus den letzten acht Jahren, alle gut dokumentiert.' },
+    { bild: '/produkte/ersatzteile.svg', alt: 'Zeichnung: Servicekoffer mit Werkzeug und Ersatzteilen', titel: 'Ein Teilekoffer', text: 'Die 30 häufigsten Ersatzteile liegen direkt bei dir.' },
+    { bild: '/produkte/ferndiagnose.svg', alt: 'Zeichnung: Tablet mit Messkurve neben einer Tasse Kaffee', titel: 'Blick von außen', text: 'Wir schauen per Fernzugriff mit, während du davorstehst.' },
+  ],
+  wenIntro: 'Wir suchen einen Servicebetrieb, der Maschinen mag und Kunden auch:',
+  wen: [
+    { icon: 'service', text: 'Wartungsbetriebe für Maschinen' },
+    { icon: 'zahnrad', text: 'Betriebe für Automation' },
+    { icon: 'lieferung', text: 'Industrie-Elektriker' },
+    { icon: 'wagen', text: 'Serviceteams mit eigenem Wagen' },
+  ],
+  mussIntro: 'Das solltest du unbedingt mitbringen:',
+  muss: [
+    'Erfahrung mit Steuerungen und Industrierobotern',
+    'Mindestens zwei Leute, damit auch im Urlaub jemand da ist',
+    'Kunden in Jütland innerhalb eines Arbeitstags erreichen können',
+  ],
+  ziel: 'Steht bei einem Kunden in Dänemark eine Anlage, ist am nächsten Arbeitstag jemand da, der Dänisch spricht und sie kennt. Nach einem Jahr betreust du alle 14 Anlagen selbstständig, und neue Kunden gewinnen wir gemeinsam.',
+  du: [
+    { kurz: 'Warten', text: 'Zweimal im Jahr schaust du dir jede Anlage gründlich an.' },
+    { kurz: 'Helfen, wenn es klemmt', text: 'Bei Störungen bist du spätestens am nächsten Arbeitstag vor Ort.' },
+    { kurz: 'Ansprechbar sein', text: 'Die Kunden erreichen bei dir einen Menschen und keine Warteschleife.' },
+    { kurz: 'Teile verwalten', text: 'Du sagst Bescheid, wenn im Koffer etwas zur Neige geht.' },
+    { kurz: 'Zurückmelden', text: 'Was dir öfter auffällt, erzählst du uns. So werden die Anlagen besser.' },
+  ],
+  wir: [
+    { kurz: 'Einarbeiten', text: 'Eine Woche bei uns im Werk, danach drei Einsätze zusammen beim Kunden.' },
+    { kurz: 'Erreichbar sein', text: 'Unsere Technik geht für dich direkt ans Telefon, von 7 bis 18 Uhr.' },
+    { kurz: 'Ersatzteile stellen', text: 'Der Koffer gehört uns, und wir füllen ihn auf. Andere Teile kommen über Nacht.' },
+    { kurz: 'Dich vorstellen', text: 'Wir fahren mit dir zu jedem Kunden und stellen dich als Partner vor.' },
+    { kurz: 'Schwere Fälle übernehmen', text: 'Große Umbauten und Garantiefälle bleiben bei uns.' },
+  ],
+  gemeinsam: [
+    { kurz: 'Einsatzplan', text: 'Die Wartungstermine legen wir einmal im Jahr zusammen fest.' },
+    { kurz: 'Dringend oder nicht', text: 'Was als Notfall zählt, schreiben wir vorher gemeinsam auf.' },
+    { kurz: 'Neue Kunden', text: 'Kommt eine Anlage dazu, sprechen wir zuerst mit dir, ob du sie schaffst.' },
+  ],
+  bedeutet: [
+    { icon: 'provision', text: 'Jeder Einsatz und jede Anfahrt wird bezahlt, dazu eine feste Summe pro Monat' },
+    { icon: 'gebiet', text: 'Jütland betreust nur du, das halten wir fest' },
+    { icon: 'kalender', text: 'Planbare Arbeit: rund 28 Wartungen im Jahr plus Störungen' },
+    { icon: 'bildung', text: 'Jedes Jahr zwei Tage Schulung bei uns, Hotel inklusive' },
+    { icon: 'handschlag', text: 'Wir starten mit fünf Anlagen und sechs Monaten Probezeit' },
+    { icon: 'gespraech', text: 'Kurzer Draht in die Technik, ohne Umweg über ein Ticket' },
+  ],
+  menschenIntro: 'Am liebsten vor einer offenen Maschine, da redet es sich leichter. Komm vorbei, bring deine kritischsten Fragen mit und schraub ruhig mal selbst. Wir sind Techniker, mit Small Talk tun wir uns anfangs etwas schwer, aber das gibt sich.',
+  kontakt: [
+    { icon: 'sprachen', titel: 'Mit uns kannst du sprechen', text: 'Deutsch und Englisch, ein Kollege kann richtig gut Dänisch. Alle Anleitungen gibt es auch auf Englisch.' },
+    { icon: 'uhr', titel: 'Wann wir da sind', text: 'Montag bis Donnerstag 7 bis 16 Uhr, freitags bis 13 Uhr.' },
+    { icon: 'telefon', titel: 'Kurz anrufen reicht', text: 'Sobald Easy B2B uns verbunden hat, klären wir in einer Viertelstunde, ob es grob passt.' },
+    { icon: 'kaffee', titel: 'Wenn du uns besuchst', text: 'Erst Halle, dann Kaffee, dann Grillwurst vom Wagen gegenüber. In dieser Reihenfolge.' },
+  ],
+  menschenSchluss: 'Passt es nicht, ist das völlig in Ordnung. Vielleicht kennst du ja jemanden, zu dem es besser passt.',
+  anmerkung: 'Für unsere Kunden bist du das Gesicht vor Ort. Darum ist uns wichtiger, dass du freundlich und verlässlich bist, als dass du schon jede Schraube unserer Anlagen kennst. Den Rest bringen wir dir bei.',
+  hitze: {
+    label: 'Heiß',
+    jetzt: [
+      { icon: 'zahnrad', text: 'Im letzten Jahr sind in Dänemark fünf Anlagen dazugekommen.' },
+      { icon: 'wagen', text: 'Unser Serviceteam fährt zu viel und schraubt zu wenig. Das möchten wir ändern.' },
+      { icon: 'kalender', text: 'Ab Mai stehen die nächsten Wartungen an. Da könntest du gleich mitfahren.' },
+    ],
+    punkte: [
+      { kurz: 'Erste Schritte in Dänemark', text: '14 Anlagen laufen bei neun Kunden. Mit allen haben wir gesprochen, sie freuen sich auf jemanden vor Ort.' },
+      { kurz: 'Zeit', text: 'Ein erfahrener Techniker ist von Mai bis Juli nur für deine Einarbeitung eingeplant.' },
+      { kurz: 'Budget', text: 'Schulung, Teilekoffer und die monatliche Summe sind für zwei Jahre eingeplant.' },
+      { kurz: 'Unterlagen', text: 'Wartungspläne, Schaltpläne und Checklisten gibt es auf Englisch.' },
+      { kurz: 'Ersatzteile', text: 'Der Koffer ist gepackt, der Nachschub kommt innerhalb von 24 Stunden.' },
+      { kurz: 'Verdienst', text: 'Die Sätze für Einsatz, Anfahrt und Wochenende liegen als Vorschlag bereit.' },
+      { kurz: 'Ferndiagnose', text: 'Bei zwölf der 14 Anlagen können wir von hier aus mitschauen.' },
+      { kurz: 'Anleitungen auf Dänisch', text: 'Die Übersetzung läuft, bis zum Sommer soll sie fertig sein.', offen: true },
+    ],
+  },
+  region: 'Jütland, im Süden rund um Kolding',
+  karte: {
+    laender: [
+      { kuerzel: 'NJ', name: 'Nordjütland', x: 88, y: 52, breite: 108, hoehe: 34 },
+      { kuerzel: 'MJ', name: 'Mitteljütland', x: 62, y: 118, breite: 116, hoehe: 34 },
+    ],
+    staedte: [
+      { name: 'Kolding', x: 61, y: 174, breite: 78, hoehe: 30 },
+    ],
+  },
+}

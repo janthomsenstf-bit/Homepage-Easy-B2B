@@ -1,0 +1,97 @@
+import type { MusterDaten } from './typ'
+
+export const ENTWICKLUNG: MusterDaten = {
+  kategorie: 'entwicklung',
+  titel: 'Hofkäserei aus Holstein sucht dänische Weinhandlung, um gemeinsam eine Genussbox zu entwickeln',
+  von: 'de',
+  nach: 'dk',
+  chips: ['Lebensmittel & Genuss', 'Aarhus oder Kopenhagen'],
+  szene: { bild: '/szenen/lebensmittel-5.svg', alt: 'Zeichnung: links eine Hofkäserei, rechts eine Weinhandlung' },
+  aktivAb: '15.01.2027',
+  aktivBis: '15.06.2027',
+  werWirSind: [
+    'Wir sind eine kleine Hofkäserei in der Holsteinischen Schweiz. 60 Kühe, sieben Leute, neun Sorten Käse. Was wir machen, machen wir von Hand und ziemlich stur nach Geschmack.',
+    'Im Sommer kaufen viele dänische Gäste bei uns im Hofladen ein. Fast alle fragen, welcher Wein dazu passt. Ehrlich gesagt raten wir da oft nur. Aus dieser Frage möchten wir mit jemandem aus Dänemark etwas Neues machen.',
+  ],
+  bilderTitel: 'Woran wir mit dir tüfteln möchten',
+  bilder: [
+    { bild: '/produkte/kaeselaib.svg', alt: 'Zeichnung: angeschnittener Käselaib auf einem Holzbrett', titel: 'Unser Käse', text: 'Vom milden Jungen bis zum Alten mit zwölf Monaten Reife.' },
+    { bild: '/produkte/weinprobe.svg', alt: 'Zeichnung: Weinflasche und zwei Gläser neben Käsestücken', titel: 'Dein Wein', text: 'Du weißt, was dazu passt und was man besser lässt.' },
+    { bild: '/produkte/genussbox.svg', alt: 'Zeichnung: offene Holzkiste mit Käse, Flasche und Karte', titel: 'Die gemeinsame Box', text: 'Drei Käse, zwei Weine, eine gute Geschichte dazu.' },
+  ],
+  wenIntro: 'Wir suchen jemanden, der Lust hat auszuprobieren und ein gutes Gespür für Geschmack hat:',
+  wen: [
+    { icon: 'wein', text: 'Inhabergeführte Weinhandlungen' },
+    { icon: 'feinkost', text: 'Feinkostläden mit Weinregal' },
+    { icon: 'gastronomie', text: 'Weinbars mit eigenem Laden' },
+    { icon: 'team', text: 'Läden mit treuen Stammkunden' },
+  ],
+  mussIntro: 'Das solltest du unbedingt mitbringen:',
+  muss: [
+    'Einen Laden oder Raum, in dem wir Leute probieren lassen können',
+    'Etwa 50 Stammkunden, die neugierig genug für einen Test sind',
+    'Lust, auch mal eine Idee zu verwerfen und neu anzufangen',
+  ],
+  ziel: 'Bis zum Sommer haben wir drei Varianten und lassen sie von 50 deiner Kunden testen. Die beste kommt im November als kleine Auflage von 300 Boxen heraus. Erst danach entscheiden wir zusammen, ob etwas Dauerhaftes daraus wird.',
+  du: [
+    { kurz: 'Weine aussuchen', text: 'Du schlägst zu unseren Sorten passende Weine vor und erklärst uns, warum.' },
+    { kurz: 'Kunden einladen', text: 'Du holst die Testgruppe zusammen, am liebsten an zwei gemütlichen Abenden.' },
+    { kurz: 'Zuhören', text: 'Du sammelst ein, was den Leuten schmeckt und was sie dafür zahlen würden.' },
+    { kurz: 'Dänisch denken', text: 'Du sagst uns, was in Dänemark ankommt und was zu deutsch wirkt.' },
+    { kurz: 'Den Wein klären', text: 'Alles rund um Einkauf und Abgaben beim Wein liegt bei dir.' },
+  ],
+  wir: [
+    { kurz: 'Käse entwickeln', text: 'Wir passen Reife und Größe an und machen auf Wunsch eine eigene Sorte.' },
+    { kurz: 'Verpacken', text: 'Die Holzkiste und die Kühlung im Paket sind unsere Aufgabe.' },
+    { kurz: 'Testabende ausstatten', text: 'Wir bringen den Käse mit, stehen selbst hinter dem Tisch und räumen auch ab.' },
+    { kurz: 'Die Geschichte erzählen', text: 'Fotos, Texte und die kleine Karte zur Box bereiten wir vor.' },
+    { kurz: 'Papierkram beim Käse', text: 'Etiketten, Haltbarkeit und Kühlkette übernehmen wir.' },
+  ],
+  gemeinsam: [
+    { kurz: 'Name und Aussehen', text: 'Beide Namen stehen auf der Box, gleich groß.' },
+    { kurz: 'Rechte', text: 'Was wir zusammen entwickeln, gehört uns beiden. Das halten wir vor dem Start schriftlich fest.' },
+    { kurz: 'Weitermachen oder nicht', text: 'Nach dem Test reicht ein Nein, und wir hören freundschaftlich auf.' },
+  ],
+  bedeutet: [
+    { icon: 'waage', text: 'Kosten und Erlös der Testauflage teilen wir zur Hälfte' },
+    { icon: 'uhr', text: 'Rechne mit etwa zwei Stunden pro Woche, im November mit mehr' },
+    { icon: 'geprueft', text: 'Keine Abnahmepflicht und keine Mindestmenge' },
+    { icon: 'gespraech', text: 'Alle zwei Wochen ein kurzes Videogespräch, immer mit Kostprobe' },
+    { icon: 'entwicklung', text: 'Platz für deine Ideen, denn fertig ist hier noch nichts' },
+    { icon: 'handschlag', text: 'Ein klares Ende: Nach 300 Boxen entscheiden beide neu' },
+  ],
+  menschenIntro: 'Natürlich mit Käse. Wir schicken dir ein Probierpaket, du machst dazu zwei Flaschen auf, und dann reden wir per Video darüber. Wenn wir danach beide noch Hunger haben, ist das ein gutes Zeichen.',
+  kontakt: [
+    { icon: 'sprachen', titel: 'Mit uns kannst du sprechen', text: 'Deutsch und Englisch. Unser Dänisch reicht bisher für „tak“ und „mere ost“.' },
+    { icon: 'uhr', titel: 'Wann wir da sind', text: 'Morgens wird gekäst. Ab 13 Uhr haben wir die Hände frei, auch samstags.' },
+    { icon: 'telefon', titel: 'Einfach melden', text: 'Sobald Easy B2B uns verbunden hat. Ein Konzept brauchst du nicht, Neugier reicht.' },
+    { icon: 'kaffee', titel: 'Wenn du uns besuchst', text: 'Gummistiefel leihen wir dir. Danach sitzen wir am langen Tisch und probieren alles durch.' },
+  ],
+  menschenSchluss: 'Und falls nichts daraus wird, hast du immerhin ein gutes Käsepaket bekommen.',
+  anmerkung: 'Wir wissen noch nicht genau, wie die Box am Ende aussieht, und das ist Absicht. Wir möchten sie nicht allein ausdenken und dir dann vorlegen, sondern von Anfang an mit dir zusammen entwickeln.',
+  hitze: {
+    label: 'Warm',
+    jetzt: [
+      { icon: 'feinkost', text: 'Im letzten Sommer kam jeder dritte Gast im Hofladen aus Dänemark.' },
+      { icon: 'uhr', text: 'Käse braucht Zeit. Was im November gut sein soll, legen wir im Frühjahr an.' },
+      { icon: 'kalender', text: 'Vor Weihnachten verschenken viele etwas Besonderes. Ein guter Moment für den Test.' },
+    ],
+    punkte: [
+      { kurz: 'Erste Schritte in Dänemark', text: 'Auf einem Markt in Aarhus haben wir letztes Jahr zwei Tage probieren lassen. Am Ende war alles weg.' },
+      { kurz: 'Käse', text: 'Fünf Sorten kommen infrage, zwei davon reifen schon.' },
+      { kurz: 'Zeit', text: 'Unser Käsemeister hat den Mittwochnachmittag fest dafür reserviert.' },
+      { kurz: 'Budget', text: 'Kostproben, Testabende und unsere Hälfte der ersten Auflage sind eingeplant.' },
+      { kurz: 'Kühlversand', text: 'Wir testen gerade zwei Verpackungen, entschieden ist noch nichts.', offen: true },
+      { kurz: 'Preis der Box', text: 'Den möchten wir erst nach dem Test mit dir festlegen.', offen: true },
+      { kurz: 'Name', text: 'Haben wir noch nicht. Vorschläge sind willkommen.', offen: true },
+    ],
+  },
+  region: 'Aarhus oder Kopenhagen',
+  karte: {
+    laender: [],
+    staedte: [
+      { name: 'Aarhus', x: 91, y: 125, breite: 74 },
+      { name: 'Kopenhagen', x: 189, y: 160, breite: 111 },
+    ],
+  },
+}
