@@ -58,12 +58,6 @@ export default function GesuchAufgeben() {
               </div>
 
               <div className={styles.box}>
-                <span className={styles.boxLabel}>Konkret statt Werbung</span>
-                <p className={styles.no}>„{WAS_GEHT.werbung}“</p>
-                <p className={styles.yes}>„{WAS_GEHT.konkret}“</p>
-              </div>
-
-              <div className={styles.box}>
                 <span className={styles.boxLabel}>Was danach passiert</span>
                 <ol className={styles.after}>
                   {DANACH.map(d => (

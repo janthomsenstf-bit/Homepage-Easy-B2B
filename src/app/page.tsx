@@ -11,7 +11,7 @@ import MarktplatzVorschau from '@/components/home/MarktplatzVorschau'
 import Einblenden from '@/components/home/Einblenden'
 import SchrittKopf from '@/components/home/SchrittKopf'
 import SchrittLeiste from '@/components/home/SchrittLeiste'
-import { HOME_FAQ, LAUFBAND, WAS_GEHT } from '@/lib/content'
+import { HOME_FAQ, LAUFBAND } from '@/lib/content'
 import { NACH_DEM_MATCH, NACH_DEM_MATCH_WARUM } from '@/lib/ideen'
 import styles from './page.module.css'
 import b from '@/components/home/Bereiche.module.css'
@@ -114,19 +114,6 @@ export default function Home() {
             <Einblenden>
               <MusterErklaert />
             </Einblenden>
-            <Einblenden>
-              <div className={b.vergleich}>
-                <div className={b.nein}>
-                  <span>Nicht so</span>
-                  <p>„{WAS_GEHT.werbung}“</p>
-                </div>
-                <div className={b.ja}>
-                  <span>Sondern so</span>
-                  <p>„{WAS_GEHT.konkret}“</p>
-                </div>
-              </div>
-            </Einblenden>
-
             <Einblenden>
               <h3 className={b.zwischen}>Beide Seiten werden vorbereitet.</h3>
               <p className={b.zwischenText}>

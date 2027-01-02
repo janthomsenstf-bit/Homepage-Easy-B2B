@@ -1342,9 +1342,6 @@ export const REIFE_STUFEN = ['Erste Idee', 'Wir schauen uns um', 'Wir planen', '
 
 // „Was darf ich? Was geht nicht?“ (Leitlinie 01)
 export const WAS_GEHT = {
-  werbung: 'Wir bieten tollen Fisch an.',
-  konkret:
-    'Wir suchen ab April einen Vertriebspartner mit Kontakten zu Hamburger Fischrestaurants. Wir schulen ihn, kommen zu den ersten Terminen mit und vereinbaren ein festes Gebiet.',
   hinweis:
     'Bei „Wir suchen Pilotkunden“ fragen wir nach: Wie viele? Was sollen sie tun? Was haben sie davon?',
   fragen: [
